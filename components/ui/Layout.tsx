@@ -19,10 +19,11 @@ import { MIN_TOUCH, colors, font, radius, spacing } from '../../theme/tokens';
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 // ---------- Pied de page (sur TOUS les écrans) ----------
-export function AppFooter() {
+export function AppFooter({ withInset = true }: { withInset?: boolean }) {
   const insets = useSafeAreaInsets();
+  const bottom = withInset ? Math.max(insets.bottom, 12) + 6 : 12;
   return (
-    <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12) + 6 }]}>
+    <View style={[styles.footer, { paddingBottom: bottom }]}>
       <Text style={styles.footerText}>{FOOTER_TEXT}</Text>
     </View>
   );
@@ -33,6 +34,7 @@ type ScreenProps = {
   children: React.ReactNode;
   scroll?: boolean;
   padded?: boolean;
+  tabs?: boolean; // vrai pour les écrans affichés dans la barre d'onglets
   contentStyle?: StyleProp<ViewStyle>;
 };
 
@@ -40,6 +42,7 @@ export function Screen({
   children,
   scroll = true,
   padded = true,
+  tabs = false,
   contentStyle,
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
@@ -61,7 +64,7 @@ export function Screen({
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <StatusBar barStyle="light-content" />
       {body}
-      <AppFooter />
+      <AppFooter withInset={!tabs} />
     </View>
   );
 }
