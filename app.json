@@ -6,8 +6,13 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "icon": "./icon-1.png",
     "android": {
-      "package": "com.mozlearn.app"
+      "package": "com.mozlearn.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./adaptive-icon-1.png",
+        "backgroundColor": "#FFFFFF"
+      }
     },
     "extra": {
       "eas": {
