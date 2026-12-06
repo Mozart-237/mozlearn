@@ -10,6 +10,7 @@ import { communityMessages, type CommunityMessages } from './community';
 import { premiumMessages, type PremiumMessages } from './premium';
 import { accountMessages, type AccountMessages } from './account';
 import { toolsMessages, type ToolsMessages } from './tools';
+import { mainMessages, type MainMessages } from './main';
 
 export type { Lang } from './lang';
 
@@ -20,7 +21,8 @@ export type Messages = BaseMessages &
   CommunityMessages &
   PremiumMessages &
   AccountMessages &
-  ToolsMessages;
+  ToolsMessages &
+  MainMessages;
 
 export const LANGUAGES: { code: Lang; label: string; rtl: boolean }[] = [
   { code: 'fr', label: 'Français', rtl: false },
@@ -41,6 +43,7 @@ function build(lang: Lang): Messages {
     ...premiumMessages[lang],
     ...accountMessages[lang],
     ...toolsMessages[lang],
+    ...mainMessages[lang],
   };
 }
 
@@ -57,4 +60,4 @@ export function getMessages(lang: Lang): Messages {
 
 export function isRTL(lang: Lang): boolean {
   return lang === 'ar';
-}
+  }
