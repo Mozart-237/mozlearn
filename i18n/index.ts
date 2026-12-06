@@ -6,13 +6,21 @@ import type { Lang } from './lang';
 import { learnMessages, type LearnMessages } from './learn';
 import { practiceMessages, type PracticeMessages } from './practice';
 import { progressMessages, type ProgressMessages } from './progress';
+import { communityMessages, type CommunityMessages } from './community';
+import { premiumMessages, type PremiumMessages } from './premium';
+import { accountMessages, type AccountMessages } from './account';
+import { toolsMessages, type ToolsMessages } from './tools';
 
 export type { Lang } from './lang';
 
 export type Messages = BaseMessages &
   LearnMessages &
   PracticeMessages &
-  ProgressMessages;
+  ProgressMessages &
+  CommunityMessages &
+  PremiumMessages &
+  AccountMessages &
+  ToolsMessages;
 
 export const LANGUAGES: { code: Lang; label: string; rtl: boolean }[] = [
   { code: 'fr', label: 'Français', rtl: false },
@@ -29,6 +37,10 @@ function build(lang: Lang): Messages {
     ...learnMessages[lang],
     ...practiceMessages[lang],
     ...progressMessages[lang],
+    ...communityMessages[lang],
+    ...premiumMessages[lang],
+    ...accountMessages[lang],
+    ...toolsMessages[lang],
   };
 }
 
