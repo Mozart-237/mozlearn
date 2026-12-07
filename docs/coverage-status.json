@@ -1,1 +1,136 @@
-
+{
+  "_note": "Règles : si le texte d'une ligne de l'arborescence contient 'match', elle prend ce statut. Statuts : done | partial. Tout le reste = todo. Ajouter 'blocked' + 'why' pour ce qui attend un serveur.",
+  "rules": [
+    {
+      "match": "Pays, région, ville",
+      "status": "done",
+      "note": "écran Profil"
+    },
+    {
+      "match": "Langue d'interface",
+      "status": "partial",
+      "note": "FR EN AR PT + RTL ; langues locales à faire"
+    },
+    {
+      "match": "Niveau d'études, série/filière, diplômes",
+      "status": "done",
+      "note": "écran Profil"
+    },
+    {
+      "match": "Concours visés (plusieurs possibles)",
+      "status": "done",
+      "note": "écran Mes concours visés"
+    },
+    {
+      "match": "Disponibilité horaire quotidienne",
+      "status": "done",
+      "note": "daily_minutes"
+    },
+    {
+      "match": "Pays pilotes d'abord",
+      "status": "partial",
+      "note": "pays de démonstration ZZ uniquement"
+    },
+    {
+      "match": "Plan de révision automatique selon la date",
+      "status": "done",
+      "note": "features/plan/generatePlan.ts"
+    },
+    {
+      "match": "Planning quotidien et hebdomadaire",
+      "status": "partial",
+      "note": "vue du jour sur l'accueil"
+    },
+    {
+      "match": "Répétition espacée",
+      "status": "partial",
+      "note": "algorithme SM-2 prêt, pas d'écran"
+    },
+    {
+      "match": "Carnet d'erreurs automatique",
+      "status": "partial",
+      "note": "classification prête, pas de table ni d'écran"
+    },
+    {
+      "match": "QCM, vrai/faux, textes à trous",
+      "status": "partial",
+      "note": "moteur de correction prêt, pas d'écran"
+    },
+    {
+      "match": "Mode chronométré ou libre",
+      "status": "todo"
+    },
+    {
+      "match": "Test de positionnement",
+      "status": "done",
+      "note": "onboarding/diagnostic"
+    },
+    {
+      "match": "Séries de jours, points, badges, niveaux",
+      "status": "partial",
+      "note": "série calculée sur l'accueil"
+    },
+    {
+      "match": "Scores, progression, régularité",
+      "status": "partial",
+      "note": "série seulement"
+    },
+    {
+      "match": "Synchronisation différée des résultats",
+      "status": "partial",
+      "note": "moteur prêt ; serveur absent",
+      "blocked": true
+    },
+    {
+      "match": "Mobile Flutter ou React Native",
+      "status": "done",
+      "note": "Expo / React Native"
+    },
+    {
+      "match": "file d'attente hors ligne, idempotence",
+      "status": "partial",
+      "note": "sync_queue + opId OK ; mode dégradé / paiements à faire"
+    },
+    {
+      "match": "Internationalisation",
+      "status": "partial",
+      "note": "4 langues + RTL ; formats date/devises/pluriels à faire"
+    },
+    {
+      "match": "Téléchargement de packs",
+      "status": "partial",
+      "note": "tables content_packs/pack_downloads seulement"
+    },
+    {
+      "match": "Éditeur d'équations",
+      "status": "todo"
+    },
+    {
+      "match": "Téléphone avec OTP",
+      "status": "partial",
+      "blocked": true,
+      "note": "écran + contrat HTTP prêts et testés ; serveur à construire"
+    },
+    {
+      "match": "Récupération par numéro de téléphone",
+      "status": "partial",
+      "blocked": true,
+      "note": "même flux OTP ; restauration des données = sync pull côté serveur"
+    },
+    {
+      "match": "CGU et politique de confidentialité",
+      "status": "done",
+      "note": "textes provisoires FR/EN/PT/AR, à faire valider par un juriste"
+    },
+    {
+      "match": "Gestion des consentements",
+      "status": "done",
+      "note": "enregistrés ; à appliquer quand notifications/IA existeront"
+    },
+    {
+      "match": "Export et suppression du compte",
+      "status": "done",
+      "note": "export JSON via partage ; suppression locale + demande serveur mémorisée"
+    }
+  ]
+}
