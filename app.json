@@ -6,6 +6,8 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "scheme": "mozlearn",
+"plugins": ["expo-router"],
     "icon": "./icon-1.png",
     "android": {
       "package": "com.mozlearn.app",
