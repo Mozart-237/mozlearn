@@ -3,9 +3,10 @@ import { COUNTRIES, DEMO_COUNTRY } from '../data/seed/countries';
 import { DEMO_EXAMS } from '../data/seed/exams';
 import { SUBJECTS } from '../data/seed/subjects';
 import { getSetting, setSetting } from './settings';
+import { seedCatalog } from './seedCatalog';
 
 // À augmenter chaque fois que les données de départ changent
-export const SEED_VERSION = 1;
+export const SEED_VERSION = 2;
 
 const DEMO_DESCRIPTION = JSON.stringify({
   fr: 'Concours fictif servant à tester l’application. Ne correspond à aucun concours réel.',
@@ -117,6 +118,8 @@ export async function seedIfNeeded(db: SQLiteDatabase): Promise<void> {
         );
       }
     }
+
+    await seedCatalog(db, now);
 
     await setSetting(db, 'seed_version', String(SEED_VERSION));
   });
