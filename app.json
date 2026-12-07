@@ -7,7 +7,9 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "scheme": "mozlearn",
-"plugins": ["expo-router"],
+    "plugins": [
+      "expo-router"
+    ],
     "icon": "./icon-1.png",
     "android": {
       "package": "com.mozlearn.app",
@@ -19,7 +21,8 @@
     "extra": {
       "eas": {
         "projectId": "0fd80f9c-2540-4c95-8d7d-479ccaad2cd5"
-      }
+      },
+      "apiUrl": ""
     }
   }
 }
