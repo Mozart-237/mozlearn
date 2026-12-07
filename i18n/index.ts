@@ -11,6 +11,7 @@ import { premiumMessages, type PremiumMessages } from './premium';
 import { accountMessages, type AccountMessages } from './account';
 import { toolsMessages, type ToolsMessages } from './tools';
 import { mainMessages, type MainMessages } from './main';
+import { identityMessages, type IdentityMessages } from './identity';
 
 export type { Lang } from './lang';
 
@@ -22,7 +23,8 @@ export type Messages = BaseMessages &
   PremiumMessages &
   AccountMessages &
   ToolsMessages &
-  MainMessages;
+  MainMessages &
+  IdentityMessages;
 
 export const LANGUAGES: { code: Lang; label: string; rtl: boolean }[] = [
   { code: 'fr', label: 'Français', rtl: false },
@@ -44,6 +46,7 @@ function build(lang: Lang): Messages {
     ...accountMessages[lang],
     ...toolsMessages[lang],
     ...mainMessages[lang],
+    ...identityMessages[lang],
   };
 }
 
