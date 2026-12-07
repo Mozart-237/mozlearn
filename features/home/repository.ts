@@ -93,7 +93,9 @@ export async function loadHome(db: SQLiteDatabase, lang: Lang): Promise<HomeData
   );
 
   const plan = await db.getFirstAsync<{ id: string }>(
-    'SELECT id FROM study_plans WHERE user_id = ? ORDER BY generated_at DESC LIMIT 1',
+    `SELECT p.id AS id FROM study_plans p JOIN user_goals g ON g.id = p.goal_id
+     WHERE p.user_id = ? AND g.status = 'active'
+     ORDER BY p.generated_at DESC LIMIT 1`,
     [userId],
   );
 
