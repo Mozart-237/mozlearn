@@ -41,6 +41,37 @@ export default function MoreTab() {
       ) : null}
 
       <View style={styles.gap} />
+      <ListItem
+        title={t.identity.profileTitle}
+        icon="person-circle-outline"
+        onPress={() => router.push('/account/profile')}
+      />
+      <ListItem
+        title={t.identity.goalsTitle}
+        icon="flag-outline"
+        onPress={() => router.push('/account/goals')}
+      />
+      <ListItem
+        title={t.identity.phoneRecoverTitle}
+        icon="key-outline"
+        onPress={() => router.push({ pathname: '/account/phone', params: { mode: 'recover' } })}
+      />
+      <ListItem
+        title={t.identity.privacyTitle}
+        icon="shield-checkmark-outline"
+        onPress={() => router.push('/account/privacy')}
+      />
+      <ListItem
+        title={t.account.terms}
+        icon="document-text-outline"
+        onPress={() => router.push({ pathname: '/account/legal', params: { doc: 'terms' } })}
+      />
+      <ListItem
+        title={t.account.privacyPolicy}
+        icon="lock-closed-outline"
+        onPress={() => router.push({ pathname: '/account/legal', params: { doc: 'privacy' } })}
+      />
+      <View style={styles.gap} />
       <ListItem title={t.community.title} subtitle={soon} icon="people-outline" />
       <ListItem title={t.tutors.title} subtitle={soon} icon="school-outline" />
       <ListItem title={t.premium.title} subtitle={soon} icon="diamond-outline" />
