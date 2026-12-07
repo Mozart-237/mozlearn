@@ -51,34 +51,100 @@ export type OnboardingInput = {
   diagnosticRatio: number | null;
 };
 
-export async function finishOnboarding(
+// Calcule les tâches du plan d'un objectif (partagé avec l'ajout d'objectifs du profil)
+export async function buildPlanItems(
   db: SQLiteDatabase,
-  input: OnboardingInput,
-): Promise<void> {
-  const now = Date.now();
+  input: {
+    lang: Lang;
+    examId: string;
+    examDate: string;
+    dailyMinutes: number;
+    mastery: number;
+  },
+) {
   const papers = await listPapers(db, input.examId, input.lang);
-
   const weights = new Map<string, number>();
   for (const paper of papers) {
     if (!paper.subjectId) continue;
     weights.set(paper.subjectId, (weights.get(paper.subjectId) ?? 0) + paper.coefficient);
   }
-  const mastery = initialMastery(input.diagnosticRatio);
   const subjects: PlanSubject[] = [];
-  weights.forEach((weight, subjectId) => subjects.push({ subjectId, weight, mastery }));
-
-  const items = generatePlan({
+  weights.forEach((weight, subjectId) =>
+    subjects.push({ subjectId, weight, mastery: input.mastery }),
+  );
+  return generatePlan({
     today: todayLocal(),
     examDate: input.examDate,
     dailyMinutes: input.dailyMinutes,
     subjects,
   });
+}
+
+// À appeler dans une transaction : crée l'objectif et son plan.
+// primary = vrai : l'objectif devient l'objectif en cours, les autres passent en « visés ».
+export async function insertGoalWithPlan(
+  db: SQLiteDatabase,
+  input: {
+    userId: string;
+    examId: string;
+    examDate: string;
+    dailyMinutes: number;
+    items: Awaited<ReturnType<typeof buildPlanItems>>;
+    primary: boolean;
+    now: number;
+  },
+): Promise<string> {
+  const goalId = newId('goal');
+  const planId = newId('plan');
+  const status = input.primary ? 'active' : 'paused';
+
+  if (input.primary) {
+    await db.runAsync(
+      "UPDATE user_goals SET status = 'paused', updated_at = ? WHERE user_id = ? AND status = 'active'",
+      [input.now, input.userId],
+    );
+  }
+
+  await db.runAsync(
+    `INSERT INTO user_goals (id, user_id, exam_id, target_date, daily_minutes, status, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    [goalId, input.userId, input.examId, input.examDate, input.dailyMinutes, status, input.now, input.now],
+  );
+
+  await db.runAsync(
+    'INSERT INTO study_plans (id, user_id, goal_id, version, generated_at) VALUES (?, ?, ?, 1, ?)',
+    [planId, input.userId, goalId, input.now],
+  );
+
+  for (let i = 0; i < input.items.length; i += 1) {
+    const item = input.items[i];
+    await db.runAsync(
+      `INSERT INTO study_plan_items (id, plan_id, planned_date, kind, ref_id, duration_min, status)
+       VALUES (?, ?, ?, ?, ?, ?, 'todo')`,
+      [`${planId}_${i}`, planId, item.date, item.kind, item.subjectId, item.durationMin],
+    );
+  }
+  return goalId;
+}
+
+export async function finishOnboarding(
+  db: SQLiteDatabase,
+  input: OnboardingInput,
+): Promise<void> {
+  const now = Date.now();
+  const mastery = initialMastery(input.diagnosticRatio);
+
+  const items = await buildPlanItems(db, {
+    lang: input.lang,
+    examId: input.examId,
+    examDate: input.examDate,
+    dailyMinutes: input.dailyMinutes,
+    mastery,
+  });
   if (items.length === 0) throw new Error('empty_plan');
 
   const existingUser = await getSetting(db, 'current_user_id');
   const userId = existingUser ?? newId('u');
-  const goalId = newId('goal');
-  const planId = newId('plan');
 
   await db.withTransactionAsync(async () => {
     await db.runAsync(
@@ -92,30 +158,15 @@ export async function finishOnboarding(
       [userId, input.displayName, input.countryId, input.lang, now, now],
     );
 
-    await db.runAsync(
-      "UPDATE user_goals SET status = 'paused', updated_at = ? WHERE user_id = ? AND status = 'active'",
-      [now, userId],
-    );
-
-    await db.runAsync(
-      `INSERT INTO user_goals (id, user_id, exam_id, target_date, daily_minutes, status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, 'active', ?, ?)`,
-      [goalId, userId, input.examId, input.examDate, input.dailyMinutes, now, now],
-    );
-
-    await db.runAsync(
-      'INSERT INTO study_plans (id, user_id, goal_id, version, generated_at) VALUES (?, ?, ?, 1, ?)',
-      [planId, userId, goalId, now],
-    );
-
-    for (let i = 0; i < items.length; i += 1) {
-      const item = items[i];
-      await db.runAsync(
-        `INSERT INTO study_plan_items (id, plan_id, planned_date, kind, ref_id, duration_min, status)
-         VALUES (?, ?, ?, ?, ?, ?, 'todo')`,
-        [`${planId}_${i}`, planId, item.date, item.kind, item.subjectId, item.durationMin],
-      );
-    }
+    await insertGoalWithPlan(db, {
+      userId,
+      examId: input.examId,
+      examDate: input.examDate,
+      dailyMinutes: input.dailyMinutes,
+      items,
+      primary: true,
+      now,
+    });
 
     await setSetting(db, 'current_user_id', userId);
     await setSetting(db, 'selected_country', input.countryId);
@@ -144,7 +195,9 @@ export async function loadPlanPreview(db: SQLiteDatabase): Promise<PlanPreview |
   if (!userId) return null;
 
   const plan = await db.getFirstAsync<{ id: string }>(
-    'SELECT id FROM study_plans WHERE user_id = ? ORDER BY generated_at DESC LIMIT 1',
+    `SELECT p.id AS id FROM study_plans p JOIN user_goals g ON g.id = p.goal_id
+     WHERE p.user_id = ? AND g.status = 'active'
+     ORDER BY p.generated_at DESC LIMIT 1`,
     [userId],
   );
   if (!plan) return null;
