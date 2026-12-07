@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import { ListItem, SectionTitle, Skeleton } from '../../components/ui/Display';
 import { useApp } from '../../state/AppContext';
@@ -11,6 +11,7 @@ type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 export default function LearnTab() {
   const { t, lang, db } = useApp();
+  const router = useRouter();
   const [subjects, setSubjects] = useState<SubjectItem[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -30,6 +31,14 @@ export default function LearnTab() {
   return (
     <Screen tabs>
       <ScreenHeader title={t.learn.title} />
+
+      <ListItem
+        title={t.catalog.title}
+        subtitle={t.catalog.subtitle}
+        icon="ribbon-outline"
+        onPress={() => router.push('/catalog')}
+      />
+
       <SectionTitle>{t.learn.subjects}</SectionTitle>
 
       {subjects === null ? (
@@ -59,4 +68,4 @@ export default function LearnTab() {
       )}
     </Screen>
   );
-          }
+}
