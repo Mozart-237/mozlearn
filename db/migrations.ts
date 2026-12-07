@@ -11,4 +11,15 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       CREATE INDEX IF NOT EXISTS idx_sync_due ON sync_queue(next_attempt_at);
     `,
   },
+  {
+    // Section 1.2 : profil complet (région, ville, série, diplômes) + 1.1 : numéro vérifié
+    version: 3,
+    sql: `
+      ALTER TABLE users ADD COLUMN region TEXT;
+      ALTER TABLE users ADD COLUMN city TEXT;
+      ALTER TABLE users ADD COLUMN series TEXT;
+      ALTER TABLE users ADD COLUMN diplomas TEXT;
+      ALTER TABLE users ADD COLUMN phone_verified_at INTEGER;
+    `,
+  },
 ];
