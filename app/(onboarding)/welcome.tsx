@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Screen } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -7,10 +7,11 @@ import { Card, ListItem, SectionTitle } from '../../components/ui/Display';
 import Logo from '../../components/Logo';
 import { useApp } from '../../state/AppContext';
 import { LANGUAGES } from '../../i18n';
+import { saveConsent } from '../../features/privacy/repository';
 import { colors, font, spacing } from '../../theme/tokens';
 
 export default function Welcome() {
-  const { t, lang, setLang, restartNeeded } = useApp();
+  const { t, lang, db, setLang, restartNeeded } = useApp();
   const router = useRouter();
 
   return (
@@ -42,9 +43,41 @@ export default function Welcome() {
         </Card>
       ) : null}
 
+      <View style={styles.legal}>
+        <Text style={styles.legalText}>
+          {t.identity.acceptPrefix}{' '}
+          <Text
+            style={styles.link}
+            accessibilityRole="link"
+            onPress={() => router.push({ pathname: '/account/legal', params: { doc: 'terms' } })}
+          >
+            {t.identity.termsShort}
+          </Text>{' '}
+          {t.identity.acceptAnd}{' '}
+          <Text
+            style={styles.link}
+            accessibilityRole="link"
+            onPress={() => router.push({ pathname: '/account/legal', params: { doc: 'privacy' } })}
+          >
+            {t.identity.privacyShort}
+          </Text>
+          .
+        </Text>
+      </View>
+
       <Button
         label={t.onboarding.start}
-        onPress={() => router.push('/country')}
+        onPress={async () => {
+          try {
+            if (db) {
+              await saveConsent(db, 'terms', true);
+              await saveConsent(db, 'privacy', true);
+            }
+          } catch {
+            // l'acceptation sera redemandée plus tard ; on ne bloque pas la personne
+          }
+          router.push('/country');
+        }}
         fullWidth
         style={styles.cta}
       />
@@ -63,5 +96,8 @@ const styles = StyleSheet.create({
   notice: { marginTop: spacing.md, borderColor: colors.warning },
   noticeTitle: { color: colors.warning, fontSize: font.body, fontWeight: '700' },
   noticeBody: { color: colors.muted, fontSize: font.small, marginTop: spacing.xs, lineHeight: 20 },
-  cta: { marginTop: spacing.xl },
+  cta: { marginTop: spacing.md },
+  legal: { marginTop: spacing.xl },
+  legalText: { color: colors.muted, fontSize: font.small, lineHeight: 20 },
+  link: { color: colors.primary, textDecorationLine: 'underline' },
 });
