@@ -42,16 +42,6 @@
       "note": "vue du jour sur l'accueil"
     },
     {
-      "match": "Répétition espacée",
-      "status": "partial",
-      "note": "algorithme SM-2 prêt, pas d'écran"
-    },
-    {
-      "match": "Carnet d'erreurs automatique",
-      "status": "partial",
-      "note": "classification prête, pas de table ni d'écran"
-    },
-    {
       "match": "QCM, vrai/faux, textes à trous",
       "status": "partial",
       "note": "moteur de correction prêt, pas d'écran"
@@ -102,10 +92,6 @@
       "note": "tables content_packs/pack_downloads seulement"
     },
     {
-      "match": "Éditeur d'équations",
-      "status": "todo"
-    },
-    {
       "match": "Téléphone avec OTP",
       "status": "partial",
       "blocked": true,
@@ -131,6 +117,61 @@
       "match": "Export et suppression du compte",
       "status": "done",
       "note": "export JSON via partage ; suppression locale + demande serveur mémorisée"
+    },
+    {
+      "match": "Répétition espacée",
+      "status": "done",
+      "note": "SM-2 appliqué au carnet d'erreurs, écran de révision"
+    },
+    {
+      "match": "Carnet d'erreurs automatique",
+      "status": "done",
+      "note": "table error_notebook, 4 types d'erreur, révision espacée, écran Carnet"
+    },
+    {
+      "match": "Mathématiques : algèbre",
+      "status": "partial",
+      "note": "4 thèmes avec cours de démonstration non relus ; programme officiel à fournir"
+    },
+    {
+      "match": "Physique et chimie",
+      "status": "partial",
+      "note": "2 thèmes de démonstration non relus"
+    },
+    {
+      "match": "Culture générale et actualités",
+      "status": "partial",
+      "note": "1 thème institutions de démonstration, pas d'actualités"
+    },
+    {
+      "match": "Langues : français, anglais",
+      "status": "partial",
+      "note": "français et anglais de démonstration ; arabe et portugais à faire"
+    },
+    {
+      "match": "Cours texte, fiches, schémas",
+      "status": "partial",
+      "note": "cours texte + formules rendues ; schémas absents"
+    },
+    {
+      "match": "Formules et rappels de cours en une page",
+      "status": "done",
+      "note": "fiche de formules par thème"
+    },
+    {
+      "match": "Classement par pays, concours, année, épreuve",
+      "status": "done",
+      "note": "écran Annales : pays > concours > année > épreuve"
+    },
+    {
+      "match": "Corrigés détaillés en texte",
+      "status": "done",
+      "note": "corrigé affiché pour chaque question de démonstration"
+    },
+    {
+      "match": "diteur d'équations et rendu mathématique",
+      "status": "partial",
+      "note": "rendu d'un sous-ensemble LaTeX ; pas d'éditeur de saisie"
     }
   ]
 }

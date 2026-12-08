@@ -8,8 +8,8 @@ Légende : ✅ fait · 🟡 partiel · ⬜ à faire · ⛔ bloqué par le serveu
 
 | Priorité | Lignes | ✅ | 🟡 | ⬜ |
 |---|---|---|---|---|
-| P0 | 65 | 7 | 9 | 49 |
-| P1 | 126 | 3 | 3 | 120 |
+| P0 | 65 | 11 | 14 | 40 |
+| P1 | 126 | 4 | 2 | 120 |
 | P2 | 91 | 0 | 0 | 91 |
 
 ## 1. Identité & accès
@@ -118,23 +118,23 @@ Légende : ✅ fait · 🟡 partiel · ⬜ à faire · ⛔ bloqué par le serveu
 ### 3.1 Contenus
 
 - ⬜ Matières
-- ⬜ Mathématiques : algèbre, analyse, géométrie, probabilités, logique `P0`
-- ⬜ Physique et chimie `P0`
+- 🟡 Mathématiques : algèbre, analyse, géométrie, probabilités, logique `P0` — _4 thèmes avec cours de démonstration non relus ; programme officiel à fournir_
+- 🟡 Physique et chimie `P0` — _2 thèmes de démonstration non relus_
 - ⬜ Informatique et culture technologique `P1`
-- ⬜ Culture générale et actualités `P0`
-- ⬜ Langues : français, anglais · arabe, portugais `P0`
+- 🟡 Culture générale et actualités `P0` — _1 thème institutions de démonstration, pas d'actualités_
+- 🟡 Langues : français, anglais · arabe, portugais `P0` — _français et anglais de démonstration ; arabe et portugais à faire_
 - ⬜ Droit, économie, finances publiques `P1`
 - ⬜ Biologie et sciences de la vie `P1`
 - ⬜ Psychotechnique et raisonnement `P1`
 - ⬜ Formats
-- ⬜ Cours texte, fiches, schémas `P0`
-- ⬜ Formules et rappels de cours en une page `P0`
+- 🟡 Cours texte, fiches, schémas `P0` — _cours texte + formules rendues ; schémas absents_
+- ✅ Formules et rappels de cours en une page `P0` — _fiche de formules par thème_
 - ⬜ Flashcards et cartes mentales `P1`
 - ⬜ Vidéos légères `P1`
 - ⬜ Audios et podcasts `P2`
 - ⬜ Annales
-- ⬜ Classement par pays, concours, année, épreuve `P0`
-- ⬜ Corrigés détaillés en texte `P0`
+- ✅ Classement par pays, concours, année, épreuve `P0` — _écran Annales : pays > concours > année > épreuve_
+- ✅ Corrigés détaillés en texte `P0` — _corrigé affiché pour chaque question de démonstration_
 - ⬜ Corrigés vidéo `P1`
 - ⬜ Statistiques de fréquence des thèmes `P1`
 
@@ -143,7 +143,7 @@ Légende : ✅ fait · 🟡 partiel · ⬜ à faire · ⛔ bloqué par le serveu
 - ✅ Test de positionnement `P1` — _onboarding/diagnostic_
 - ✅ Plan de révision automatique selon la date du concours `P1` — _features/plan/generatePlan.ts_
 - 🟡 Planning quotidien et hebdomadaire `P1` — _vue du jour sur l'accueil_
-- 🟡 Répétition espacée `P1` — _algorithme SM-2 prêt, pas d'écran_
+- ✅ Répétition espacée `P1` — _SM-2 appliqué au carnet d'erreurs, écran de révision_
 - ⬜ Remédiation ciblée sur les points faibles `P1`
 - ⬜ Replanification automatique après des jours manqués `P2`
 
@@ -162,14 +162,14 @@ Légende : ✅ fait · 🟡 partiel · ⬜ à faire · ⛔ bloqué par le serveu
 
 ### 3.5 Carnet d'erreurs & mémos
 
-- 🟡 Carnet d'erreurs automatique, relu en répétition espacée `P0` — _classification prête, pas de table ni d'écran_
+- ✅ Carnet d'erreurs automatique, relu en répétition espacée `P0` — _table error_notebook, 4 types d'erreur, révision espacée, écran Carnet_
 - ⬜ Mémo personnel de formules `P1`
 - ⬜ Fiche de révision de la veille générée automatiquement `P1`
 
 ### 3.6 Outils intégrés
 
 - ⬜ Calculatrice scientifique `P1`
-- ⬜ Éditeur d'équations et rendu mathématique `P0`
+- 🟡 Éditeur d'équations et rendu mathématique `P0` — _rendu d'un sous-ensemble LaTeX ; pas d'éditeur de saisie_
 - ⬜ Tableau blanc et brouillon `P2`
 - ⬜ Tableau périodique, convertisseur d'unités `P2`
 - ⬜ Dictionnaire et glossaire `P2`
