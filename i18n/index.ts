@@ -13,6 +13,7 @@ import { toolsMessages, type ToolsMessages } from './tools';
 import { mainMessages, type MainMessages } from './main';
 import { identityMessages, type IdentityMessages } from './identity';
 import { catalogMessages, type CatalogMessages } from './catalog';
+import { studyMessages, type StudyMessages } from './study';
 
 export type { Lang } from './lang';
 
@@ -26,7 +27,8 @@ export type Messages = BaseMessages &
   ToolsMessages &
   MainMessages &
   IdentityMessages &
-  CatalogMessages;
+  CatalogMessages &
+  StudyMessages;
 
 export const LANGUAGES: { code: Lang; label: string; rtl: boolean }[] = [
   { code: 'fr', label: 'Français', rtl: false },
@@ -50,6 +52,7 @@ function build(lang: Lang): Messages {
     ...mainMessages[lang],
     ...identityMessages[lang],
     ...catalogMessages[lang],
+    ...studyMessages[lang],
   };
 }
 
