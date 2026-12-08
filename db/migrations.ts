@@ -45,4 +45,29 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       );
     `,
   },
+  {
+    // Section 3 : fiches de formules, relecture des contenus, carnet d'erreurs
+    version: 5,
+    sql: `
+      ALTER TABLE topics ADD COLUMN formulas_i18n TEXT;
+      ALTER TABLE lessons ADD COLUMN reviewed INTEGER NOT NULL DEFAULT 0;
+      ALTER TABLE questions ADD COLUMN reviewed INTEGER NOT NULL DEFAULT 0;
+      CREATE TABLE IF NOT EXISTS error_notebook (
+        user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        question_id TEXT NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+        error_type TEXT NOT NULL DEFAULT 'gap' CHECK (error_type IN ('gap','hasty','slow','careless')),
+        wrong_count INTEGER NOT NULL DEFAULT 1,
+        ease REAL NOT NULL DEFAULT 2.5,
+        interval_days INTEGER NOT NULL DEFAULT 0,
+        reps INTEGER NOT NULL DEFAULT 0,
+        lapses INTEGER NOT NULL DEFAULT 0,
+        due_at INTEGER NOT NULL DEFAULT 0,
+        last_wrong_at INTEGER NOT NULL DEFAULT 0,
+        mastered INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (user_id, question_id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_notebook_due ON error_notebook(user_id, mastered, due_at);
+    `,
+  },
 ];
