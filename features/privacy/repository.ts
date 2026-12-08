@@ -44,6 +44,7 @@ const USER_TABLES: { table: string; where: string }[] = [
   { table: 'ai_messages', where: 'conversation_id IN (SELECT id FROM ai_conversations WHERE user_id = ?)' },
   { table: 'entitlements', where: 'user_id = ?' },
   { table: 'exam_alerts', where: 'user_id = ?' },
+  { table: 'error_notebook', where: 'user_id = ?' },
   { table: 'notifications', where: 'user_id = ?' },
   { table: 'reminders', where: 'user_id = ?' },
 ];
