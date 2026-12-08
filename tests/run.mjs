@@ -4,6 +4,11 @@ import { normalizePhone, maskPhone, isValidOtp, cooldownLeft } from '../features
 import { createHttpAuthTransport, AuthError } from '../features/auth/transport.ts';
 import { parseConsents, applyConsent, hasAcceptedLegal, isGranted, LEGAL_VERSION } from '../features/privacy/consents.ts';
 import { editionPhase, pickCurrentEdition, upcomingDeadlines, reminderDates, formatAmount, addDays, daysBetween, isDay } from '../features/catalog/deadlines.ts';
+import { parseMath, mathToUnicode } from '../features/content/math.ts';
+import { parseInline, parseRichText } from '../features/content/richtext.ts';
+import { parseAnswerKey, toGradable, toUserAnswer } from '../features/content/questions.ts';
+import { gradeQuestion } from '../features/scoring/grading.ts';
+import { onWrongAnswer, onReview, isDue } from '../features/notebook/schedule.ts';
 import { cleanDiplomas, parseDiplomas, isEducationLevel } from '../features/profile/rules.ts';
 
 let n = 0;
@@ -104,5 +109,77 @@ await test('catalogue : montants', () => {
   assert.equal(formatAmount(1234567), '1\u00a0234\u00a0567');
   assert.equal(formatAmount(12.5, 'EUR'), '12,50\u00a0EUR');
   assert.equal(formatAmount(null, 'XAF'), null);
+});
+await test('maths : rendu Unicode', () => {
+  const u = mathToUnicode;
+  assert.equal(u('x^2'), 'x²');
+  assert.equal(u('x^{n+1}'), 'xⁿ⁺¹');
+  assert.equal(u('e^{-x}'), 'e⁻ˣ');
+  assert.equal(u('\\alpha_1'), 'α₁');
+  assert.equal(u('\\frac{a+b}{2}'), '(a+b)/2');
+  assert.equal(u('\\frac{1}{2}'), '1/2');
+  assert.equal(u('\\sqrt{x^2+1}'), '√(x²+1)');
+  assert.equal(u('\\sqrt{2}'), '√2');
+  assert.equal(u('\\sqrt[3]{x}'), '³√x');
+  assert.equal(u('\\Delta = b^2 - 4ac'), 'Δ = b² - 4ac');
+  assert.equal(u('x \\leq 3 \\Rightarrow y'), 'x ≤ 3 ⇒ y');
+  assert.equal(u('x^{abc}'), 'x^(abc)');
+  assert.equal(u('\\text{cas favorables}'), 'cas favorables');
+  assert.equal(u('\\inconnu'), 'inconnu');
+  assert.equal(u('{{{{'), '');
+  assert.equal(u('a}b'), 'ab');
+  assert.equal(u('\\frac{1}'), '1/');
+  assert.ok(parseMath('\\frac{\\frac{1}{2}}{3}').length === 1);
+});
+await test('texte riche : blocs et formules', () => {
+  const b = parseRichText('# Titre\n\nUn **mot** et $x^2$.\nSuite.\n\n- un\n- deux $\\pi$\n\n> Retenir\n\n$$\\frac{a}{b}$$\n\n$$\nx = 1\n$$\n## Fin');
+  assert.deepEqual(b.map((x) => x.t), ['h', 'p', 'ul', 'note', 'math', 'math', 'h']);
+  assert.equal(b[2].items.length, 2);
+  assert.equal(b[2].items[1][1].v, 'π');
+  const p = b[1].v;
+  assert.deepEqual(p.map((x) => x.t), ['text', 'text', 'text', 'math', 'text']);
+  assert.equal(p[1].bold, true);
+  assert.equal(p[3].v, 'x²');
+  assert.equal(p[4].v, '. Suite.');
+  const money = parseInline('Prix : 5 000 \\$ et $a$');
+  assert.equal(money[0].v, 'Prix : 5 000 $ et ');
+  assert.equal(money[1].v, 'a');
+  assert.equal(parseInline('un $ seul')[0].v, 'un $ seul');
+  assert.deepEqual(parseRichText(''), []);
+});
+await test('questions : correction depuis les données affichées', () => {
+  const q = {
+    id: 'q1', topicId: 't', kind: 'single', statement: '', explanation: '', points: 1, difficulty: 1,
+    choices: [{ id: 'a', label: 'A', correct: false }, { id: 'b', label: 'B', correct: true }], answerKey: null, reviewed: false,
+  };
+  const opts = { negativeMarking: 0.25, partialCredit: true };
+  assert.equal(gradeQuestion(toGradable(q), toUserAnswer(q, { picked: ['b'], text: '' }), opts).status, 'correct');
+  assert.equal(gradeQuestion(toGradable(q), toUserAnswer(q, { picked: ['a'], text: '' }), opts).status, 'wrong');
+  assert.equal(gradeQuestion(toGradable(q), toUserAnswer(q, { picked: [], text: '' }), opts).status, 'blank');
+  const n = { ...q, kind: 'numeric', choices: [], answerKey: parseAnswerKey('{"numeric":28.27,"tolerance":0.01}') };
+  assert.equal(gradeQuestion(toGradable(n), toUserAnswer(n, { picked: [], text: '28,27' }), opts).status, 'correct');
+  assert.equal(gradeQuestion(toGradable(n), toUserAnswer(n, { picked: [], text: '28' }), opts).status, 'wrong');
+  assert.equal(toUserAnswer(n, { picked: [], text: 'abc' }), null);
+  assert.equal(parseAnswerKey('pas json'), null);
+  assert.deepEqual(parseAnswerKey('{"accepted":["Dakar",3]}'), { accepted: ['Dakar'] });
+});
+await test('carnet d’erreurs : répétition espacée', () => {
+  const T = 1_000_000_000_000, DAY = 86400000;
+  let s = onWrongAnswer(null, T);
+  assert.equal(s.wrongCount, 1);
+  assert.equal(s.dueAt, T + DAY);
+  assert.ok(!isDue(s, T) && isDue(s, T + DAY));
+  s = onReview(s, true, T + DAY);
+  assert.equal(s.reps, 1); assert.equal(s.intervalDays, 1);
+  s = onReview(s, true, T + 2 * DAY);
+  assert.equal(s.intervalDays, 6);
+  s = onReview(s, true, T + 8 * DAY);
+  assert.ok(s.intervalDays >= 14 && !s.mastered);
+  s = onReview(s, true, T + 30 * DAY);
+  assert.ok(s.mastered && !isDue(s, T + 9999 * DAY));
+  const again = onWrongAnswer(s, T + 40 * DAY);
+  assert.equal(again.wrongCount, 2); assert.ok(!again.mastered); assert.equal(again.reps, 0);
+  const failed = onReview(onReview(onWrongAnswer(null, T), true, T), false, T);
+  assert.equal(failed.intervalDays, 1); assert.equal(failed.reps, 0); assert.equal(failed.wrongCount, 2);
 });
 console.log(`\n${n} groupes de tests réussis`);
