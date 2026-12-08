@@ -63,6 +63,7 @@ export default function LearnTab() {
             key={subject.id}
             title={subject.name}
             icon={subject.icon as IconName}
+            onPress={() => router.push({ pathname: '/content/subject', params: { id: subject.id } })}
           />
         ))
       )}
