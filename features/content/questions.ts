@@ -9,6 +9,7 @@ export type QuestionData = {
   explanation: string;
   points: number;
   difficulty: number;
+  frequency: number; // 0 = inconnue, 1 = rare, 2 = fréquente, 3 = très fréquente au concours
   choices: { id: string; label: string; correct: boolean }[];
   answerKey: AnswerKey | null;
   reviewed: boolean;

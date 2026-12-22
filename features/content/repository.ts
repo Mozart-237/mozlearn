@@ -180,6 +180,7 @@ type QuestionRow = {
   points: number;
   answer_key: string | null;
   reviewed: number;
+  frequency: number;
 };
 
 type ChoiceRow = { id: string; question_id: string; label_i18n: string; is_correct: number };
@@ -199,6 +200,7 @@ export async function hydrateQuestions(db: SQLiteDatabase, rows: QuestionRow[], 
     explanation: r.explanation_i18n ? localized(r.explanation_i18n, lang) : '',
     points: r.points,
     difficulty: r.difficulty,
+    frequency: r.frequency,
     choices: choiceRows
       .filter((c) => c.question_id === r.id)
       .map((c) => ({ id: c.id, label: localized(c.label_i18n, lang), correct: c.is_correct === 1 })),
@@ -208,7 +210,7 @@ export async function hydrateQuestions(db: SQLiteDatabase, rows: QuestionRow[], 
 }
 
 export const QUESTION_COLUMNS =
-  'q.id, q.topic_id, q.kind, q.statement_i18n, q.explanation_i18n, q.difficulty, q.points, q.answer_key, q.reviewed';
+  'q.id, q.topic_id, q.kind, q.statement_i18n, q.explanation_i18n, q.difficulty, q.points, q.answer_key, q.reviewed, q.frequency';
 
 // ---------- Annales : pays > concours > année > épreuve ----------
 export type AnnalePaper = {
