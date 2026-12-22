@@ -8,6 +8,10 @@ import { ThemeProvider, makeStyles } from '../theme/ThemeContext';
 import { getSetting } from '../db/settings';
 import { loadPinState } from '../features/identity/securityRepository';
 import { isUnlocked } from '../features/identity/sessionLock';
+import { CrashView, ErrorBoundary as CrashBoundary, installGlobalCrashHandler, useCrash } from '../components/Crash';
+
+installGlobalCrashHandler();
+export const ErrorBoundary = CrashBoundary;
 
 function Gate() {
   const { styles, colors } = useStyles();
@@ -77,6 +81,8 @@ function ThemedGate() {
 }
 
 export default function RootLayout() {
+  const crash = useCrash();
+  if (crash) return <CrashView message={crash} />;
   return (
     <AppProvider>
       <ThemedGate />
