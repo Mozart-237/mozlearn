@@ -1,6 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { getSetting, setSetting } from '../../db/settings';
+import { moduleUserTables } from '../../db/modules';
 import {
   applyConsent,
   parseConsents,
@@ -25,7 +26,7 @@ export async function saveConsent(
 }
 
 // Tables contenant des données personnelles de l'utilisateur, avec la colonne qui les relie à lui
-const USER_TABLES: { table: string; where: string }[] = [
+const CORE_USER_TABLES: { table: string; where: string }[] = [
   { table: 'users', where: 'id = ?' },
   { table: 'user_goals', where: 'user_id = ?' },
   { table: 'study_plans', where: 'user_id = ?' },
@@ -45,9 +46,12 @@ const USER_TABLES: { table: string; where: string }[] = [
   { table: 'entitlements', where: 'user_id = ?' },
   { table: 'exam_alerts', where: 'user_id = ?' },
   { table: 'error_notebook', where: 'user_id = ?' },
+  { table: 'question_reports', where: 'user_id = ?' },
   { table: 'notifications', where: 'user_id = ?' },
   { table: 'reminders', where: 'user_id = ?' },
 ];
+
+const USER_TABLES = [...CORE_USER_TABLES, ...moduleUserTables()];
 
 export type DataExport = {
   format: 'mozlearn-export';

@@ -165,7 +165,7 @@ export async function loadDueQuestions(db: SQLiteDatabase, lang: Lang, limit: nu
   if (!userId) return [];
   const rows = await db.getAllAsync<{
     id: string; topic_id: string; kind: string; statement_i18n: string; explanation_i18n: string | null;
-    difficulty: number; points: number; answer_key: string | null; reviewed: number;
+    difficulty: number; points: number; answer_key: string | null; reviewed: number; frequency: number;
   }>(
     `SELECT ${QUESTION_COLUMNS} FROM error_notebook n JOIN questions q ON q.id = n.question_id
      WHERE n.user_id = ? AND n.mastered = 0 AND n.due_at <= ? ORDER BY n.due_at LIMIT ?`,
