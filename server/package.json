@@ -1,0 +1,14 @@
+{
+  "name": "mozlearn-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur de référence MozLearn : Node >= 22, zéro dépendance npm (node:http, node:sqlite, node:crypto).",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test tests/",
+    "backup": "node scripts/backup.mjs",
+    "loadtest": "node scripts/loadtest.mjs"
+  }
+}

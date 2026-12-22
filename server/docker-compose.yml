@@ -1,0 +1,35 @@
+# Serveur de référence + sauvegarde quotidienne. Les secrets viennent de .env (voir .env.example) : jamais dans l'image.
+services:
+  api:
+    build: .
+    image: mozlearn-server:1.0.0
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DB_PATH: /data/mozlearn.db
+    ports:
+      - "8080:8080"
+    volumes:
+      - mozlearn-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+  backup:
+    image: mozlearn-server:1.0.0
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      DB_PATH: /data/mozlearn.db
+      BACKUP_DIR: /backups
+      BACKUP_KEEP: "14"
+    volumes:
+      - mozlearn-data:/data:ro
+      - mozlearn-backups:/backups
+    entrypoint: ["sh", "-c", "while true; do node --disable-warning=ExperimentalWarning scripts/backup.mjs; sleep 86400; done"]
+volumes:
+  mozlearn-data:
+  mozlearn-backups:

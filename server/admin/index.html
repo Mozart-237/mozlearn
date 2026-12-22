@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MozLearn — Back-office</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <div id="app" class="shell" hidden>
+    <header class="topbar">
+      <button id="menuBtn" class="btn ghost menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <strong class="brand">MozLearn <span>Back-office</span></strong>
+      <span class="spacer"></span>
+      <span id="who" class="who"></span>
+      <button id="themeBtn" class="btn ghost" aria-label="Changer de thème">Thème</button>
+      <button id="logoutBtn" class="btn ghost">Déconnexion</button>
+    </header>
+    <nav id="nav" class="nav" aria-label="Navigation principale"></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="login" class="login" hidden>
+    <main class="card login-card">
+      <h1>Back-office MozLearn</h1>
+      <p class="muted">Connexion par code à usage unique envoyé à votre e-mail. Les droits dépendent de votre rôle (RBAC appliqué par le serveur).</p>
+      <form id="loginForm" class="form"></form>
+      <p id="loginMsg" class="msg" role="alert"></p>
+    </main>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script type="module" src="app.js"></script>
+  <noscript><p class="card">Ce back-office nécessite JavaScript.</p></noscript>
+</body>
+</html>
