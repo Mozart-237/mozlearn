@@ -1,0 +1,10 @@
+{
+  "note": "Feuille de route indicative tirée de docs/arborescence.md section 14. Aucune date n'est annoncée ; les priorités sont indicatives par phase.",
+  "phases": [
+    { "id": "p1", "priority": "P0", "title": "Phase 1 (MVP)", "items": ["Onboarding", "Annales", "QCM", "Hors ligne", "Mobile Money", "Carnet d'erreurs", "Tableau de bord de base", "Rappels"] },
+    { "id": "p2", "priority": "P1", "title": "Phase 2", "items": ["Parcours adaptatif", "Concours blancs", "Assistant IA", "Veille officielle", "Bien-être"] },
+    { "id": "p3", "priority": "P1", "title": "Phase 3", "items": ["Tutorat vérifié", "Oraux", "Communauté", "Orientation", "Scan par photo", "Analytique avancée"] },
+    { "id": "p4", "priority": "P2", "title": "Phase 4", "items": ["B2B/B2G", "API", "SMS/USSD", "Kiosques hors ligne", "Alumni", "Marketplace"] },
+    { "id": "p5", "priority": "P2", "title": "Phase 5", "items": ["Expansion multi-pays", "IA embarquée", "Bourses et financement"] }
+  ]
+}

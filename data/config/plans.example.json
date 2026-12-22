@@ -1,0 +1,8 @@
+{
+  "_note": "EXEMPLE — à remplacer par la configuration du propriétaire. Aucun prix réel : priceAmount/priceCurrency vides. Le serveur (PlanCatalogTransport) fait foi.",
+  "plans": [
+    { "id": "example_monthly", "kind": "monthly", "code": "premium", "title": "Exemple — à remplacer (mensuel)", "priceAmount": null, "priceCurrency": null, "country": null, "example": true },
+    { "id": "example_annual", "kind": "annual", "code": "premium", "title": "Exemple — à remplacer (annuel)", "priceAmount": null, "priceCurrency": null, "country": null, "example": true },
+    { "id": "example_exam_pack", "kind": "exam_pack", "code": "premium", "title": "Exemple — à remplacer (pack concours)", "priceAmount": null, "priceCurrency": null, "country": null, "examDate": null, "example": true }
+  ]
+}

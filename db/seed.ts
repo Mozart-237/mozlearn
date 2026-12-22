@@ -5,9 +5,10 @@ import { SUBJECTS } from '../data/seed/subjects';
 import { getSetting, setSetting } from './settings';
 import { seedCatalog } from './seedCatalog';
 import { seedContent } from './seedContent';
+import { moduleSeeds } from './modules';
 
 // À augmenter chaque fois que les données de départ changent
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 
 const DEMO_DESCRIPTION = JSON.stringify({
   fr: 'Concours fictif servant à tester l’application. Ne correspond à aucun concours réel.',
@@ -25,6 +26,18 @@ export function subjectId(code: string): string {
 }
 
 export async function seedIfNeeded(db: SQLiteDatabase): Promise<void> {
+  await seedCore(db);
+  for (const seed of moduleSeeds()) {
+    const key = `seed_${seed.id}`;
+    if (Number((await getSetting(db, key)) ?? 0) >= seed.version) continue;
+    await db.withTransactionAsync(async () => {
+      await seed.run(db, Date.now());
+      await setSetting(db, key, String(seed.version));
+    });
+  }
+}
+
+async function seedCore(db: SQLiteDatabase): Promise<void> {
   const current = Number((await getSetting(db, 'seed_version')) ?? 0);
   if (current >= SEED_VERSION) return;
 

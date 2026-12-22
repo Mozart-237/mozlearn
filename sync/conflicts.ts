@@ -1,9 +1,10 @@
 import type { JsonRecord } from './types';
+import { moduleConflicts } from '../db/modules';
 
 export type Strategy = 'server_wins' | 'last_write_wins' | 'merge_progress';
 
 // Qui a raison quand le téléphone et le serveur ont modifié la même donnée
-export const CONFLICT_STRATEGIES: Record<string, Strategy> = {
+const CORE_STRATEGIES: Record<string, Strategy> = {
   entitlements: 'server_wins', // l'accès premium : le serveur décide toujours
   attempts: 'server_wins',
   attempt_answers: 'server_wins',
@@ -15,8 +16,15 @@ export const CONFLICT_STRATEGIES: Record<string, Strategy> = {
   reminders: 'last_write_wins',
   flashcard_reviews: 'last_write_wins',
   topic_stats: 'last_write_wins',
+  question_reports: 'server_wins', // le statut (corrigé / rejeté) est décidé côté équipe
+  error_notebook: 'last_write_wins',
   lesson_progress: 'merge_progress', // on ne fait jamais reculer la progression
   user_streaks: 'merge_progress',
+};
+
+export const CONFLICT_STRATEGIES: Record<string, Strategy> = {
+  ...CORE_STRATEGIES,
+  ...moduleConflicts(),
 };
 
 const DEFAULT_STRATEGY: Strategy = 'last_write_wins';

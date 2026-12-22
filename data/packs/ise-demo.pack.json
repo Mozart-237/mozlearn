@@ -1,0 +1,2449 @@
+{
+ "format": "mozlearn-pack",
+ "schema": 1,
+ "id": "ise-maths-demo",
+ "version": 1,
+ "lang": "fr",
+ "title": "[Exemple] ISE — mathématiques (QCM IA non relu)",
+ "scope": {
+  "exam": "ISE-CYCLE-LONG",
+  "subject": "mathematiques"
+ },
+ "generated": {
+  "by": "ai",
+  "model": "claude-sonnet-5-5",
+  "date": "2026-12-12"
+ },
+ "reviewed": 0,
+ "topics": [
+  {
+   "id": "ise_complexes",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Nombres complexes",
+   "summary": "Contenu IA non relu."
+  },
+  {
+   "id": "ise_fonctions",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Fonctions numériques : limites, continuité, dérivation",
+   "summary": "Contenu IA non relu."
+  },
+  {
+   "id": "ise_suites",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Suites numériques",
+   "summary": "Contenu IA non relu."
+  },
+  {
+   "id": "ise_integration",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Calcul intégral",
+   "summary": "Contenu IA non relu."
+  },
+  {
+   "id": "ise_usuelles",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Fonctions usuelles (ln, exp, trigonométrie, puissances)",
+   "summary": "Contenu IA non relu."
+  },
+  {
+   "id": "ise_equadiff",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Équations différentielles y′ = ay",
+   "summary": "Contenu IA non relu."
+  },
+  {
+   "id": "ise_geometrie",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Géométrie : vecteurs, produit scalaire, plans",
+   "summary": "Contenu IA non relu."
+  },
+  {
+   "id": "ise_probabilites",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Probabilités et dénombrement",
+   "summary": "Contenu IA non relu."
+  },
+  {
+   "id": "ise_statistique",
+   "subject": "mathematiques",
+   "name": "[Exemple] ISE — Statistique descriptive",
+   "summary": "Contenu IA non relu."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ise-complexes",
+   "topic": "ise_complexes",
+   "title": "[Exemple] Nombres complexes",
+   "format": "latex",
+   "body": "\\section{Nombres complexes}\n\\subsection{Forme algébrique}\nTout nombre complexe s'écrit de façon unique $z = a + ib$ avec $a, b \\in \\mathbb{R}$ et $i^2 = -1$. On note $\\mathrm{Re}(z) = a$ et $\\mathrm{Im}(z) = b$.\n\n\\begin{definition}[Module et conjugué]\nLe \\textbf{module} de $z = a + ib$ est $|z| = \\sqrt{a^2 + b^2}$. Son \\textit{conjugué} est $\\overline{z} = a - ib$, et $z\\,\\overline{z} = |z|^2$.\n\\end{definition}\n\n\\begin{example}\nPour $z = 3 + 4i$ : $|z| = \\sqrt{9 + 16} = 5$ et $\\dfrac{1}{z} = \\dfrac{\\overline{z}}{|z|^2} = \\dfrac{3 - 4i}{25}$.\n\\end{example}\n\n\\subsection{Forme trigonométrique}\nSi $z \\neq 0$, il existe $\\theta \\in \\mathbb{R}$ (un \\emph{argument}) tel que\n\\[ z = |z|\\,(\\cos\\theta + i\\sin\\theta) = |z|\\,e^{i\\theta}. \\]\n\\includegraphics{fig-plan-complexe}\n\\caption{Le plan complexe : module et argument d'un point $M(z)$.}\n\n\\begin{theorem}[Formule de Moivre]\nPour tout $\\theta \\in \\mathbb{R}$ et tout $n \\in \\mathbb{Z}$ :\n\\[ (\\cos\\theta + i\\sin\\theta)^n = \\cos n\\theta + i\\sin n\\theta. \\]\n\\end{theorem}\n\\begin{proof}\nPour $n \\geq 0$, par récurrence : $(\\cos n\\theta + i\\sin n\\theta)(\\cos\\theta + i\\sin\\theta) = \\cos(n+1)\\theta + i\\sin(n+1)\\theta$ d'après les formules d'addition.\n\\end{proof}\n\n\\begin{example}\n$1 + i = \\sqrt{2}\\,e^{i\\pi/4}$, donc $(1+i)^8 = (\\sqrt{2})^8 e^{2i\\pi} = 16$.\n\\end{example}\n\n\\subsection{Racines $n$-ièmes}\n\\begin{property}\nLes solutions de $z^n = 1$ sont les $n$ nombres $\\omega_k = e^{2ik\\pi/n}$, $k \\in \\{0, 1, \\dots, n-1\\}$, et\n\\[ \\sum_{k=0}^{n-1} \\omega_k = 0 \\quad (n \\geq 2). \\]\n\\end{property}\nPour $z^n = a$ avec $a = |a|e^{i\\alpha}$ : $z_k = \\sqrt[n]{|a|}\\,e^{i(\\alpha + 2k\\pi)/n}$.\n\\begin{itemize}\n\\item Équation $z^2 + 2z + 5 = 0$ : $\\Delta = -16$, donc $z = -1 \\pm 2i$.\n\\item Les racines cubiques de l'unité forment un triangle équilatéral inscrit dans le cercle unité.\n\\end{itemize}\n",
+   "durationMin": 20,
+   "difficulty": 3,
+   "media": [
+    {
+     "id": "fig-plan-complexe",
+     "kind": "image",
+     "file": "media/plan-complexe.svg",
+     "caption": "Plan complexe"
+    }
+   ],
+   "provenance": {
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-12-12"
+   }
+  },
+  {
+   "id": "ise-limites",
+   "topic": "ise_fonctions",
+   "title": "[Exemple] Limites, continuité, dérivation",
+   "format": "latex",
+   "body": "\\section{Limites, continuité, dérivation}\n\\subsection{Limites usuelles}\n\\begin{property}\n\\[ \\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\qquad \\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1, \\qquad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}. \\]\n\\end{property}\n\\textbf{Croissances comparées.} Pour $\\alpha > 0$ : $\\lim_{x \\to +\\infty} \\dfrac{\\ln x}{x^\\alpha} = 0$ et $\\lim_{x \\to 0^+} x^\\alpha \\ln x = 0$.\n\n\\subsection{Continuité et valeurs intermédiaires}\n\\begin{theorem}[Valeurs intermédiaires]\nSi $f$ est continue sur $[a, b]$ et si $k$ est compris entre $f(a)$ et $f(b)$, alors l'équation $f(x) = k$ possède au moins une solution dans $[a, b]$. Si de plus $f$ est strictement monotone, la solution est unique.\n\\end{theorem}\n\\begin{example}\n$f(x) = x^3 + x - 1$ vérifie $f(0) = -1$, $f(1) = 1$ et $f' = 3x^2 + 1 > 0$ : l'équation $f(x) = 0$ a exactement une solution réelle.\n\\end{example}\n\n\\subsection{Dérivées}\n\\begin{itemize}\n\\item Produit : $(u v)' = u'v + uv'$.\n\\item Quotient : $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$.\n\\end{itemize}\nPour une composée : $(f \\circ g)' = (f' \\circ g)\\, g'$. Exemple : $(e^{2x}\\cos x)' = e^{2x}(2\\cos x - \\sin x)$.\n",
+   "durationMin": 15,
+   "difficulty": 3,
+   "provenance": {
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-12-12"
+   }
+  },
+  {
+   "id": "ise-integrales",
+   "topic": "ise_integration",
+   "title": "[Exemple] Calcul intégral et y′ = ay",
+   "format": "latex",
+   "body": "\\section{Calcul intégral}\n\\subsection{Intégration par parties}\n\\begin{theorem}\nSi $u$ et $v$ sont de classe $C^1$ sur $[a, b]$ :\n\\[ \\int_a^b u'(x)\\,v(x)\\,dx = \\Big[ u(x)\\,v(x) \\Big]_a^b - \\int_a^b u(x)\\,v'(x)\\,dx. \\]\n\\end{theorem}\n\\begin{example}\nAvec $u' = e^x$ et $v = x$ : $\\displaystyle \\int_0^1 x e^x\\,dx = \\big[ x e^x - e^x \\big]_0^1 = 1$.\n\\end{example}\n\n\\subsection{Changement de variable}\nSi $\\varphi$ est de classe $C^1$ : $\\displaystyle \\int_{\\varphi(a)}^{\\varphi(b)} f(u)\\,du = \\int_a^b f(\\varphi(x))\\,\\varphi'(x)\\,dx$.\n\n\\begin{example}\n$\\displaystyle \\int_0^1 \\frac{2x}{1 + x^2}\\,dx = \\big[ \\ln(1 + x^2) \\big]_0^1 = \\ln 2$ (avec $u = 1 + x^2$).\n\\end{example}\n\n\\subsection{Équations différentielles $y' = ay$}\n\\begin{theorem}\nLes solutions de $y' = ay$ sont les fonctions $y(x) = Ce^{ax}$. Le problème de Cauchy\n\\[ \\begin{cases} y' = ay \\\\ y(x_0) = y_0 \\end{cases} \\]\na pour unique solution $y(x) = y_0\\,e^{a(x - x_0)}$.\n\\end{theorem}\n\\begin{remark}\nPour $y' = ay + b$ avec $a \\neq 0$, on ajoute la solution constante $-\\dfrac{b}{a}$ : $y = Ce^{ax} - \\dfrac{b}{a}$.\n\\end{remark}\n",
+   "durationMin": 20,
+   "difficulty": 3,
+   "provenance": {
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-12-12"
+   }
+  },
+  {
+   "id": "ise-geometrie",
+   "topic": "ise_geometrie",
+   "title": "[Exemple] Vecteurs, produit scalaire, plans",
+   "format": "latex",
+   "body": "\\section{Vecteurs, produit scalaire, plans}\n\\subsection{Produit scalaire}\nPour $\\vec{u} = \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$ et $\\vec{v} = \\begin{pmatrix} x' \\\\ y' \\\\ z' \\end{pmatrix}$ :\n\\[ \\vec{u} \\cdot \\vec{v} = xx' + yy' + zz', \\qquad \\|\\vec{u}\\| = \\sqrt{x^2 + y^2 + z^2}. \\]\n\\begin{property}\n$\\vec{u} \\perp \\vec{v} \\iff \\vec{u} \\cdot \\vec{v} = 0$ et $\\cos\\theta = \\dfrac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\|\\,\\|\\vec{v}\\|}$.\n\\end{property}\n\n\\subsection{Plans de l'espace}\nUn plan de vecteur normal $\\vec{n} = (a, b, c)$ a une équation $ax + by + cz + d = 0$. La distance d'un point $M(x_0, y_0, z_0)$ à ce plan est\n\\[ d(M, \\mathcal{P}) = \\frac{|a x_0 + b y_0 + c z_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}. \\]\n\\begin{example}\nPour $M(2, 1, 0)$ et $x + 2y - 2z + 1 = 0$ : $d = \\dfrac{5}{3}$.\n\\end{example}\n",
+   "durationMin": 12,
+   "difficulty": 2,
+   "provenance": {
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-12-12"
+   }
+  },
+  {
+   "id": "ise-probas",
+   "topic": "ise_probabilites",
+   "title": "[Exemple] Probabilités",
+   "format": "latex",
+   "body": "\\section{Probabilités}\n\\subsection{Dénombrement}\nLe nombre de façons de choisir $p$ éléments parmi $n$ est $\\dbinom{n}{p} = \\dfrac{n!}{p!\\,(n-p)!}$ ; par exemple $\\dbinom{10}{3} = 120$.\n\n\\subsection{Probabilités conditionnelles}\n\\begin{definition}\nSi $P(B) > 0$ : $P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$.\n\\end{definition}\n\\begin{theorem}[Probabilités totales et Bayes]\nSi $(B_1, \\dots, B_n)$ est un système complet d'événements :\n\\[ P(A) = \\sum_{i=1}^{n} P(B_i)\\,P(A \\mid B_i), \\qquad P(B_j \\mid A) = \\frac{P(B_j)\\,P(A \\mid B_j)}{P(A)}. \\]\n\\end{theorem}\n\n\\subsection{Variable aléatoire discrète}\n\\[ E(X) = \\sum_i x_i\\, p_i, \\qquad V(X) = E(X^2) - E(X)^2. \\]\nLoi binomiale $\\mathcal{B}(n, p)$ : $P(X = k) = \\dbinom{n}{k} p^k (1-p)^{n-k}$, $E(X) = np$, $V(X) = np(1-p)$.\n",
+   "durationMin": 15,
+   "difficulty": 3,
+   "provenance": {
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-12-12"
+   }
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cx-module",
+   "topic": "ise_complexes",
+   "front": "Module de $z = a + ib$ ?",
+   "back": "$|z| = \\sqrt{a^2 + b^2}$ et $z\\overline{z} = |z|^2$"
+  },
+  {
+   "id": "cx-moivre",
+   "topic": "ise_complexes",
+   "front": "Formule de Moivre ?",
+   "back": "$(\\cos\\theta + i\\sin\\theta)^n = \\cos n\\theta + i\\sin n\\theta$"
+  },
+  {
+   "id": "cx-euler",
+   "topic": "ise_complexes",
+   "front": "Que vaut $e^{i\\pi}$ ?",
+   "back": "$-1$ (identité d'Euler : $e^{i\\pi} + 1 = 0$)"
+  },
+  {
+   "id": "cx-racines",
+   "topic": "ise_complexes",
+   "front": "Racines $n$-ièmes de l'unité ?",
+   "back": "$e^{2ik\\pi/n}$ pour $k = 0, \\dots, n-1$ ; leur somme est nulle pour $n \\geq 2$."
+  },
+  {
+   "id": "fn-sinx",
+   "topic": "ise_fonctions",
+   "front": "$\\lim_{x \\to 0} \\frac{\\sin x}{x}$ ?",
+   "back": "$1$"
+  },
+  {
+   "id": "fn-tvi",
+   "topic": "ise_fonctions",
+   "front": "Énoncé du TVI ?",
+   "back": "f continue sur [a, b] : f prend toute valeur comprise entre f(a) et f(b). Unicité si f strictement monotone."
+  },
+  {
+   "id": "fn-quot",
+   "topic": "ise_fonctions",
+   "front": "Dérivée de $\\frac{u}{v}$ ?",
+   "back": "$\\frac{u'v - uv'}{v^2}$"
+  },
+  {
+   "id": "su-arith",
+   "topic": "ise_suites",
+   "front": "Somme des $n$ premiers termes d'une suite arithmétique ?",
+   "back": "$n \\times \\frac{\\text{premier} + \\text{dernier}}{2}$"
+  },
+  {
+   "id": "su-geo",
+   "topic": "ise_suites",
+   "front": "Somme $1 + q + \\dots + q^{n}$ ($q \\neq 1$) ?",
+   "back": "$\\frac{1 - q^{n+1}}{1 - q}$"
+  },
+  {
+   "id": "in-parties",
+   "topic": "ise_integration",
+   "front": "Intégration par parties ?",
+   "back": "$\\int_a^b u'v = [uv]_a^b - \\int_a^b uv'$"
+  },
+  {
+   "id": "us-ln",
+   "topic": "ise_usuelles",
+   "front": "$\\ln(ab)$ pour $a, b > 0$ ?",
+   "back": "$\\ln a + \\ln b$"
+  },
+  {
+   "id": "ed-ay",
+   "topic": "ise_equadiff",
+   "front": "Solutions de $y' = ay$ ?",
+   "back": "$y = Ce^{ax}$, $C \\in \\mathbb{R}$"
+  },
+  {
+   "id": "ge-scalaire",
+   "topic": "ise_geometrie",
+   "front": "Produit scalaire en coordonnées ?",
+   "back": "$xx' + yy' + zz'$"
+  },
+  {
+   "id": "ge-dist",
+   "topic": "ise_geometrie",
+   "front": "Distance d'un point à un plan ?",
+   "back": "$\\frac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}$"
+  },
+  {
+   "id": "pr-bayes",
+   "topic": "ise_probabilites",
+   "front": "Formule de Bayes ?",
+   "back": "$P(B|A) = \\frac{P(B)P(A|B)}{P(A)}$"
+  },
+  {
+   "id": "pr-binom",
+   "topic": "ise_probabilites",
+   "front": "$E(X)$ et $V(X)$ pour $\\mathcal{B}(n, p)$ ?",
+   "back": "$E(X) = np$, $V(X) = np(1-p)$"
+  },
+  {
+   "id": "st-var",
+   "topic": "ise_statistique",
+   "front": "Formule de la variance ?",
+   "back": "$V(X) = E(X^2) - E(X)^2$"
+  }
+ ],
+ "questions": [
+  {
+   "id": "ise-cx01",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Quel est le module du nombre complexe $z = 3 + 4i$ ?",
+   "explanation": "$|z| = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "7",
+     "correct": false
+    },
+    {
+     "label": "5",
+     "correct": true
+    },
+    {
+     "label": "25",
+     "correct": false
+    },
+    {
+     "label": "$\\sqrt{7}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-cx02",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Calculer $(1 + 2i)(3 - i)$.",
+   "explanation": "$(1+2i)(3-i) = 3 - i + 6i - 2i^2 = 3 + 5i + 2 = 5 + 5i$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "3 − 2i",
+     "correct": false
+    },
+    {
+     "label": "1 + 5i",
+     "correct": false
+    },
+    {
+     "label": "5 − 5i",
+     "correct": false
+    },
+    {
+     "label": "5 + 5i",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-cx03",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Écrire $\\frac{2 + i}{1 - i}$ sous forme algébrique.",
+   "explanation": "On multiplie par le conjugué : $\\frac{(2+i)(1+i)}{2} = \\frac{1 + 3i}{2}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$\\frac{1}{2} + \\frac{3}{2}i$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{3}{2} + \\frac{1}{2}i$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{2} - \\frac{3}{2}i$",
+     "correct": false
+    },
+    {
+     "label": "1 + 3i",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-cx04",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Un argument de $z = 1 + i\\sqrt{3}$ est :",
+   "explanation": "$|z| = 2$, $\\cos\\theta = \\frac{1}{2}$ et $\\sin\\theta = \\frac{\\sqrt{3}}{2}$, donc $\\theta = \\frac{\\pi}{3}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$\\frac{\\pi}{6}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{2\\pi}{3}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{\\pi}{3}$",
+     "correct": true
+    },
+    {
+     "label": "$-\\frac{\\pi}{3}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-cx05",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Calculer $(1 + i)^8$.",
+   "explanation": "$(1+i)^2 = 2i$, donc $(1+i)^8 = (2i)^4 = 16 i^4 = 16$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "8",
+     "correct": false
+    },
+    {
+     "label": "16i",
+     "correct": false
+    },
+    {
+     "label": "16",
+     "correct": true
+    },
+    {
+     "label": "−16",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-cx06",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Soit $z = \\cos\\frac{\\pi}{3} + i\\sin\\frac{\\pi}{3}$. Que vaut $z^6$ ?",
+   "explanation": "Formule de Moivre : $z^6 = \\cos 2\\pi + i\\sin 2\\pi = 1$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "1",
+     "correct": true
+    },
+    {
+     "label": "−1",
+     "correct": false
+    },
+    {
+     "label": "i",
+     "correct": false
+    },
+    {
+     "label": "6",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-cx07",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Quel est le produit des trois solutions complexes de l'équation $z^3 = 8$ ?",
+   "explanation": "Les solutions sont $2$, $2e^{2i\\pi/3}$ et $2e^{4i\\pi/3}$ : leur produit vaut $8e^{2i\\pi} = 8$ (relations coefficients-racines).",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "−8",
+     "correct": false
+    },
+    {
+     "label": "24",
+     "correct": false
+    },
+    {
+     "label": "8",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-cx08",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Résoudre dans $ℂ$ : $z^2 + 2z + 5 = 0$.",
+   "explanation": "$\\Delta = 4 - 20 = -16 = (4i)^2$, donc $z = \\frac{-2 \\pm 4i}{2} = -1 \\pm 2i$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "1 ± 2i",
+     "correct": false
+    },
+    {
+     "label": "−1 ± 2i",
+     "correct": true
+    },
+    {
+     "label": "−1 ± 4i",
+     "correct": false
+    },
+    {
+     "label": "−2 ± 4i",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-cx09",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Que vaut $e^{i\\pi}$ ?",
+   "explanation": "$e^{i\\pi} = \\cos\\pi + i\\sin\\pi = -1$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "−1",
+     "correct": true
+    },
+    {
+     "label": "i",
+     "correct": false
+    },
+    {
+     "label": "−i",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-cx10",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Quel est le module de $\\frac{1 + i\\sqrt{3}}{1 - i}$ ?",
+   "explanation": "$\\frac{|1 + i\\sqrt{3}|}{|1 - i|} = \\frac{2}{\\sqrt{2}} = \\sqrt{2}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{\\sqrt{2}}{2}$",
+     "correct": false
+    },
+    {
+     "label": "$2\\sqrt{2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\sqrt{2}$",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-cx11",
+   "topic": "ise_complexes",
+   "chapter": "complexes",
+   "kind": "single",
+   "statement": "Quelle est la somme des racines cinquièmes de l'unité ?",
+   "explanation": "Les racines sont $e^{2ik\\pi/5}$, $k = 0,\\dots,4$ ; leur somme est nulle (somme d'une suite géométrique de raison $\\ne 1$ dont la raison élevée à la puissance 5 vaut 1).",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "0",
+     "correct": true
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "5",
+     "correct": false
+    },
+    {
+     "label": "−1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn01",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Calculer $\\lim_{x \\to 0} \\frac{\\sin 3x}{x}$.",
+   "explanation": "$\\frac{\\sin 3x}{x} = 3 \\cdot \\frac{\\sin 3x}{3x} \\to 3 \\times 1 = 3$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "3",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{1}{3}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn02",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Calculer $\\lim_{x \\to +\\infty} \\frac{3x^2 + 1}{x^2 - 5x}$.",
+   "explanation": "On factorise par $x^2$ : $\\frac{3 + 1/x^2}{1 - 5/x} \\to 3$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "3",
+     "correct": true
+    },
+    {
+     "label": "−5",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn03",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Calculer $\\lim_{x \\to 0} \\frac{e^x - 1}{x}$.",
+   "explanation": "C'est le nombre dérivé de $\\exp$ en $0$ : $\\exp'(0) = 1$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "1",
+     "correct": true
+    },
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "−1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn04",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Calculer $\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1}$.",
+   "explanation": "Pour $x \\ne 1$, $\\frac{x^2-1}{x-1} = x + 1 \\to 2$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{2}$",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-fn05",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Calculer $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$.",
+   "explanation": "$1 - \\cos x = 2\\sin^2\\frac{x}{2}$, donc le quotient tend vers $\\frac{1}{2}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{2}$",
+     "correct": true
+    },
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn06",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Quelle est la dérivée de $f(x) = x \\ln x$ sur $]0, +\\infty[$ ?",
+   "explanation": "$f'(x) = 1 \\cdot \\ln x + x \\cdot \\frac{1}{x} = \\ln x + 1$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$\\ln x$",
+     "correct": false
+    },
+    {
+     "label": "$\\ln x + 1$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{1}{x}$",
+     "correct": false
+    },
+    {
+     "label": "$\\ln x + x$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn07",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Quelle est la dérivée de $f(x) = e^{2x}\\cos x$ ?",
+   "explanation": "$f'(x) = 2e^{2x}\\cos x - e^{2x}\\sin x = e^{2x}(2\\cos x - \\sin x)$.",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "$e^{2x}(\\cos x - \\sin x)$",
+     "correct": false
+    },
+    {
+     "label": "$2e^{2x}\\cos x$",
+     "correct": false
+    },
+    {
+     "label": "$-2e^{2x}\\sin x$",
+     "correct": false
+    },
+    {
+     "label": "$e^{2x}(2\\cos x - \\sin x)$",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-fn08",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Quelle est la dérivée de $f(x) = \\frac{x^2 + 1}{x + 1}$ sur $]-1, +\\infty[$ ?",
+   "explanation": "$f'(x) = \\frac{2x(x+1) - (x^2+1)}{(x+1)^2} = \\frac{x^2 + 2x - 1}{(x+1)^2}$.",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "$\\frac{x^2 + 2x - 1}{(x+1)^2}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{2x}{(x+1)^2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{x^2 - 2x - 1}{(x+1)^2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{2x}{1}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn09",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Combien de solutions réelles l'équation $x^3 + x - 1 = 0$ admet-elle ?",
+   "explanation": "$f(x) = x^3 + x - 1$ est strictement croissante ($f' = 3x^2 + 1 > 0$), continue, avec $f(0) = -1 < 0 < f(1) = 1$ : le théorème des valeurs intermédiaires donne exactement une solution.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "1",
+     "correct": true
+    },
+    {
+     "label": "3",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn10",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Soit $f(x) = \\frac{x^2 - 4}{x - 2}$ pour $x \\ne 2$. Quelle valeur donner à $f(2)$ pour que $f$ soit continue en $2$ ?",
+   "explanation": "Pour $x \\ne 2$, $f(x) = x + 2 \\to 4$ : il faut $f(2) = 4$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "4",
+     "correct": true
+    },
+    {
+     "label": "1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-fn11",
+   "topic": "ise_fonctions",
+   "chapter": "fonctions",
+   "kind": "single",
+   "statement": "Quelle est l'équation de la tangente à la courbe de $f(x) = x^2$ au point d'abscisse $3$ ?",
+   "explanation": "$f'(3) = 6$ et $f(3) = 9$ : $y = 6(x - 3) + 9 = 6x - 9$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "y = 6x − 9",
+     "correct": true
+    },
+    {
+     "label": "y = 6x + 9",
+     "correct": false
+    },
+    {
+     "label": "y = 3x − 9",
+     "correct": false
+    },
+    {
+     "label": "y = 9x − 6",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-su01",
+   "topic": "ise_suites",
+   "chapter": "suites",
+   "kind": "single",
+   "statement": "Soit $(u_n)$ définie par $u_0 = 2$ et $u_{n+1} = 3u_n - 1$. Que vaut $u_3$ ?",
+   "explanation": "$u_1 = 5$, $u_2 = 14$, $u_3 = 41$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "27",
+     "correct": false
+    },
+    {
+     "label": "38",
+     "correct": false
+    },
+    {
+     "label": "44",
+     "correct": false
+    },
+    {
+     "label": "41",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-su02",
+   "topic": "ise_suites",
+   "chapter": "suites",
+   "kind": "single",
+   "statement": "$(u_n)$ est arithmétique de premier terme $u_0 = 5$ et de raison $3$. Calculer $u_0 + u_1 + \\dots + u_9$.",
+   "explanation": "Dix termes, $u_9 = 32$ : somme $= 10 \\times \\frac{5 + 32}{2} = 185$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "175",
+     "correct": false
+    },
+    {
+     "label": "185",
+     "correct": true
+    },
+    {
+     "label": "160",
+     "correct": false
+    },
+    {
+     "label": "190",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-su03",
+   "topic": "ise_suites",
+   "chapter": "suites",
+   "kind": "single",
+   "statement": "Calculer la somme $1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots$ (série géométrique de raison $\\frac{1}{2}$).",
+   "explanation": "$\\sum_{k \\ge 0} (1/2)^k = \\frac{1}{1 - 1/2} = 2$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{3}{2}$",
+     "correct": false
+    },
+    {
+     "label": "4",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-su04",
+   "topic": "ise_suites",
+   "chapter": "suites",
+   "kind": "single",
+   "statement": "Quelle est la limite de $u_n = \\frac{2n + 1}{n + 3}$ quand $n \\to +\\infty$ ?",
+   "explanation": "$u_n = \\frac{2 + 1/n}{1 + 3/n} \\to 2$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "$\\frac{1}{3}$",
+     "correct": false
+    },
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-su05",
+   "topic": "ise_suites",
+   "chapter": "suites",
+   "kind": "single",
+   "statement": "Soit $u_0 = 0$ et $u_{n+1} = \\frac{u_n}{2} + 1$. Quelle est la limite de $(u_n)$ ?",
+   "explanation": "La suite est croissante et majorée par $2$ ; la limite $\\ell$ vérifie $\\ell = \\frac{\\ell}{2} + 1$, donc $\\ell = 2$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "2",
+     "correct": true
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "4",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-su06",
+   "topic": "ise_suites",
+   "chapter": "suites",
+   "kind": "single",
+   "statement": "Calculer $\\sum_{k=1}^{10} k^2$.",
+   "explanation": "$\\frac{n(n+1)(2n+1)}{6}$ avec $n = 10$ : $\\frac{10 \\cdot 11 \\cdot 21}{6} = 385$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "55",
+     "correct": false
+    },
+    {
+     "label": "3025",
+     "correct": false
+    },
+    {
+     "label": "385",
+     "correct": true
+    },
+    {
+     "label": "330",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-su07",
+   "topic": "ise_suites",
+   "chapter": "suites",
+   "kind": "single",
+   "statement": "Soit $u_0 = 0$, $u_1 = 1$ et $u_{n+2} = u_{n+1} + u_n$. Que vaut $u_{10}$ ?",
+   "explanation": "0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55 : $u_{10} = 55$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "89",
+     "correct": false
+    },
+    {
+     "label": "34",
+     "correct": false
+    },
+    {
+     "label": "55",
+     "correct": true
+    },
+    {
+     "label": "144",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-su08",
+   "topic": "ise_suites",
+   "chapter": "suites",
+   "kind": "single",
+   "statement": "Quelle est la limite de $u_n = n \\sin\\frac{1}{n}$ ?",
+   "explanation": "Avec $t = \\frac{1}{n} \\to 0$ : $\\frac{\\sin t}{t} \\to 1$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "1",
+     "correct": true
+    },
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "−1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-in01",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Calculer $\\int_0^1 x e^x \\, dx$.",
+   "explanation": "Par parties ($u = x$, $v' = e^x$) : $[xe^x - e^x]_0^1 = (e - e) - (0 - 1) = 1$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$e - 1$",
+     "correct": false
+    },
+    {
+     "label": "$e$",
+     "correct": false
+    },
+    {
+     "label": "0",
+     "correct": false
+    },
+    {
+     "label": "1",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-in02",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Calculer $\\int_1^e \\frac{\\ln x}{x} \\, dx$.",
+   "explanation": "Avec $u = \\ln x$ : $\\left[\\frac{(\\ln x)^2}{2}\\right]_1^e = \\frac{1}{2}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{2}$",
+     "correct": true
+    },
+    {
+     "label": "$e$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{e}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-in03",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Calculer $\\int_0^{\\pi/2} x \\cos x \\, dx$.",
+   "explanation": "Par parties : $[x \\sin x]_0^{\\pi/2} - \\int_0^{\\pi/2}\\sin x\\,dx = \\frac{\\pi}{2} - 1$.",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "$\\frac{\\pi}{2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{\\pi}{2} - 1$",
+     "correct": true
+    },
+    {
+     "label": "$1 - \\frac{\\pi}{2}$",
+     "correct": false
+    },
+    {
+     "label": "1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-in04",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Calculer $\\int_0^1 \\frac{2x}{1 + x^2} \\, dx$.",
+   "explanation": "Avec $u = 1 + x^2$, $du = 2x\\,dx$ : $[\\ln(1 + x^2)]_0^1 = \\ln 2$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "$\\ln 3$",
+     "correct": false
+    },
+    {
+     "label": "$2\\ln 2$",
+     "correct": false
+    },
+    {
+     "label": "$\\ln 2$",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-in05",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Calculer $\\int_0^1 x\\sqrt{1 + x^2} \\, dx$.",
+   "explanation": "Avec $u = 1 + x^2$ : $\\frac{1}{2}\\int_1^2 \\sqrt{u}\\,du = \\frac{1}{3}\\left(2\\sqrt{2} - 1\\right)$.",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "$\\frac{2\\sqrt{2} - 1}{3}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{2\\sqrt{2}}{3}$",
+     "correct": false
+    },
+    {
+     "label": "$2\\sqrt{2} - 1$",
+     "correct": false
+    },
+    {
+     "label": "$\\sqrt{2} - 1$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-in06",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Quelle est l'aire du domaine compris entre les courbes de $y = x$ et $y = x^2$ sur $[0, 1]$ ?",
+   "explanation": "$\\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "$\\frac{1}{3}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{6}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{1}{12}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-in07",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Quelle est la valeur moyenne de $\\sin^2 x$ sur $[0, \\pi]$ ?",
+   "explanation": "$\\sin^2 x = \\frac{1 - \\cos 2x}{2}$ : $\\frac{1}{\\pi}\\int_0^\\pi \\sin^2 x\\,dx = \\frac{1}{2}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{\\pi}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{2}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{\\pi}{2}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-in08",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Calculer $\\int_0^1 \\frac{dx}{1 + x^2}$.",
+   "explanation": "Une primitive est $\\arctan x$ : $\\arctan 1 - \\arctan 0 = \\frac{\\pi}{4}$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "$\\frac{\\pi}{4}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{\\pi}{2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\ln 2$",
+     "correct": false
+    },
+    {
+     "label": "1",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-in09",
+   "topic": "ise_integration",
+   "chapter": "integration",
+   "kind": "single",
+   "statement": "Calculer $\\int_{-1}^{1} x^3 \\, dx$.",
+   "explanation": "La fonction $x \\mapsto x^3$ est impaire : l'intégrale sur $[-1, 1]$ est nulle.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "$\\frac{1}{2}$",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "−1",
+     "correct": false
+    },
+    {
+     "label": "0",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-us01",
+   "topic": "ise_usuelles",
+   "chapter": "usuelles",
+   "kind": "single",
+   "statement": "Simplifier $\\ln 8 - 3\\ln 2$.",
+   "explanation": "$\\ln 8 = 3\\ln 2$, donc la différence vaut $0$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "$\\ln 2$",
+     "correct": false
+    },
+    {
+     "label": "0",
+     "correct": true
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "$2\\ln 2$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-us02",
+   "topic": "ise_usuelles",
+   "chapter": "usuelles",
+   "kind": "single",
+   "statement": "Résoudre $e^{2x} = 5$.",
+   "explanation": "$2x = \\ln 5$, donc $x = \\frac{\\ln 5}{2}$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "$\\ln 10$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{\\ln 5}{2}$",
+     "correct": true
+    },
+    {
+     "label": "$2\\ln 5$",
+     "correct": false
+    },
+    {
+     "label": "$\\ln\\frac{5}{2}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-us03",
+   "topic": "ise_usuelles",
+   "chapter": "usuelles",
+   "kind": "single",
+   "statement": "Résoudre $\\ln(x - 1) + \\ln(x + 1) = \\ln 8$.",
+   "explanation": "Domaine : $x > 1$. Alors $x^2 - 1 = 8$, $x = 3$ (on rejette $-3$).",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "x = 9",
+     "correct": false
+    },
+    {
+     "label": "x = 7",
+     "correct": false
+    },
+    {
+     "label": "$x = \\sqrt{7}$",
+     "correct": false
+    },
+    {
+     "label": "x = 3",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-us04",
+   "topic": "ise_usuelles",
+   "chapter": "usuelles",
+   "kind": "single",
+   "statement": "Quelle est la somme des solutions de $\\sin x = \\frac{1}{2}$ dans $[0, \\pi]$ ?",
+   "explanation": "Les solutions sont $\\frac{\\pi}{6}$ et $\\frac{5\\pi}{6}$ ; leur somme vaut $\\pi$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$\\pi$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{\\pi}{6}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{5\\pi}{6}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{2\\pi}{3}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-us05",
+   "topic": "ise_usuelles",
+   "chapter": "usuelles",
+   "kind": "single",
+   "statement": "Si $\\sin x = \\frac{1}{3}$, que vaut $\\cos 2x$ ?",
+   "explanation": "$\\cos 2x = 1 - 2\\sin^2 x = 1 - \\frac{2}{9} = \\frac{7}{9}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$\\frac{1}{9}$",
+     "correct": false
+    },
+    {
+     "label": "$-\\frac{7}{9}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{7}{9}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{8}{9}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-us06",
+   "topic": "ise_usuelles",
+   "chapter": "usuelles",
+   "kind": "single",
+   "statement": "Calculer $8^{2/3}$.",
+   "explanation": "$8^{2/3} = (8^{1/3})^2 = 2^2 = 4$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{16}{3}$",
+     "correct": false
+    },
+    {
+     "label": "4",
+     "correct": true
+    },
+    {
+     "label": "12",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-us07",
+   "topic": "ise_usuelles",
+   "chapter": "usuelles",
+   "kind": "single",
+   "statement": "Quel est le plus petit entier naturel $n$ pour lequel $\\ln(n^2 - 4)$ est défini ?",
+   "explanation": "Il faut $n^2 - 4 > 0$, soit $|n| > 2$ : le plus petit entier naturel convenable est $3$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "3",
+     "correct": true
+    },
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "4",
+     "correct": false
+    },
+    {
+     "label": "5",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-us08",
+   "topic": "ise_usuelles",
+   "chapter": "usuelles",
+   "kind": "single",
+   "statement": "Quelle est la limite de $x \\ln x$ quand $x \\to 0^+$ ?",
+   "explanation": "Croissances comparées : $x \\ln x \\to 0$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "−1",
+     "correct": false
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "0",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-ed01",
+   "topic": "ise_equadiff",
+   "chapter": "equadiff",
+   "kind": "single",
+   "statement": "Quelle est la solution de $y' = 3y$ avec $y(0) = 2$ ?",
+   "explanation": "Les solutions sont $y = Ce^{3x}$ ; $y(0) = 2$ donne $C = 2$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "$3e^{2x}$",
+     "correct": false
+    },
+    {
+     "label": "$2e^{3x}$",
+     "correct": true
+    },
+    {
+     "label": "$2e^{x/3}$",
+     "correct": false
+    },
+    {
+     "label": "$2e^{-3x}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-ed02",
+   "topic": "ise_equadiff",
+   "chapter": "equadiff",
+   "kind": "single",
+   "statement": "Soit $y$ la solution de $y' + 2y = 0$ telle que $y(1) = 1$. Que vaut $y(0)$ ?",
+   "explanation": "$y = Ce^{-2x}$ et $y(1) = Ce^{-2} = 1$, donc $C = e^2 = y(0)$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$e^{-2}$",
+     "correct": false
+    },
+    {
+     "label": "$e^2$",
+     "correct": true
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-ed03",
+   "topic": "ise_equadiff",
+   "chapter": "equadiff",
+   "kind": "single",
+   "statement": "Soit $y$ la solution de $y' = 2y + 6$ avec $y(0) = 1$. Quelle est son expression ?",
+   "explanation": "Solution particulière $-3$ ; solution générale $Ce^{2x} - 3$ ; $y(0) = 1$ donne $C = 4$.",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "$e^{2x}$",
+     "correct": false
+    },
+    {
+     "label": "$3e^{2x} - 2$",
+     "correct": false
+    },
+    {
+     "label": "$4e^{2x} + 3$",
+     "correct": false
+    },
+    {
+     "label": "$4e^{2x} - 3$",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-ed04",
+   "topic": "ise_equadiff",
+   "chapter": "equadiff",
+   "kind": "single",
+   "statement": "Une quantité vérifie $y' = -0{,}5\\,y$. Au bout de quel temps $t$ est-elle divisée par 2 ?",
+   "explanation": "$y(t) = y(0)e^{-t/2}$ ; $e^{-t/2} = \\frac{1}{2}$ donne $t = 2\\ln 2 \\approx 1{,}39$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$2\\ln 2$",
+     "correct": true
+    },
+    {
+     "label": "$\\ln 2$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{\\ln 2}{2}$",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-ge01",
+   "topic": "ise_geometrie",
+   "chapter": "geometrie",
+   "kind": "single",
+   "statement": "Calculer le produit scalaire de $u = (1, 2, 3)$ et $v = (2, -1, 4)$.",
+   "explanation": "$1 \\cdot 2 + 2 \\cdot (-1) + 3 \\cdot 4 = 2 - 2 + 12 = 12$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "8",
+     "correct": false
+    },
+    {
+     "label": "14",
+     "correct": false
+    },
+    {
+     "label": "12",
+     "correct": true
+    },
+    {
+     "label": "16",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-ge02",
+   "topic": "ise_geometrie",
+   "chapter": "geometrie",
+   "kind": "single",
+   "statement": "Quelle est la norme du vecteur $u = (2, 3, 6)$ ?",
+   "explanation": "$\\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "11",
+     "correct": false
+    },
+    {
+     "label": "5",
+     "correct": false
+    },
+    {
+     "label": "7",
+     "correct": true
+    },
+    {
+     "label": "13",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-ge03",
+   "topic": "ise_geometrie",
+   "chapter": "geometrie",
+   "kind": "single",
+   "statement": "Pour quelle valeur de $m$ les vecteurs $u = (1, -2, 1)$ et $v = (3, 1, m)$ sont-ils orthogonaux ?",
+   "explanation": "$u \\cdot v = 3 - 2 + m = 1 + m = 0$, donc $m = -1$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "m = −1",
+     "correct": true
+    },
+    {
+     "label": "m = 1",
+     "correct": false
+    },
+    {
+     "label": "m = −5",
+     "correct": false
+    },
+    {
+     "label": "m = 5",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-ge04",
+   "topic": "ise_geometrie",
+   "chapter": "geometrie",
+   "kind": "single",
+   "statement": "Quelle est une équation du plan passant par $A(1,0,0)$, $B(0,1,0)$ et $C(0,0,1)$ ?",
+   "explanation": "Un vecteur normal est $AB \\times AC = (1, 1, 1)$ (produit vectoriel des vecteurs $AB$ et $AC$) ; avec $A$ : $x + y + z = 1$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "x + y + z = 0",
+     "correct": false
+    },
+    {
+     "label": "x + y − z = 1",
+     "correct": false
+    },
+    {
+     "label": "2x + y + z = 1",
+     "correct": false
+    },
+    {
+     "label": "x + y + z = 1",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-ge05",
+   "topic": "ise_geometrie",
+   "chapter": "geometrie",
+   "kind": "single",
+   "statement": "Quelle est la distance du point $M(2, 1, 0)$ au plan d'équation $x + 2y - 2z + 1 = 0$ ?",
+   "explanation": "$d = \\frac{|2 + 2 - 0 + 1|}{\\sqrt{1 + 4 + 4}} = \\frac{5}{3}$.",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "5",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{5}{3}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{5}{9}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{3}{5}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-ge06",
+   "topic": "ise_geometrie",
+   "chapter": "geometrie",
+   "kind": "single",
+   "statement": "Quel est l'angle entre $u = (1, 0, 0)$ et $v = (1, 1, 0)$ ?",
+   "explanation": "$\\cos\\theta = \\frac{u \\cdot v}{\\|u\\|\\|v\\|} = \\frac{1}{\\sqrt{2}}$, donc $\\theta = \\frac{\\pi}{4}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$\\frac{\\pi}{2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{\\pi}{4}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{\\pi}{3}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{\\pi}{6}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-ge07",
+   "topic": "ise_geometrie",
+   "chapter": "geometrie",
+   "kind": "single",
+   "statement": "Quelle est l'aire du parallélogramme construit sur $u = (2, 0, 0)$ et $v = (1, 3, 0)$ ?",
+   "explanation": "Norme du produit vectoriel : $u \\times v = (0, 0, 6)$, d'où l'aire $6$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "3",
+     "correct": false
+    },
+    {
+     "label": "2",
+     "correct": false
+    },
+    {
+     "label": "7",
+     "correct": false
+    },
+    {
+     "label": "6",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-ge08",
+   "topic": "ise_geometrie",
+   "chapter": "geometrie",
+   "kind": "single",
+   "statement": "La droite passe par $A(1, 2, 3)$ et a pour vecteur directeur $d = (1, -1, 2)$. Quel point obtient-on pour $t = 2$ ?",
+   "explanation": "$A + 2d = (1 + 2,\\; 2 - 2,\\; 3 + 4) = (3, 0, 7)$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "(3, 0, 7)",
+     "correct": true
+    },
+    {
+     "label": "(2, 1, 5)",
+     "correct": false
+    },
+    {
+     "label": "(3, 4, 7)",
+     "correct": false
+    },
+    {
+     "label": "(2, 0, 5)",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-pr01",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "Combien y a-t-il de façons de choisir 3 élèves parmi 10 (sans ordre) ?",
+   "explanation": "$C_{10}^{3} = \\frac{10 \\cdot 9 \\cdot 8}{3 \\cdot 2 \\cdot 1} = 120$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "720",
+     "correct": false
+    },
+    {
+     "label": "1000",
+     "correct": false
+    },
+    {
+     "label": "120",
+     "correct": true
+    },
+    {
+     "label": "30",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-pr02",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "Combien d'anagrammes distincts le mot PAPA possède-t-il ?",
+   "explanation": "$\\frac{4!}{2!\\,2!} = 6$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "24",
+     "correct": false
+    },
+    {
+     "label": "12",
+     "correct": false
+    },
+    {
+     "label": "6",
+     "correct": true
+    },
+    {
+     "label": "4",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-pr03",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "On lance deux dés équilibrés. Quelle est la probabilité que la somme soit 7 ?",
+   "explanation": "6 couples favorables sur 36 : $\\frac{6}{36} = \\frac{1}{6}$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "$\\frac{1}{6}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{1}{12}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{7}{36}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{36}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-pr04",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "On sait que $P(A) = 0{,}4$, $P(B) = 0{,}5$ et $P(A \\cap B) = 0{,}2$. Calculer $P(A | B)$.",
+   "explanation": "$P(A | B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{0{,}2}{0{,}5} = 0{,}4$ (ici $A$ et $B$ sont indépendants).",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "0,5",
+     "correct": false
+    },
+    {
+     "label": "0,2",
+     "correct": false
+    },
+    {
+     "label": "0,8",
+     "correct": false
+    },
+    {
+     "label": "0,4",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-pr05",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "Une urne $U_1$ contient 2 boules rouges et 3 bleues, une urne $U_2$ contient 4 rouges et 1 bleue. On choisit une urne au hasard puis on tire une boule. Quelle est la probabilité qu'elle soit rouge ?",
+   "explanation": "Formule des probabilités totales : $\\frac{1}{2}\\cdot\\frac{2}{5} + \\frac{1}{2}\\cdot\\frac{4}{5} = \\frac{3}{5}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$\\frac{1}{2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{3}{5}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{6}{25}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{2}{5}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-pr06",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "Même expérience (urne $U_1$ : 2 rouges, 3 bleues ; urne $U_2$ : 4 rouges, 1 bleue). La boule tirée est rouge. Quelle est la probabilité qu'elle vienne de $U_2$ ?",
+   "explanation": "Bayes : $\\frac{\\frac{1}{2}\\cdot\\frac{4}{5}}{\\frac{3}{5}} = \\frac{2}{3}$.",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "$\\frac{4}{5}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{2}{3}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{1}{2}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{3}{5}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-pr07",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "Soit $X$ de loi binomiale $B(5, \\frac{1}{2})$. Calculer $P(X = 2)$.",
+   "explanation": "$C_{5}^{2}\\left(\\frac{1}{2}\\right)^5 = \\frac{10}{32} = 0{,}3125$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "0,5",
+     "correct": false
+    },
+    {
+     "label": "0,25",
+     "correct": false
+    },
+    {
+     "label": "0,4",
+     "correct": false
+    },
+    {
+     "label": "0,3125",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-pr08",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "$X$ prend les valeurs 0, 1, 2 avec les probabilités 0,2 ; 0,5 ; 0,3. Calculer la variance de $X$.",
+   "explanation": "$E(X) = 1{,}1$, $E(X^2) = 0{,}5 + 1{,}2 = 1{,}7$, donc $V(X) = 1{,}7 - 1{,}21 = 0{,}49$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "0,49",
+     "correct": true
+    },
+    {
+     "label": "1,7",
+     "correct": false
+    },
+    {
+     "label": "1,1",
+     "correct": false
+    },
+    {
+     "label": "0,7",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-pr09",
+   "topic": "ise_probabilites",
+   "chapter": "probabilites",
+   "kind": "single",
+   "statement": "Une urne contient 4 boules rouges et 6 noires. On tire deux boules sans remise. Quelle est la probabilité d'obtenir deux boules rouges ?",
+   "explanation": "$\\frac{C_{4}^{2}}{C_{10}^{2}} = \\frac{6}{45} = \\frac{2}{15}$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "$\\frac{4}{25}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{1}{5}$",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{2}{15}$",
+     "correct": true
+    },
+    {
+     "label": "$\\frac{1}{3}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-st01",
+   "topic": "ise_statistique",
+   "chapter": "statistique",
+   "kind": "single",
+   "statement": "Quelle est la moyenne de la série 12 ; 15 ; 11 ; 18 ; 14 ?",
+   "explanation": "$\\frac{12 + 15 + 11 + 18 + 14}{5} = \\frac{70}{5} = 14$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "15",
+     "correct": false
+    },
+    {
+     "label": "13,5",
+     "correct": false
+    },
+    {
+     "label": "14",
+     "correct": true
+    },
+    {
+     "label": "12",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-st02",
+   "topic": "ise_statistique",
+   "chapter": "statistique",
+   "kind": "single",
+   "statement": "Quel est l'écart-type (population) de la série 2 ; 4 ; 4 ; 4 ; 5 ; 5 ; 7 ; 9 ?",
+   "explanation": "Moyenne 5 ; variance $\\frac{9 + 1 + 1 + 1 + 0 + 0 + 4 + 16}{8} = 4$ ; écart-type $2$.",
+   "difficulty": 2,
+   "choices": [
+    {
+     "label": "2",
+     "correct": true
+    },
+    {
+     "label": "4",
+     "correct": false
+    },
+    {
+     "label": "2,5",
+     "correct": false
+    },
+    {
+     "label": "$\\sqrt{5}$",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-st03",
+   "topic": "ise_statistique",
+   "chapter": "statistique",
+   "kind": "single",
+   "statement": "Quelle est la médiane de la série 7 ; 3 ; 9 ; 1 ; 5 ; 8 ?",
+   "explanation": "Série ordonnée : 1, 3, 5, 7, 8, 9. Effectif pair : médiane $= \\frac{5 + 7}{2} = 6$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "5",
+     "correct": false
+    },
+    {
+     "label": "7",
+     "correct": false
+    },
+    {
+     "label": "5,5",
+     "correct": false
+    },
+    {
+     "label": "6",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "ise-st04",
+   "topic": "ise_statistique",
+   "chapter": "statistique",
+   "kind": "single",
+   "statement": "Points $(x, y)$ : $(1,2)$, $(2,4)$, $(3,5)$, $(4,4)$, $(5,5)$. Quelle est la pente de la droite de régression de $y$ en $x$ ?",
+   "explanation": "$x̄ = 3$, $ȳ = 4$ ; $\\sum (x - x̄)(y - ȳ) = 6$, $\\sum (x - x̄)^2 = 10$ : pente $= 0{,}6$.",
+   "difficulty": 3,
+   "choices": [
+    {
+     "label": "0,5",
+     "correct": false
+    },
+    {
+     "label": "0,6",
+     "correct": true
+    },
+    {
+     "label": "1",
+     "correct": false
+    },
+    {
+     "label": "0,4",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "id": "ise-st05",
+   "topic": "ise_statistique",
+   "chapter": "statistique",
+   "kind": "single",
+   "statement": "Un élève a 10 (coefficient 2), 14 (coefficient 3) et 8 (coefficient 1). Quelle est sa moyenne pondérée ?",
+   "explanation": "$\\frac{2 \\cdot 10 + 3 \\cdot 14 + 1 \\cdot 8}{6} = \\frac{70}{6} = \\frac{35}{3} \\approx 11{,}67$.",
+   "difficulty": 1,
+   "choices": [
+    {
+     "label": "12",
+     "correct": false
+    },
+    {
+     "label": "$\\frac{35}{3}$",
+     "correct": true
+    },
+    {
+     "label": "10,67",
+     "correct": false
+    },
+    {
+     "label": "11",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "mindmaps": [
+  {
+   "id": "ise-programme",
+   "topic": "ise_complexes",
+   "title": "[Exemple] Programme de mathématiques ISE",
+   "nodes": [
+    {
+     "id": "root",
+     "label": "Maths ISE"
+    },
+    {
+     "id": "cx",
+     "label": "Complexes"
+    },
+    {
+     "id": "fn",
+     "label": "Fonctions"
+    },
+    {
+     "id": "su",
+     "label": "Suites"
+    },
+    {
+     "id": "in",
+     "label": "Intégration"
+    },
+    {
+     "id": "us",
+     "label": "Fonctions usuelles"
+    },
+    {
+     "id": "ed",
+     "label": "Équa. diff."
+    },
+    {
+     "id": "ge",
+     "label": "Géométrie"
+    },
+    {
+     "id": "pr",
+     "label": "Probabilités"
+    },
+    {
+     "id": "st",
+     "label": "Statistique"
+    },
+    {
+     "id": "cx1",
+     "label": "Module, argument"
+    },
+    {
+     "id": "cx2",
+     "label": "Moivre"
+    },
+    {
+     "id": "cx3",
+     "label": "Racines n-ièmes"
+    },
+    {
+     "id": "fn1",
+     "label": "Limites"
+    },
+    {
+     "id": "fn2",
+     "label": "TVI"
+    },
+    {
+     "id": "fn3",
+     "label": "Dérivation"
+    },
+    {
+     "id": "in1",
+     "label": "Parties"
+    },
+    {
+     "id": "in2",
+     "label": "Chgt de variable"
+    },
+    {
+     "id": "pr1",
+     "label": "Dénombrement"
+    },
+    {
+     "id": "pr2",
+     "label": "Conditionnelles"
+    },
+    {
+     "id": "pr3",
+     "label": "Loi binomiale"
+    }
+   ],
+   "links": [
+    {
+     "from": "root",
+     "to": "cx"
+    },
+    {
+     "from": "root",
+     "to": "fn"
+    },
+    {
+     "from": "root",
+     "to": "su"
+    },
+    {
+     "from": "root",
+     "to": "in"
+    },
+    {
+     "from": "root",
+     "to": "us"
+    },
+    {
+     "from": "root",
+     "to": "ed"
+    },
+    {
+     "from": "root",
+     "to": "ge"
+    },
+    {
+     "from": "root",
+     "to": "pr"
+    },
+    {
+     "from": "root",
+     "to": "st"
+    },
+    {
+     "from": "cx",
+     "to": "cx1"
+    },
+    {
+     "from": "cx",
+     "to": "cx2"
+    },
+    {
+     "from": "cx",
+     "to": "cx3"
+    },
+    {
+     "from": "fn",
+     "to": "fn1"
+    },
+    {
+     "from": "fn",
+     "to": "fn2"
+    },
+    {
+     "from": "fn",
+     "to": "fn3"
+    },
+    {
+     "from": "in",
+     "to": "in1"
+    },
+    {
+     "from": "in",
+     "to": "in2"
+    },
+    {
+     "from": "pr",
+     "to": "pr1"
+    },
+    {
+     "from": "pr",
+     "to": "pr2"
+    },
+    {
+     "from": "pr",
+     "to": "pr3"
+    }
+   ]
+  }
+ ],
+ "annales": [
+  {
+   "id": "demo-ise-2026",
+   "exam": "ISE-CYCLE-LONG",
+   "year": 2026,
+   "title": "[Exemple] Sujet de démonstration (fictif)",
+   "example": true,
+   "themes": [
+    {
+     "chapter": "complexes",
+     "count": 3
+    },
+    {
+     "chapter": "fonctions",
+     "count": 4
+    },
+    {
+     "chapter": "suites",
+     "count": 2
+    },
+    {
+     "chapter": "integration",
+     "count": 3
+    },
+    {
+     "chapter": "usuelles",
+     "count": 2
+    },
+    {
+     "chapter": "geometrie",
+     "count": 2
+    },
+    {
+     "chapter": "probabilites",
+     "count": 3
+    },
+    {
+     "chapter": "statistique",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,18 +1,12 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { ActivityIndicator, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { MIN_TOUCH, colors, font, radius } from '../../theme/tokens';
+import { PressableScale } from './Motion';
+import { MIN_TOUCH, elevation, font, radius } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'brand';
 
 type Props = {
   label: string;
@@ -25,12 +19,22 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-const VARIANTS: Record<Variant, { bg: string; fg: string; border: string }> = {
-  primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary },
-  secondary: { bg: colors.cardAlt, fg: colors.text, border: colors.border },
-  ghost: { bg: 'transparent', fg: colors.primary, border: 'transparent' },
-  danger: { bg: colors.danger, fg: '#FFFFFF', border: colors.danger },
-};
+const useStyles = makeStyles((colors, mode) => ({
+  base: {
+    minHeight: MIN_TOUCH + 4,
+    paddingHorizontal: 22,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  raised: elevation(colors, mode, 2),
+  full: { alignSelf: 'stretch' },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  icon: { marginEnd: 8 },
+  label: { fontSize: font.body, fontWeight: '800', letterSpacing: 0.2 },
+  inactive: { opacity: 0.45 },
+}));
 
 export default function Button({
   label,
@@ -42,21 +46,29 @@ export default function Button({
   fullWidth = false,
   style,
 }: Props) {
-  const v = VARIANTS[variant];
+  const { styles, colors } = useStyles();
+  const palette: Record<Variant, { bg: string; fg: string; border: string; raised: boolean }> = {
+    primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary, raised: true },
+    brand: { bg: colors.brand, fg: '#2B1300', border: colors.brand, raised: true },
+    secondary: { bg: colors.primarySoft, fg: colors.primary, border: colors.primarySoft, raised: false },
+    ghost: { bg: 'transparent', fg: colors.primary, border: 'transparent', raised: false },
+    danger: { bg: colors.danger, fg: '#FFFFFF', border: colors.danger, raised: true },
+  };
+  const v = palette[variant];
   const inactive = disabled || loading;
 
   return (
-    <Pressable
+    <PressableScale
       onPress={inactive ? undefined : onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: inactive, busy: loading }}
-      style={({ pressed }) => [
+      style={[
         styles.base,
         { backgroundColor: v.bg, borderColor: v.border },
-        fullWidth && styles.full,
-        pressed && styles.pressed,
-        inactive && styles.inactive,
+        v.raised && !inactive ? styles.raised : null,
+        fullWidth ? styles.full : null,
+        inactive ? styles.inactive : null,
         style,
       ]}
     >
@@ -64,29 +76,10 @@ export default function Button({
         <ActivityIndicator color={v.fg} />
       ) : (
         <View style={styles.row}>
-          {icon ? (
-            <Ionicons name={icon} size={20} color={v.fg} style={styles.icon} />
-          ) : null}
+          {icon ? <Ionicons name={icon} size={20} color={v.fg} style={styles.icon} /> : null}
           <Text style={[styles.label, { color: v.fg }]}>{label}</Text>
         </View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
-
-const styles = StyleSheet.create({
-  base: {
-    minHeight: MIN_TOUCH,
-    paddingHorizontal: 20,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  full: { alignSelf: 'stretch' },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  icon: { marginEnd: 8 },
-  label: { fontSize: font.body, fontWeight: '700' },
-  pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
-  inactive: { opacity: 0.5 },
-});

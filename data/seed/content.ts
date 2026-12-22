@@ -349,6 +349,7 @@ export type QuestionSeed = {
   explanation: string;
   difficulty: number;
   points?: number;
+  frequency?: number; // 0 = inconnue (valeur par défaut, jamais inventée)
   answerKey?: { numeric?: number; tolerance?: number; accepted?: string[] };
   choices?: ChoiceSeed[];
 };
@@ -449,5 +450,273 @@ export const PAST_PAPERS: PastPaperSeed[] = [
         answerKey: { accepted: ['Na'] },
       },
     ],
+  },
+];
+
+// ---------- Exercices d'entraînement d'exemple (fictifs, non relus) ----------
+// Ils ne viennent d'aucun concours réel : la fréquence au concours reste inconnue (0).
+export const EXERCISES: QuestionSeed[] = [
+  // Algèbre
+  {
+    key: 'ex_alg1', topic: 'algebre', kind: 'single', difficulty: 1,
+    statement: r`Développer $(x+3)^2$.`,
+    explanation: r`$(a+b)^2 = a^2 + 2ab + b^2$ donc $(x+3)^2 = x^2 + 6x + 9$.`,
+    choices: [c(r`$x^2 + 6x + 9$`, true), c(r`$x^2 + 9$`), c(r`$x^2 + 3x + 9$`), c(r`$x^2 + 6x + 6$`)],
+  },
+  {
+    key: 'ex_alg2', topic: 'algebre', kind: 'numeric', difficulty: 2,
+    statement: r`Résoudre $3x - 7 = 11$. Quelle est la valeur de $x$ ?`,
+    explanation: r`$3x = 18$ donc $x = 6$.`,
+    answerKey: { numeric: 6, tolerance: 0 },
+  },
+  {
+    key: 'ex_alg3', topic: 'algebre', kind: 'true_false', difficulty: 2,
+    statement: r`L'équation $x^2 + 1 = 0$ a deux solutions réelles.`,
+    explanation: r`$x^2 = -1$ est impossible dans les réels : le discriminant vaut $0 - 4 = -4 < 0$. Il n'y a aucune solution réelle.`,
+    choices: [{ label: T }, { label: F, correct: true }],
+  },
+  {
+    key: 'ex_alg4', topic: 'algebre', kind: 'short_text', difficulty: 3,
+    statement: r`Texte à trous : le discriminant de $ax^2 + bx + c$ est $\Delta = b^2 -$ ___.`,
+    explanation: r`Le discriminant est $\Delta = b^2 - 4ac$.`,
+    answerKey: { accepted: ['4ac', '4 a c', '4*a*c', '4×a×c'] },
+  },
+  // Analyse
+  {
+    key: 'ex_ana1', topic: 'analyse', kind: 'single', difficulty: 1,
+    statement: r`Quelle est la dérivée de $5x^2$ ?`,
+    explanation: r`$(5x^2)' = 5 \times 2x = 10x$.`,
+    choices: [c(r`$10x$`, true), c(r`$5x$`), c(r`$10x^2$`), c(r`$\frac{5x^3}{3}$`)],
+  },
+  {
+    key: 'ex_ana2', topic: 'analyse', kind: 'single', difficulty: 2,
+    statement: r`Quelle est la limite de $\frac{1}{x}$ quand $x \to +\infty$ ?`,
+    explanation: r`Quand $x$ devient très grand, $\frac{1}{x}$ se rapproche de $0$.`,
+    choices: [c('$0$', true), c('$1$'), c(r`$+\infty$`), c(r`$-\infty$`)],
+  },
+  {
+    key: 'ex_ana3', topic: 'analyse', kind: 'numeric', difficulty: 2,
+    statement: r`Soit $f(x) = x^2 + 3x$. Calculer $f'(2)$.`,
+    explanation: r`$f'(x) = 2x + 3$ donc $f'(2) = 4 + 3 = 7$.`,
+    answerKey: { numeric: 7, tolerance: 0 },
+  },
+  {
+    key: 'ex_ana4', topic: 'analyse', kind: 'true_false', difficulty: 2,
+    statement: 'Une fonction dérivable en un point est continue en ce point.',
+    explanation: 'C’est un théorème : dérivable implique continue. La réciproque est fausse (par exemple la valeur absolue en 0).',
+    choices: [{ label: T, correct: true }, { label: F }],
+  },
+  // Géométrie
+  {
+    key: 'ex_geo1', topic: 'geometrie', kind: 'numeric', difficulty: 1,
+    statement: 'Quel est le périmètre, en cm, d’un rectangle de 8 cm sur 5 cm ?',
+    explanation: r`$P = 2 \times (8 + 5) = 26$ cm.`,
+    answerKey: { numeric: 26, tolerance: 0 },
+  },
+  {
+    key: 'ex_geo2', topic: 'geometrie', kind: 'numeric', difficulty: 2,
+    statement: 'Un triangle rectangle a deux côtés de l’angle droit de 6 cm et 8 cm. Quelle est la longueur de l’hypoténuse, en cm ?',
+    explanation: r`Pythagore : $\sqrt{6^2 + 8^2} = \sqrt{100} = 10$ cm.`,
+    answerKey: { numeric: 10, tolerance: 0 },
+  },
+  {
+    key: 'ex_geo3', topic: 'geometrie', kind: 'single', difficulty: 1,
+    statement: 'Quelle est la somme des angles d’un triangle ?',
+    explanation: 'Dans un triangle (plan), la somme des angles vaut toujours 180°.',
+    choices: [c('180°', true), c('90°'), c('270°'), c('360°')],
+  },
+  {
+    key: 'ex_geo4', topic: 'geometrie', kind: 'single', difficulty: 3,
+    statement: 'Quel est le volume d’un cylindre de rayon $r$ et de hauteur $h$ ?',
+    explanation: r`Volume = aire de la base × hauteur $= \pi r^2 h$.`,
+    choices: [c(r`$\pi r^2 h$`, true), c(r`$2\pi r h$`), c(r`$\frac{1}{3}\pi r^2 h$`), c(r`$\pi r h^2$`)],
+  },
+  // Probabilités
+  {
+    key: 'ex_pro1', topic: 'probabilites', kind: 'single', difficulty: 1,
+    statement: 'On lance un dé équilibré à six faces. Quelle est la probabilité d’obtenir un nombre pair ?',
+    explanation: r`Trois issues favorables (2, 4, 6) sur six : $\frac{3}{6} = \frac{1}{2}$.`,
+    choices: [c(r`$\frac{1}{2}$`, true), c(r`$\frac{1}{3}$`), c(r`$\frac{1}{6}$`), c(r`$\frac{2}{3}$`)],
+  },
+  {
+    key: 'ex_pro2', topic: 'probabilites', kind: 'numeric', difficulty: 2,
+    statement: 'De combien de façons peut-on choisir 2 élèves parmi 5 (sans tenir compte de l’ordre) ?',
+    explanation: r`$\binom{5}{2} = \frac{5 \times 4}{2} = 10$.`,
+    answerKey: { numeric: 10, tolerance: 0 },
+  },
+  {
+    key: 'ex_pro3', topic: 'probabilites', kind: 'single', difficulty: 2,
+    statement: 'On lance deux pièces équilibrées. Quelle est la probabilité d’obtenir deux fois « face » ?',
+    explanation: r`Les deux lancers sont indépendants : $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$.`,
+    choices: [c(r`$\frac{1}{4}$`, true), c(r`$\frac{1}{2}$`), c(r`$\frac{1}{3}$`), c(r`$\frac{3}{4}$`)],
+  },
+  {
+    key: 'ex_pro4', topic: 'probabilites', kind: 'true_false', difficulty: 2,
+    statement: r`Si $A$ et $B$ sont deux événements indépendants, alors $P(A \cap B) = P(A) \times P(B)$.`,
+    explanation: 'C’est la définition de l’indépendance de deux événements.',
+    choices: [{ label: T, correct: true }, { label: F }],
+  },
+  // Suites
+  {
+    key: 'ex_sui1', topic: 'suites', kind: 'numeric', difficulty: 1,
+    statement: r`Une suite arithmétique a pour premier terme $u_0 = 2$ et pour raison $3$. Calculer $u_5$.`,
+    explanation: r`$u_n = u_0 + n r$ donc $u_5 = 2 + 5 \times 3 = 17$.`,
+    answerKey: { numeric: 17, tolerance: 0 },
+  },
+  {
+    key: 'ex_sui2', topic: 'suites', kind: 'numeric', difficulty: 2,
+    statement: r`Une suite géométrique a pour premier terme $u_0 = 1$ et pour raison $2$. Calculer $u_6$.`,
+    explanation: r`$u_n = u_0 \times q^n$ donc $u_6 = 1 \times 2^6 = 64$.`,
+    answerKey: { numeric: 64, tolerance: 0 },
+  },
+  {
+    key: 'ex_sui3', topic: 'suites', kind: 'single', difficulty: 3,
+    statement: r`Que vaut la somme $1 + 2 + 3 + \dots + n$ ?`,
+    explanation: r`C'est la somme des $n$ premiers entiers : $\frac{n(n+1)}{2}$. Par exemple, pour $n = 4$ : $10 = \frac{4 \times 5}{2}$.`,
+    choices: [c(r`$\frac{n(n+1)}{2}$`, true), c(r`$n^2$`), c(r`$\frac{n(n-1)}{2}$`), c(r`$n(n+1)$`)],
+  },
+  // Mécanique
+  {
+    key: 'ex_mec1', topic: 'mecanique', kind: 'numeric', difficulty: 1,
+    statement: 'Convertir 72 km/h en m/s.',
+    explanation: r`$72 \text{ km/h} = \frac{72}{3{,}6} = 20$ m/s.`,
+    answerKey: { numeric: 20, tolerance: 0 },
+  },
+  {
+    key: 'ex_mec2', topic: 'mecanique', kind: 'single', difficulty: 1,
+    statement: 'Quelle est l’unité de la force dans le Système international ?',
+    explanation: 'La force se mesure en newtons (symbole N).',
+    choices: [c('Le newton', true), c('Le joule'), c('Le watt'), c('Le pascal')],
+  },
+  {
+    key: 'ex_mec3', topic: 'mecanique', kind: 'numeric', difficulty: 2,
+    statement: 'Un objet de masse 4 kg a une accélération de 3 m/s². Quelle est la force résultante, en newtons ?',
+    explanation: r`Deuxième loi de Newton : $F = m a = 4 \times 3 = 12$ N.`,
+    answerKey: { numeric: 12, tolerance: 0 },
+  },
+  {
+    key: 'ex_mec4', topic: 'mecanique', kind: 'true_false', difficulty: 2,
+    statement: 'Un objet immobile ne subit aucune force.',
+    explanation: 'Faux : un objet immobile peut subir plusieurs forces qui se compensent (son poids et la réaction du support, par exemple).',
+    choices: [{ label: T }, { label: F, correct: true }],
+  },
+  // Chimie
+  {
+    key: 'ex_chi1', topic: 'chimie', kind: 'short_text', difficulty: 1,
+    statement: 'Quel est le symbole chimique du fer ?',
+    explanation: 'Le symbole du fer est Fe (du latin ferrum).',
+    answerKey: { accepted: ['Fe'] },
+  },
+  {
+    key: 'ex_chi2', topic: 'chimie', kind: 'single', difficulty: 2,
+    statement: 'À 25 °C, le pH d’une solution acide est…',
+    explanation: 'Une solution acide a un pH inférieur à 7 ; une solution neutre a un pH égal à 7 ; une solution basique a un pH supérieur à 7.',
+    choices: [c('inférieur à 7', true), c('égal à 7'), c('supérieur à 7'), c('toujours égal à 0')],
+  },
+  {
+    key: 'ex_chi3', topic: 'chimie', kind: 'numeric', difficulty: 3,
+    statement: r`Quelle est la masse, en grammes, de $3$ mol de dioxyde de carbone $\mathrm{CO_2}$ ? On donne $M = 44$ g/mol.`,
+    explanation: r`$m = n \times M = 3 \times 44 = 132$ g.`,
+    answerKey: { numeric: 132, tolerance: 0 },
+  },
+  // Institutions et culture générale
+  {
+    key: 'ex_ins1', topic: 'institutions', kind: 'single', difficulty: 1,
+    statement: 'Quelle est la capitale politique du Cameroun ?',
+    explanation: 'La capitale politique du Cameroun est Yaoundé ; Douala est la capitale économique.',
+    choices: [c('Yaoundé', true), c('Douala'), c('Garoua'), c('Bafoussam')],
+  },
+  {
+    key: 'ex_ins2', topic: 'institutions', kind: 'single', difficulty: 1,
+    statement: 'Que signifie le sigle ONU ?',
+    explanation: 'ONU signifie Organisation des Nations unies.',
+    choices: [c('Organisation des Nations unies', true), c('Organisation nationale universelle'), c('Office des nations unifiées'), c('Organisation du Nord et de l’Union')],
+  },
+  {
+    key: 'ex_ins3', topic: 'institutions', kind: 'true_false', difficulty: 1,
+    statement: 'Le Cameroun se situe en Afrique centrale.',
+    explanation: 'Le Cameroun est un pays d’Afrique centrale, au fond du golfe de Guinée.',
+    choices: [{ label: T, correct: true }, { label: F }],
+  },
+  {
+    key: 'ex_ins4', topic: 'institutions', kind: 'short_text', difficulty: 2,
+    statement: 'Texte à trous : la monnaie utilisée dans les pays de la CEMAC est le franc ___.',
+    explanation: 'La monnaie de la CEMAC est le franc CFA (franc de la Coopération financière en Afrique centrale).',
+    answerKey: { accepted: ['CFA'] },
+  },
+  // Français : accord du participe passé
+  {
+    key: 'ex_par1', topic: 'participe', kind: 'single', difficulty: 2,
+    statement: 'Choisir la bonne forme : « Les fleurs que j’ai ___ sont belles. »',
+    explanation: 'Avec l’auxiliaire avoir, le participe s’accorde avec le complément d’objet direct placé avant le verbe : « que » représente « les fleurs » (féminin pluriel), donc « cueillies ».',
+    choices: [c('cueillies', true), c('cueilli'), c('cueillie'), c('cueillis')],
+  },
+  {
+    key: 'ex_par2', topic: 'participe', kind: 'short_text', difficulty: 2,
+    statement: 'Texte à trous : « Elle est ___ (partir) hier matin. »',
+    explanation: 'Avec l’auxiliaire être, le participe s’accorde avec le sujet : « elle » est féminin singulier, donc « partie ».',
+    answerKey: { accepted: ['partie'] },
+  },
+  {
+    key: 'ex_par3', topic: 'participe', kind: 'single', difficulty: 3,
+    statement: 'Choisir la bonne forme : « Ils se sont ___ longuement. » (verbe parler)',
+    explanation: 'Dans « se parler », le pronom « se » est complément d’objet indirect (on parle à quelqu’un) : le participe reste invariable.',
+    choices: [c('parlé', true), c('parlés'), c('parlée'), c('parlées')],
+  },
+  // Anglais : present perfect
+  {
+    key: 'ex_per1', topic: 'perfect', kind: 'single', difficulty: 1,
+    statement: 'Complete: “She ___ lived here since 2020.”',
+    explanation: 'With a singular subject (she), the present perfect uses “has” + past participle.',
+    choices: [c('has', true), c('have'), c('is'), c('had')],
+  },
+  {
+    key: 'ex_per2', topic: 'perfect', kind: 'single', difficulty: 1,
+    statement: 'Complete: “I have just ___ my homework.”',
+    explanation: 'The present perfect is formed with have/has + past participle: finish → finished.',
+    choices: [c('finished', true), c('finish'), c('finishing'), c('finishes')],
+  },
+  {
+    key: 'ex_per3', topic: 'perfect', kind: 'true_false', difficulty: 2,
+    statement: 'The sentence “I have seen him yesterday.” is correct English.',
+    explanation: 'False. The present perfect is not used with a finished time such as “yesterday”. Say “I saw him yesterday.”',
+    choices: [{ label: T }, { label: F, correct: true }],
+  },
+  // Exercices difficiles (niveaux 4 et 5)
+  {
+    key: 'ex_alg5', topic: 'algebre', kind: 'single', difficulty: 4,
+    statement: r`Quelle est la somme des solutions de $2x^2 - 6x + 4 = 0$ ?`,
+    explanation: r`En divisant par 2 : $x^2 - 3x + 2 = 0$, de solutions $1$ et $2$. Leur somme vaut $3$ (c'est aussi $-\frac{b}{a} = \frac{6}{2}$).`,
+    choices: [c('$3$', true), c('$-3$'), c('$2$'), c('$6$')],
+  },
+  {
+    key: 'ex_ana5', topic: 'analyse', kind: 'numeric', difficulty: 4,
+    statement: r`Soit $f(x) = x^3 - 3x$. Pour quelle valeur positive de $x$ la dérivée de $f$ s'annule-t-elle ?`,
+    explanation: r`$f'(x) = 3x^2 - 3 = 3(x^2 - 1)$, qui s'annule pour $x = 1$ ou $x = -1$. La valeur positive est $1$.`,
+    answerKey: { numeric: 1, tolerance: 0 },
+  },
+  {
+    key: 'ex_pro5', topic: 'probabilites', kind: 'single', difficulty: 4,
+    statement: 'Une urne contient 3 boules rouges et 2 boules bleues. On tire deux boules successivement, sans remise. Quelle est la probabilité d’obtenir deux boules rouges ?',
+    explanation: r`Première boule rouge : $\frac{3}{5}$. Ensuite il reste 2 rouges sur 4 boules : $\frac{2}{4}$. Donc $\frac{3}{5} \times \frac{2}{4} = \frac{6}{20} = \frac{3}{10}$.`,
+    choices: [c(r`$\frac{3}{10}$`, true), c(r`$\frac{9}{25}$`), c(r`$\frac{3}{5}$`), c(r`$\frac{1}{4}$`)],
+  },
+  {
+    key: 'ex_sui4', topic: 'suites', kind: 'numeric', difficulty: 4,
+    statement: r`Une suite vérifie $u_0 = 1$ et $u_{n+1} = 2u_n + 1$. Calculer $u_4$.`,
+    explanation: r`$u_1 = 2 \times 1 + 1 = 3$, $u_2 = 7$, $u_3 = 15$, $u_4 = 2 \times 15 + 1 = 31$.`,
+    answerKey: { numeric: 31, tolerance: 0 },
+  },
+  {
+    key: 'ex_geo5', topic: 'geometrie', kind: 'numeric', difficulty: 4,
+    statement: 'Un cône a un rayon de base de 3 cm et une hauteur de 4 cm. Quelle est la longueur de sa génératrice, en cm ?',
+    explanation: r`La hauteur, le rayon et la génératrice forment un triangle rectangle : $\sqrt{3^2 + 4^2} = \sqrt{25} = 5$ cm.`,
+    answerKey: { numeric: 5, tolerance: 0 },
+  },
+  {
+    key: 'ex_geo6', topic: 'geometrie', kind: 'numeric', difficulty: 5,
+    statement: 'Combien de diagonales possède un polygone convexe à 8 côtés ?',
+    explanation: r`Chaque sommet se relie à $8 - 3 = 5$ autres sommets par une diagonale. Chaque diagonale est comptée deux fois : $\frac{8 \times 5}{2} = 20$.`,
+    answerKey: { numeric: 20, tolerance: 0 },
   },
 ];

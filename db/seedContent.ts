@@ -1,5 +1,5 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
-import { PAST_PAPERS, TOPICS } from '../data/seed/content';
+import { EXERCISES, PAST_PAPERS, TOPICS, type QuestionSeed } from '../data/seed/content';
 
 const topicId = (key: string) => `t_${key}`;
 const subjectId = (code: string) => `s_${code}`;
@@ -62,40 +62,51 @@ export async function seedContent(db: SQLiteDatabase, now: number): Promise<void
       [paperId, examId, paper.year, `p_${examId}_${paper.subject}`, JSON.stringify(paper.title), paper.durationMin, now],
     );
 
-    for (const q of paper.questions) {
-      const qid = `q_${q.key}`;
-      await db.runAsync(
-        `INSERT INTO questions
-           (id, topic_id, past_paper_id, kind, statement_i18n, explanation_i18n, difficulty, points, year, answer_key, published, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
-         ON CONFLICT(id) DO UPDATE SET
-           topic_id = excluded.topic_id, past_paper_id = excluded.past_paper_id, kind = excluded.kind,
-           statement_i18n = excluded.statement_i18n, explanation_i18n = excluded.explanation_i18n,
-           difficulty = excluded.difficulty, points = excluded.points, year = excluded.year,
-           answer_key = excluded.answer_key, updated_at = excluded.updated_at`,
-        [
-          qid,
-          topicId(q.topic),
-          paperId,
-          q.kind,
-          JSON.stringify({ fr: q.statement }),
-          JSON.stringify({ fr: q.explanation }),
-          q.difficulty,
-          q.points ?? 1,
-          paper.year,
-          q.answerKey ? JSON.stringify(q.answerKey) : null,
-          now,
-        ],
-      );
+    for (const q of paper.questions) await upsertQuestion(db, q, paperId, paper.year, now);
+  }
 
-      await db.runAsync('DELETE FROM choices WHERE question_id = ?', [qid]);
-      const choices = q.choices ?? [];
-      for (let k = 0; k < choices.length; k += 1) {
-        await db.runAsync(
-          'INSERT INTO choices (id, question_id, label_i18n, is_correct, position) VALUES (?, ?, ?, ?, ?)',
-          [`${qid}_c${k}`, qid, JSON.stringify(choices[k].label), choices[k].correct ? 1 : 0, k],
-        );
-      }
-    }
+  for (const q of EXERCISES) await upsertQuestion(db, q, null, null, now);
+}
+
+async function upsertQuestion(
+  db: SQLiteDatabase,
+  q: QuestionSeed,
+  paperId: string | null,
+  year: number | null,
+  now: number,
+): Promise<void> {
+  const qid = `q_${q.key}`;
+  await db.runAsync(
+    `INSERT INTO questions
+       (id, topic_id, past_paper_id, kind, statement_i18n, explanation_i18n, difficulty, points, year, answer_key, frequency, published, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+     ON CONFLICT(id) DO UPDATE SET
+       topic_id = excluded.topic_id, past_paper_id = excluded.past_paper_id, kind = excluded.kind,
+       statement_i18n = excluded.statement_i18n, explanation_i18n = excluded.explanation_i18n,
+       difficulty = excluded.difficulty, points = excluded.points, year = excluded.year,
+       answer_key = excluded.answer_key, frequency = excluded.frequency, updated_at = excluded.updated_at`,
+    [
+      qid,
+      topicId(q.topic),
+      paperId,
+      q.kind,
+      JSON.stringify({ fr: q.statement }),
+      JSON.stringify({ fr: q.explanation }),
+      q.difficulty,
+      q.points ?? 1,
+      year,
+      q.answerKey ? JSON.stringify(q.answerKey) : null,
+      q.frequency ?? 0,
+      now,
+    ],
+  );
+
+  await db.runAsync('DELETE FROM choices WHERE question_id = ?', [qid]);
+  const choices = q.choices ?? [];
+  for (let k = 0; k < choices.length; k += 1) {
+    await db.runAsync(
+      'INSERT INTO choices (id, question_id, label_i18n, is_correct, position) VALUES (?, ?, ?, ?, ?)',
+      [`${qid}_c${k}`, qid, JSON.stringify(choices[k].label), choices[k].correct ? 1 : 0, k],
+    );
   }
 }

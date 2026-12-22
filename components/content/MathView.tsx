@@ -1,10 +1,11 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { toUnicode, type MathNode } from '../../features/content/math';
-import { colors } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 // Dessine une formule : fractions empilées, racines, exposants et indices
 export function MathNodes({ nodes, size }: { nodes: MathNode[]; size: number }) {
+  const { styles } = useStyles();
   return (
     <View style={styles.row}>
       {nodes.map((n, i) => {
@@ -54,6 +55,7 @@ export function MathNodes({ nodes, size }: { nodes: MathNode[]; size: number }) 
 
 // Formule affichée seule sur sa ligne (défile si elle est trop large)
 export default function MathView({ nodes, size = 20 }: { nodes: MathNode[]; size?: number }) {
+  const { styles } = useStyles();
   return (
     <ScrollView
       horizontal
@@ -66,7 +68,7 @@ export default function MathView({ nodes, size = 20 }: { nodes: MathNode[]; size
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   row: { flexDirection: 'row', alignItems: 'center', direction: 'ltr' },
   text: { color: colors.text },
   frac: { alignItems: 'center', marginHorizontal: 3 },
@@ -76,4 +78,4 @@ const styles = StyleSheet.create({
   sub: { alignSelf: 'flex-end' },
   scroll: { marginVertical: 6 },
   display: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 4 },
-});
+}));

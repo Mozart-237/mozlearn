@@ -1,4 +1,5 @@
 export { default as Button } from './Button';
 export { default as Input } from './Input';
-export { Card, Chip, ProgressBar, Skeleton, ListItem, SectionTitle } from './Display';
+export { Card, HeroCard, Chip, ProgressBar, Skeleton, ListItem, SectionTitle, Pill, IconTile, Toggle } from './Display';
 export { Screen, ScreenHeader, StateView, AppFooter } from './Layout';
+export { FadeIn, PressableScale, Reaction, CountUp, Confetti } from './Motion';

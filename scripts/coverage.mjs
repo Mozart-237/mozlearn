@@ -1,9 +1,19 @@
 // Génère docs/COUVERTURE.md depuis docs/arborescence.md + docs/coverage-status.json
 // Usage : node scripts/coverage.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 
 const tree = readFileSync('docs/arborescence.md', 'utf8').split('\n');
-const { rules } = JSON.parse(readFileSync('docs/coverage-status.json', 'utf8'));
+// Règles : fichiers par lot (docs/coverage/*.json, prioritaires) puis fichier historique.
+// Une règle = { match, status: done|partial|todo, blocked?: true, note? }.
+// blocked = l'application est prête, il manque seulement la connexion externe / le serveur.
+const rules = [];
+if (existsSync('docs/coverage')) {
+  for (const f of readdirSync('docs/coverage').filter((n) => n.endsWith('.json')).sort()) {
+    rules.push(...JSON.parse(readFileSync(`docs/coverage/${f}`, 'utf8')).rules);
+  }
+}
+rules.push(...JSON.parse(readFileSync('docs/coverage-status.json', 'utf8')).rules);
+const strict = process.argv.includes('--strict');
 
 const sections = [];
 let section = null;
@@ -77,3 +87,8 @@ out.push('', ...body);
 
 writeFileSync('docs/COUVERTURE.md', out.join('\n'));
 console.log(JSON.stringify(stat));
+const todo = [0, 1, 2].reduce((a, p) => a + stat[p].n - stat[p].done - stat[p].partial, 0);
+if (strict && todo > 0) {
+  console.error(`${todo} ligne(s) encore à faire`);
+  process.exit(1);
+}

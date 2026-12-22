@@ -1,14 +1,8 @@
 import React, { useState } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type TextInputProps,
-} from 'react-native';
+import { Pressable, Text, TextInput, View, type TextInputProps } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { MIN_TOUCH, colors, font, radius, spacing } from '../../theme/tokens';
+import { MIN_TOUCH, font, radius, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -19,6 +13,26 @@ type Props = TextInputProps & {
   showLabel?: string;
   hideLabel?: string;
 };
+
+const useStyles = makeStyles((colors) => ({
+  wrap: { marginBottom: spacing.lg },
+  label: { color: colors.muted, fontSize: font.small, fontWeight: '700', marginBottom: spacing.sm },
+  field: {
+    minHeight: MIN_TOUCH + 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.lg,
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+  },
+  focused: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+  errored: { borderColor: colors.danger },
+  icon: { marginEnd: spacing.md },
+  input: { flex: 1, color: colors.text, fontSize: font.body, paddingVertical: 12 },
+  error: { color: colors.danger, fontSize: font.caption, marginTop: spacing.xs },
+}));
 
 export default function Input({
   label,
@@ -32,22 +46,15 @@ export default function Input({
   style,
   ...rest
 }: Props) {
+  const { styles, colors } = useStyles();
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(Boolean(secureTextEntry));
 
   return (
     <View style={styles.wrap}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
-      <View
-        style={[
-          styles.field,
-          focused && styles.focused,
-          Boolean(error) && styles.errored,
-        ]}
-      >
-        {icon ? (
-          <Ionicons name={icon} size={20} color={colors.muted} style={styles.icon} />
-        ) : null}
+      <View style={[styles.field, focused && styles.focused, Boolean(error) && styles.errored]}>
+        {icon ? <Ionicons name={icon} size={20} color={focused ? colors.primary : colors.muted} style={styles.icon} /> : null}
         <TextInput
           {...rest}
           secureTextEntry={hidden}
@@ -70,11 +77,7 @@ export default function Input({
             accessibilityRole="button"
             accessibilityLabel={hidden ? showLabel : hideLabel}
           >
-            <Ionicons
-              name={hidden ? 'eye-outline' : 'eye-off-outline'}
-              size={20}
-              color={colors.muted}
-            />
+            <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={20} color={colors.muted} />
           </Pressable>
         ) : null}
       </View>
@@ -82,28 +85,3 @@ export default function Input({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrap: { marginBottom: spacing.lg },
-  label: {
-    color: colors.muted,
-    fontSize: font.small,
-    fontWeight: '600',
-    marginBottom: spacing.sm,
-  },
-  field: {
-    minHeight: MIN_TOUCH,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: spacing.lg,
-    backgroundColor: colors.card,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  focused: { borderColor: colors.primary },
-  errored: { borderColor: colors.danger },
-  icon: { marginEnd: spacing.md },
-  input: { flex: 1, color: colors.text, fontSize: font.body, paddingVertical: 12 },
-  error: { color: colors.danger, fontSize: font.caption, marginTop: spacing.xs },
-});

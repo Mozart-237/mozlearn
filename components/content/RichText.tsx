@@ -1,10 +1,11 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import MathView from './MathView';
 import { parseRichText, type Inline } from '../../features/content/richtext';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
-function spans(items: Inline[]) {
+function spans(items: Inline[], styles: ReturnType<typeof useStyles>['styles']) {
   return items.map((s, i) =>
     s.t === 'math' ? (
       <Text key={i} style={styles.math}>
@@ -20,6 +21,7 @@ function spans(items: Inline[]) {
 
 // Affiche un cours, une fiche de formules, un énoncé ou une explication
 export default function RichText({ source, compact = false }: { source: string; compact?: boolean }) {
+  const { styles } = useStyles();
   const blocks = useMemo(() => parseRichText(source), [source]);
   return (
     <View>
@@ -27,14 +29,14 @@ export default function RichText({ source, compact = false }: { source: string; 
         if (b.t === 'h') {
           return (
             <Text key={i} accessibilityRole="header" style={b.level === 1 ? styles.h1 : styles.h2}>
-              {spans(b.v)}
+              {spans(b.v, styles)}
             </Text>
           );
         }
         if (b.t === 'p') {
           return (
             <Text key={i} style={[styles.p, compact ? styles.compact : null]}>
-              {spans(b.v)}
+              {spans(b.v, styles)}
             </Text>
           );
         }
@@ -44,7 +46,7 @@ export default function RichText({ source, compact = false }: { source: string; 
               {b.items.map((item, j) => (
                 <View key={j} style={styles.li}>
                   <Text style={styles.bullet}>•</Text>
-                  <Text style={[styles.p, styles.liText]}>{spans(item)}</Text>
+                  <Text style={[styles.p, styles.liText]}>{spans(item, styles)}</Text>
                 </View>
               ))}
             </View>
@@ -53,7 +55,7 @@ export default function RichText({ source, compact = false }: { source: string; 
         if (b.t === 'note') {
           return (
             <View key={i} style={styles.note}>
-              <Text style={styles.noteText}>{spans(b.v)}</Text>
+              <Text style={styles.noteText}>{spans(b.v, styles)}</Text>
             </View>
           );
         }
@@ -63,7 +65,7 @@ export default function RichText({ source, compact = false }: { source: string; 
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   h1: { color: colors.text, fontSize: font.title, fontWeight: '800', marginBottom: spacing.md },
   h2: { color: colors.primary, fontSize: font.subtitle, fontWeight: '700', marginTop: spacing.lg, marginBottom: spacing.sm },
   p: { color: colors.text, fontSize: font.body, lineHeight: 24, marginBottom: spacing.sm },
@@ -84,4 +86,4 @@ const styles = StyleSheet.create({
     marginVertical: spacing.sm,
   },
   noteText: { color: colors.text, fontSize: font.body, lineHeight: 23 },
-});
+}));

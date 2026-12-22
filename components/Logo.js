@@ -1,14 +1,22 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
-import { colors } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
 
+// Logo + nom : « Moz » suit le thème, « Learn » reste orange comme sur le logo
 export default function Logo({ size = 40 }) {
+  const { colors, mode } = useTheme();
   return (
     <View style={styles.row}>
       <View
         style={[
           styles.mark,
-          { width: size, height: size, borderRadius: size * 0.3 },
+          {
+            width: size,
+            height: size,
+            borderRadius: size * 0.3,
+            borderWidth: mode === 'light' ? 1 : 0,
+            borderColor: colors.border,
+          },
         ]}
       >
         <Image
@@ -17,8 +25,8 @@ export default function Logo({ size = 40 }) {
           resizeMode="contain"
         />
       </View>
-      <Text style={[styles.word, { fontSize: size * 0.58 }]}>
-        Moz<Text style={styles.accent}>Learn</Text>
+      <Text style={[styles.word, { fontSize: size * 0.58, color: colors.text }]}>
+        Moz<Text style={{ color: colors.brand }}>Learn</Text>
       </Text>
     </View>
   );
@@ -33,6 +41,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     marginRight: 10,
   },
-  word: { color: colors.text, fontWeight: '800', letterSpacing: -0.5 },
-  accent: { color: '#F7841A' },
+  word: { fontWeight: '800', letterSpacing: -0.5 },
 });
