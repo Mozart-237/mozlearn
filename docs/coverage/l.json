@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {"match": "Informatique et culture technologique", "status": "partial", "note": "Écran Matières et programmes : structure, thèmes présents en base, packs listés ; « contenu à charger via packs », aucun contenu inventé (verified = 0)."},
+    {"match": "Droit, économie, finances publiques", "status": "partial", "note": "Même écran : regroupe droit, droit public, économie, finances publiques ; programme officiel et contenus à charger via packs."},
+    {"match": "Biologie et sciences de la vie", "status": "partial", "note": "Structure et accès aux packs ; contenu à charger via packs."},
+    {"match": "Psychotechnique et raisonnement", "status": "partial", "note": "Structure et accès aux packs ; contenu à charger via packs."},
+    {"match": "Corrigés vidéo", "status": "partial", "blocked": true, "note": "Format présenté (références dans les packs) ; lecteur vidéo non installé, aucune vidéo lisible."},
+    {"match": "Matières", "status": "partial", "note": "Écrans de structure par matière (lot l) ; contenus à charger via packs."},
+    {"match": "Formats", "status": "partial", "note": "Écran Formats : ce qui est dans l'application, ce qui vient des packs ; PDF jamais stockés."},
+    {"match": "Annales", "status": "partial", "note": "Classement dans l'application (écran Annales) et accès aux packs ; énoncés originaux non stockés."},
+    {"match": "Modèles de documents", "status": "done", "note": "Gabarits vides (lettre de motivation, CV, demande) à compléter ; brouillons locaux, rien n'est envoyé ni inventé."},
+    {"match": "Guide de paiement des frais de concours", "status": "partial", "note": "Étapes génériques et suivi saisi par l'utilisateur (montant, canal, référence, reçu) ; aucun montant ni numéro fourni, tout est à lire sur l'avis officiel."},
+    {"match": "Typologie des erreurs", "status": "done", "note": "Classement étourderie / lacune / gestion du temps depuis les tentatives (features/scoring/errors.ts), règle affichée, correction manuelle possible."},
+    {"match": "Préparation physique", "status": "partial", "note": "Gabarit de suivi saisi par l'utilisateur ; aucun barème, objectif ni capteur."}
+  ]
+}

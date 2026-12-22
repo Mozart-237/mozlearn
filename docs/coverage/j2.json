@@ -1,0 +1,18 @@
+{
+  "rules": [
+    {"match": "Institutionnels : ministères, écoles de formation, universités P1", "status": "partial", "blocked": true, "note": "Interface /growth/partners alimentée par data/config/growth.example.json (vide) ; aucun partenaire inventé."},
+    {"match": "Télécoms : data gratuite (zero-rating), facturation opérateur P2", "status": "todo", "blocked": true, "note": "Nécessite un accord opérateur ; l'écran partenaires l'indique sans offre active."},
+    {"match": "Éducatifs : centres de préparation, éditeurs, ONG P1", "status": "partial", "blocked": true, "note": "Même interface partenaires (type education), liste fournie par la configuration du propriétaire."},
+    {"match": "Acquisition : ambassadeurs, parrainage, TikTok/Facebook/WhatsApp P0", "status": "partial", "note": "Partage du code/lien de parrainage via Share (WhatsApp, Facebook, TikTok, SMS), campagnes et UTM locales ; compteur = partages lancés sur l'appareil, aucune statistique inventée. Lien complet seulement si growth.baseUrl est configurée."},
+    {"match": "Contenu marketing : conseils gratuits, extraits d'annales, lives de correction P1", "status": "partial", "note": "Conseils gratuits partageables (texte fixe) ; extraits d'annales et lives non fournis."},
+    {"match": "Programme d'affiliation pour enseignants et influenceurs P2", "status": "todo", "blocked": true, "note": "Interface partenaires (type affiliate) ; programme indisponible sans serveur."},
+    {"match": "Phase 1 (MVP)", "status": "partial", "note": "Listée dans /growth/roadmap (data/config/roadmap.json, priorité P0, sans date) ; l'état des fonctions est suivi par les autres fichiers de couverture."},
+    {"match": "Phase 2 :", "status": "partial", "note": "Listée dans /growth/roadmap (priorité P1, sans date)."},
+    {"match": "Phase 3 :", "status": "partial", "note": "Listée dans /growth/roadmap (priorité P1, sans date)."},
+    {"match": "Phase 4 :", "status": "partial", "note": "Listée dans /growth/roadmap (priorité P2, sans date)."},
+    {"match": "Phase 5 :", "status": "partial", "note": "Listée dans /growth/roadmap (priorité P2, sans date)."},
+    {"match": "Centre d'aide multilingue et tutoriels vidéo courts P1", "status": "partial", "note": "FAQ hors ligne fr/en/ar/pt avec recherche, marquée « Non relu » ; aucun tutoriel vidéo (pas de lecteur vidéo), état vide honnête."},
+    {"match": "Hotline vocale et agents de proximité P2", "status": "todo", "blocked": true, "note": "Champs de support_contacts.example.json (vides : « Non communiqué ») ; tickets locaux en file + SupportTransport Mock « simulation », diagnostic d'appareil et rapport de bug anonymisé."},
+    {"match": "Page de statut du service et communication d'incident P1", "status": "partial", "blocked": true, "note": "/support/status via SupportTransport.fetchStatus ; Mock « simulation » = état inconnu, jamais « opérationnel » inventé."}
+  ]
+}

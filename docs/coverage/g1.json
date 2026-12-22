@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {"match": "Groupes par concours, ville, université P1", "status": "partial", "note": "/community/groups : groupes déclaratifs (concours, ville, université) créés et rejoints localement, synchronisés en file ; non vérifiés, annuaire de groupes à fournir par le serveur."},
+    {"match": "Forum, questions/réponses, modération P1", "status": "partial", "blocked": true, "note": "/community/forum et /thread : publication, questions, réponses, filtre de contenu, file « à relire », limites de débit, tout testé ; le fil des autres personnes exige le serveur (CommunityTransport, Mock = simulation, aucun faux message)."},
+    {"match": "Défis entre amis, duels de quiz P2", "status": "todo", "blocked": true, "note": "Exige un serveur temps réel et des comptes appariés ; non simulé."},
+    {"match": "Salles d'étude virtuelles, Pomodoro collectif P2", "status": "todo", "blocked": true, "note": "Le Pomodoro individuel existe (lot c3) ; la salle collective exige un serveur temps réel."},
+    {"match": "Binômes de révision P2", "status": "todo", "blocked": true, "note": "Appariement décidé par le serveur ; voir le jumelage déclaratif du mentorat (g2) comme modèle."},
+    {"match": "Signalement, blocage, modération assistée par IA P1", "status": "partial", "blocked": true, "note": "/community/safety : signalement (file d'envoi), blocage, masquage, file de modération locale, règles de conduite ; la modération assistée par IA exige un serveur (affichée « non disponible »)."},
+    {"match": "Protection des mineurs dans les échanges P0", "status": "done", "note": "Pseudonyme obligatoire (jamais le nom réel), aucun message privé avec adultes ou inconnus, messages entre mineurs avec accord parental, rencontres refusées, tutorat et mentorat soumis à l'accord parental ; testé dans tests/wp_g1.mjs et wp_g2.mjs. Le serveur doit refaire ces contrôles."}
+  ]
+}

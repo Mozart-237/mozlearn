@@ -1,0 +1,150 @@
+{
+  "rules": [
+    {
+      "match": "Pays pilotes d'abord",
+      "status": "partial",
+      "note": "Explorer filtre par pays de résidence ; catalogue réel limité aux concours du recensement 2026-2027 (verified=0)."
+    },
+    {
+      "match": "Fonction publique, ENA/ENAM",
+      "status": "partial",
+      "note": "ENA/ENAM/administration CI, SN, CM, CD, GN, ML, NE : fiches issues du recensement, non validées."
+    },
+    {
+      "match": "Santé : médecine",
+      "status": "partial",
+      "note": "FMSB, infirmiers (CM, CI) ; sages-femmes non recensées."
+    },
+    {
+      "match": "Ingénieurs, grandes écoles",
+      "status": "done",
+      "note": "ENSPY, ENSPD, Polytechnique, ENSA, CNC, ISE, EAMAC, IAI, ITS... fiches détaillées ; données non validées (verified=0)."
+    },
+    {
+      "match": "Police, gendarmerie, armée",
+      "status": "partial",
+      "note": "DGSN, EMIA, concours sécurité CI/SN/BJ ; autres pays absents du recensement."
+    },
+    {
+      "match": "Enseignement : CAPES",
+      "status": "partial",
+      "note": "ENS, CAFOP, FASTEF, CREM ; CAPES nationaux non détaillés."
+    },
+    {
+      "match": "Bourses et concours internationaux",
+      "status": "partial",
+      "note": "BAD-YPP, ONU-YPP, CEDEAO, BCEAO, BEAC ; UA non recensée."
+    },
+    {
+      "match": "Conditions, pièces, frais, calendrier",
+      "status": "partial",
+      "note": "Conditions, pièces, calendrier (confirmé/estimation) ; frais publiés seulement pour quelques concours, sinon « non communiqué »."
+    },
+    {
+      "match": "Programme officiel et coefficients",
+      "status": "partial",
+      "note": "Programme complet et coefficients pour ISE CL/AS et ISE Économie uniquement ; ISE Maths et autres concours non intégrés."
+    },
+    {
+      "match": "Format des épreuves",
+      "status": "partial",
+      "note": "Durée, barème, points négatifs affichés seulement quand publiés (ISE) ; sinon « barème non communiqué »."
+    },
+    {
+      "match": "Statistiques : places",
+      "status": "partial",
+      "note": "Chiffres publiés du recensement (places, candidats, admis) ; taux de réussite et notes d'admission non communiqués."
+    },
+    {
+      "match": "Alertes d'ouverture des inscriptions",
+      "status": "done",
+      "note": "Rappels in-app J-30/14/7/3/1/J via reminders/notifications ; pas de notification système (hors périmètre)."
+    },
+    {
+      "match": "Historique des changements de règlement",
+      "status": "partial",
+      "note": "Journal des changements ISE ; suivi des changements de dates (ex_date_changes) pour tous."
+    },
+    {
+      "match": "Checklist du dossier avec progression",
+      "status": "done",
+      "note": "Écran Dossier et jour J, progression persistée."
+    },
+    {
+      "match": "Rappels des dates limites",
+      "status": "done",
+      "note": "Calendrier intelligent + rappels in-app ; mention confirmée/estimation."
+    },
+    {
+      "match": "Modèles de documents",
+      "status": "done",
+      "note": "Fourni par le lot l : gabarits vides à compléter, brouillons locaux."
+    },
+    {
+      "match": "Guide de paiement des frais",
+      "status": "partial",
+      "note": "Fourni par le lot l : étapes génériques et suivi saisi, aucun montant ni numéro fourni."
+    },
+    {
+      "match": "Annonces vérifiées avec lien",
+      "status": "partial",
+      "note": "Sources officielles par concours et vérificateur de lien ; pas de flux d'annonces vérifiées par l'équipe."
+    },
+    {
+      "match": "Alertes sur faux concours et fausses informations",
+      "status": "partial",
+      "note": "Écran d'alertes et conseils anti-arnaque ; contenu éditorial et diffusion serveur à fournir."
+    },
+    {
+      "match": "Signalement par les utilisateurs",
+      "status": "partial",
+      "note": "Formulaire complet, stockage local et file de synchronisation ; transport en simulation.",
+      "blocked": true
+    },
+    {
+      "match": "Âge, diplôme, nationalité, filière",
+      "status": "partial",
+      "note": "Critères vérifiés seulement quand publiés ; nationalité traitée via pays éligibles/pays de composition."
+    },
+    {
+      "match": "Recommandation de concours adaptés",
+      "status": "done",
+      "note": "Recommandation classée par niveau, verdict, popularité, fiabilité des dates."
+    },
+    {
+      "match": "Difficulté, coefficients, débouchés, coût",
+      "status": "partial",
+      "note": "Coefficients, durée, coût, popularité, candidats/place comparés ; difficulté et débouchés non communiqués dans le recensement."
+    },
+    {
+      "match": "Centre d'examen et itinéraire",
+      "status": "partial",
+      "note": "Saisie personnelle du centre et de l'itinéraire (local) ; pas de carte ni de liste officielle des centres."
+    },
+    {
+      "match": "Objets autorisés/interdits et checklist de la veille",
+      "status": "partial",
+      "note": "Checklist de la veille générique ; listes d'objets officielles non communiquées (renvoi à la convocation)."
+    },
+    {
+      "match": "Planning de la dernière semaine",
+      "status": "done",
+      "note": "Plan J-6 à J généré à partir de la date d'épreuve confirmée."
+    },
+    {
+      "match": "Alertes sur fuites de sujets et fausses informations",
+      "status": "partial",
+      "note": "Signalement de fuite + alertes ; détection d'anomalies simple (réponses trop rapides/uniformes) côté application."
+    },
+    {
+      "match": "Vérification des annonces par source officielle",
+      "status": "partial",
+      "note": "Vérificateur de lien contre les domaines officiels connus ; liste de domaines incomplète (non vérifiée)."
+    },
+    {
+      "match": "Charte anti-triche et sanctions",
+      "status": "partial",
+      "note": "Charte en projet avec acceptation versionnée, rappel d'intégrité, filigrane, contenu à usage unique ; règles de sanction non définies."
+    }
+  ]
+}

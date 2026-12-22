@@ -1,0 +1,111 @@
+{
+  "rules": [
+    {
+      "match": "E-mail P1",
+      "status": "partial",
+      "note": "Écran de connexion par code à 6 chiffres, contrat IdentityTransport + Http ; en simulation le code de test est 000000. Manque le serveur d'envoi.",
+      "blocked": true
+    },
+    {
+      "match": "Réseaux sociaux (Google, Facebook)",
+      "status": "partial",
+      "note": "Boutons, contrat signInSocial et jeton de simulation prêts ; aucun SDK Google/Facebook installé (SocialTokenProvider à brancher) et serveur à construire.",
+      "blocked": true
+    },
+    {
+      "match": "Compte parent/tuteur",
+      "status": "partial",
+      "note": "Année de naissance, règles protectrices pour mineurs, demande et vérification du code du parent ; envoi réel du message par le serveur à construire.",
+      "blocked": true
+    },
+    {
+      "match": "Comptes institutionnels",
+      "status": "partial",
+      "note": "Rattachement par code (élève/enseignant) local et contrat joinInstitution ; la liste des établissements et la validation du code sont côté serveur.",
+      "blocked": true
+    },
+    {
+      "match": "Code de parrainage à l'inscription",
+      "status": "partial",
+      "note": "Code personnel avec clé de contrôle, saisie du code d'un ami, statut en attente ; confirmation et récompenses côté serveur.",
+      "blocked": true
+    },
+    {
+      "match": "Essai en mode invité",
+      "status": "done",
+      "note": "Profil invité local ; la création d'un compte conserve la progression (même identifiant de profil)."
+    },
+    {
+      "match": "Langue d'interface",
+      "status": "partial",
+      "note": "FR EN AR PT + RTL. Cadre des langues locales (manifeste, téléchargement, couverture mesurée, relu/non relu) prêt ; aucune traduction locale fournie ; superposition des textes dans l'interface à brancher (docs/integration/a1.md)."
+    },
+    {
+      "match": "Contraintes : réseau, appareil",
+      "status": "done",
+      "note": "Écran Mes contraintes d'étude : choix et adaptations recommandées expliquées ; les adaptations sont des recommandations, pas encore appliquées par chaque écran."
+    },
+    {
+      "match": "Objectif de score ou de rang",
+      "status": "done",
+      "note": "Score (barème /10 /20 /100) ou rang, validé et synchronisé ; objectif personnel, aucune statistique inventée."
+    },
+    {
+      "match": "Pseudo et avatar",
+      "status": "done",
+      "note": "Pseudo contrôlé (pas de numéro ni d'e-mail), 12 avatars intégrés sans image à télécharger."
+    },
+    {
+      "match": "PIN et biométrie",
+      "status": "partial",
+      "note": "PIN 4 à 6 chiffres (empreinte salée, verrouillage progressif) complet ; biométrie = interface seulement (aucun module installé)."
+    },
+    {
+      "match": "Multi-appareils avec limite de sessions",
+      "status": "partial",
+      "note": "Liste des sessions, limite (3 par défaut, ajustable par le serveur), suggestion de fermeture ; la liste réelle des autres appareils vient du serveur.",
+      "blocked": true
+    },
+    {
+      "match": "Déconnexion à distance",
+      "status": "partial",
+      "note": "Déconnexion d'un appareil ou de tous les autres, détection de la révocation de cet appareil ; en simulation seule la liste locale change.",
+      "blocked": true
+    },
+    {
+      "match": "Détection de comptes partagés",
+      "status": "partial",
+      "note": "Alerte locale explicable (appareils multiples, simultanés, alternance, PIN erronés) ; indices et non preuves ; détection de revente ou analyse côté serveur à faire."
+    },
+    {
+      "match": "Lecteur d'écran, grandes polices",
+      "status": "partial",
+      "note": "Taille du texte, contraste élevé, 3 modes de daltonisme appliqués au thème global ; libellés d'accessibilité sur les écrans du lot et les composants ui ; audit des autres écrans à poursuivre."
+    },
+    {
+      "match": "Sous-titres des vidéos",
+      "status": "partial",
+      "note": "Préférences et analyse WebVTT/SRT prêtes ; aucun lecteur vidéo ou audio dans l'application pour l'instant."
+    },
+    {
+      "match": "Mode dyslexie",
+      "status": "partial",
+      "note": "Fond adouci et espacement des lettres et des lignes ; pas de police dédiée (aucune police embarquée)."
+    },
+    {
+      "match": "Langue des signes",
+      "status": "partial",
+      "note": "Préférence enregistrée ; les vidéos en langue des signes restent à produire."
+    },
+    {
+      "match": "Profils rapides sur un même téléphone",
+      "status": "done",
+      "note": "Création, liste et changement de profil local, chacun avec sa progression."
+    },
+    {
+      "match": "Verrouillage par PIN par profil",
+      "status": "done",
+      "note": "Le changement vers un profil protégé exige son PIN ; blocage progressif après erreurs."
+    }
+  ]
+}

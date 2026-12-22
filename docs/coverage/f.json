@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {"match": "Scores, progression, régularité P0", "status": "done", "note": "/analytics : temps d'étude, réponses, précision, jours actifs, séries, courbes SVG décrites en texte, comparaison à soi-même, moyennes des concours blancs ; tout vient des tables locales."},
+    {"match": "Carte des compétences par chapitre P1", "status": "partial", "note": "Maîtrise par matière puis chapitre (topic_stats) avec barres de progression ; pas de carte graphique en toile."},
+    {"match": "Typologie des erreurs : étourderie, lacune, gestion du temps P1", "status": "done", "note": "Fourni par le lot l : classement étourderie / lacune / gestion du temps depuis les tentatives (features/scoring/errors.ts)."},
+    {"match": "Objectifs et jalons personnels P1", "status": "done", "note": "/analytics/goals : objectifs mesurés sur 7 jours (minutes, réponses, jours actifs, précision) ou suivi manuel, jalons cochables, archivage."},
+    {"match": "Position par rapport à la cohorte P1", "status": "todo", "blocked": true, "note": "Exige des données agrégées de cohorte fournies par un serveur ; affiché « Non communiqué »."},
+    {"match": "Écart avec la moyenne d'admission P1", "status": "todo", "blocked": true, "note": "Exige des moyennes d'admission officielles vérifiées (aucune valeur inventée) ; voir docs/integration/f.md."},
+    {"match": "Bilan hebdomadaire et mensuel P1", "status": "done", "note": "/analytics/reports : bilans générés localement (texte factuel construit des seuls chiffres de la personne), historique, partage."},
+    {"match": "Synchronisation d'agenda et widgets P2", "status": "todo", "blocked": true, "note": "Calendrier et widgets natifs : aucun paquet autorisé ; demande dans docs/integration/f.md."},
+    {"match": "Rapports institutionnels anonymisés pour écoles et ministères P2", "status": "todo", "note": "Relève du lot g3 (côté école) et d'un serveur d'agrégation."},
+    {"match": "Indicateurs d'impact : taux de réussite des utilisateurs P1", "status": "partial", "blocked": true, "note": "/impact : indicateurs personnels réels ; taux de réussite global « Non communiqué » faute de serveur d'agrégation."},
+    {"match": "Éthique des données, audit externe, transparence des algorithmes P2", "status": "partial", "note": "Journal de décisions (ajout seul), registre des consentements, inventaire des données, rapport de transparence local, description des algorithmes ; l'audit externe reste « Non communiqué »."},
+    {"match": "Rapports pour bailleurs (ONG, fondations) P2", "status": "todo", "blocked": true, "note": "Aucun chiffre d'impact global n'est inventé ; exige des données agrégées serveur (AnalyticsTransport, docs/api/f.md)."}
+  ]
+}

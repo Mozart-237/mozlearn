@@ -1,0 +1,10 @@
+{
+  "rules": [
+    { "match": "Calculatrice scientifique", "status": "done", "note": "Parseur maison sans eval : + - * / ^ ! %, fonctions trigonométriques (degrés/radians), hyperboliques, ln, log, exp, racines, mémoire MC/M+/M-/MS, ans, historique enregistré ; /tools/calc." },
+    { "match": "Éditeur d'équations et rendu mathématique", "status": "done", "note": "Saisie assistée par gabarits LaTeX (≈40), aperçu en direct avec le lecteur du lot c1, contrôle d'équilibre, formules enregistrées ; /tools/equation. (La ligne est aussi décrite par le lot c1, prioritaire dans le rapport.)" },
+    { "match": "Tableau blanc et brouillon", "status": "partial", "note": "Tracé au doigt (react-native-svg), 5 couleurs, 3 épaisseurs, gomme par trait, annuler/rétablir, brouillons enregistrés ; pas d'export image (aucun paquet de partage/capture) ; /tools/board." },
+    { "match": "Tableau périodique, convertisseur d'unités", "status": "done", "note": "118 éléments (numéro, symbole, nom fr/en, masse, famille ; masse non renseignée pour les éléments superlourds faute de certitude) ; convertisseur de 8 grandeurs à facteurs exacts testés aller-retour ; /tools/periodic, /tools/units." },
+    { "match": "Dictionnaire et glossaire", "status": "partial", "note": "Glossaire hors ligne de 14 termes de base en 4 langues, marqués Non relu (reviewed = 0) ; pas de dictionnaire de langue complet (pack téléchargeable à prévoir) ; /tools/glossary." },
+    { "match": "Lecture vocale des cours", "status": "partial", "blocked": true, "note": "Interface SpeechTransport, file de lecture par phrases, vitesse/voix mémorisées, implémentations « indisponible » et « simulation » ; il manque l'adaptateur de synthèse vocale de l'appareil (expo-speech interdit pour l'instant) ; /tools/audio." }
+  ]
+}

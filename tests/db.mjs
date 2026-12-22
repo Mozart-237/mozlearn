@@ -12,6 +12,7 @@ import { listCatalogCountries, listCatalogExams, loadExamSheet, setExamAlert, lo
 import { listTopics, loadTopic, loadLesson, setLessonCompleted, listAnnaleCountries, listAnnales, loadAnnalePaper } from '../features/content/repository.ts';
 import { recordPractice, loadNotebook, loadDueQuestions, submitReview, removeFromNotebook } from '../features/notebook/repository.ts';
 import { exportUserData, deleteAllUserData, saveConsent, loadConsents } from '../features/privacy/repository.ts';
+import { EMPTY_FILTERS, countPracticeQuestions, loadPracticeOptions, loadPracticeQuestions, saveAttempt, listRecentAttempts, reportQuestion, loadReportedReasons, loadTopicNames } from '../features/practice/repository.ts';
 import { gradeQuestion } from '../features/scoring/grading.ts';
 import { toGradable, toUserAnswer } from '../features/content/questions.ts';
 
@@ -33,24 +34,24 @@ let n = 0;
 const step = async (name, fn) => { await fn(); n += 1; console.log('ok -', name); };
 const inDays = (d) => new Date(Date.now() + d * 86400000).toISOString().slice(0, 10);
 
-await step('migrations 1 à 5 sur une base neuve', async () => {
+await step('migrations du noyau et des lots sur une base neuve', async () => {
   for (const m of MIGRATIONS) {
     raw.exec(m.sql);
     raw.exec(`PRAGMA user_version = ${m.version}`);
   }
-  assert.equal(MIGRATIONS.length, 5);
-  assert.equal(raw.prepare('PRAGMA user_version').get().user_version, 5);
+  assert.ok(MIGRATIONS.length >= 6);
+  assert.equal(raw.prepare('PRAGMA user_version').get().user_version, MIGRATIONS[MIGRATIONS.length - 1].version);
 });
 
 await step('données de départ', async () => {
   await seedIfNeeded(db);
-  assert.equal(await getSetting(db, 'seed_version'), '3');
+  assert.equal(await getSetting(db, 'seed_version'), '4');
   assert.ok((await count('countries')) > 50);
-  assert.equal(await count('questions'), 10);
-  assert.equal(await count('topics'), 10);
+  assert.equal(await count('questions'), 52);
+  assert.ok((await count('topics')) >= 10);
   assert.equal(await count('lessons'), 15);
-  assert.equal(await count('exam_editions'), 3);
-  assert.equal(await count('exam_requirements'), 18);
+  assert.ok((await count('exam_editions')) >= 3);
+  assert.ok((await count('exam_requirements')) >= 18);
   assert.equal((await db.getFirstAsync("SELECT pilot FROM countries WHERE iso2='CM'")).pilot, 1);
   assert.equal((await db.getFirstAsync("SELECT COUNT(*) AS n FROM countries WHERE pilot=1")).n, 1);
 });
@@ -106,10 +107,12 @@ await step('plusieurs concours visés', async () => {
 
 await step('catalogue : pays, liste, fiche, alertes, dates à venir', async () => {
   const countries = await listCatalogCountries(db, 'fr');
-  assert.deepEqual(countries.filter((c) => c.examCount > 0).map((c) => c.iso2).sort(), ['CM', 'ZZ']);
+  const withExams = countries.filter((c) => c.examCount > 0).map((c) => c.iso2);
+  assert.ok(withExams.includes('CM') && withExams.includes('ZZ'));
   const cm = await listCatalogExams(db, 'c_CM', 'fr');
-  assert.deepEqual(cm.map((e) => e.code).sort(), ['ENSPD', 'ENSPY']);
-  assert.ok(cm.every((e) => !e.verified && e.phase === 'unknown' && !e.isExample));
+  const cmCodes = cm.map((e) => e.code);
+  assert.ok(cmCodes.includes('ENSPD') && cmCodes.includes('ENSPY') && cmCodes.includes('ENAM'));
+  assert.ok(cm.every((e) => !e.verified && !e.isExample));
   const zz = await listCatalogExams(db, 'c_ZZ', 'fr');
   assert.equal(zz.length, 3);
   assert.ok(zz.every((e) => e.isExample && e.phase !== 'unknown'));
@@ -122,8 +125,7 @@ await step('catalogue : pays, liste, fiche, alertes, dates à venir', async () =
   assert.equal(sheet.subscribed, false);
   assert.equal(await loadExamSheet(db, 'inconnu', 'fr'), null);
   const enspy = await loadExamSheet(db, 'e_CM_ENSPY', 'fr');
-  assert.equal(enspy.editions.length, 0);
-  assert.equal(enspy.officialSite, null);
+  assert.ok(enspy.editions.every((ed) => !ed.verified));
   await setExamAlert(db, 'e_CM_ENSPY', true);
   await setExamAlert(db, 'e_CM_ENSPY', true);
   assert.equal(await count('exam_alerts'), 1);
@@ -138,13 +140,14 @@ await step('catalogue : pays, liste, fiche, alertes, dates à venir', async () =
 
 await step('cours, formules et progression', async () => {
   const topics = await listTopics(db, 's_mathematiques', 'fr');
-  assert.equal(topics.length, 4);
-  assert.ok(topics.every((t) => t.lessonCount >= 1 && t.hasFormulas));
+  const withLessons = topics.filter((t) => t.lessonCount >= 1);
+  assert.equal(withLessons.length, 4);
+  assert.ok(withLessons.every((t) => t.hasFormulas));
   const topic = await loadTopic(db, 't_algebre', 'fr');
   assert.equal(topic.lessons.length, 2);
   assert.ok(topic.formulas.includes('Second degré'));
   assert.ok(topic.lessons.every((l) => !l.reviewed && !l.completed));
-  assert.equal((await listTopics(db, 's_institutions', 'fr'))[0].hasFormulas, false);
+  assert.ok((await listTopics(db, 's_institutions', 'fr')).filter((t) => t.lessonCount >= 1).every((t) => !t.hasFormulas));
   const lesson = await loadLesson(db, 'l_algebre_0', 'fr');
   assert.equal(lesson.prevId, null);
   assert.equal(lesson.nextId, 'l_algebre_1');
@@ -153,7 +156,7 @@ await step('cours, formules et progression', async () => {
   assert.equal(await loadLesson(db, 'nope', 'fr'), null);
   await setLessonCompleted(db, 'l_algebre_0', true);
   assert.equal((await loadLesson(db, 'l_algebre_0', 'fr')).completed, true);
-  assert.equal((await listTopics(db, 's_mathematiques', 'fr'))[0].completedCount, 1);
+  assert.equal((await listTopics(db, 's_mathematiques', 'fr')).find((t) => t.id === 't_algebre').completedCount, 1);
   await setLessonCompleted(db, 'l_algebre_0', false);
   assert.equal((await loadLesson(db, 'l_algebre_0', 'fr')).completed, false);
 });
@@ -237,6 +240,98 @@ await step('carnet d’erreurs : ajout, révision, maîtrise', async () => {
   await recordPractice(db, wrongQuestion, result, 20000);
 });
 
+await step('exercices : choix, filtres, tirage, historique', async () => {
+  const opts = await loadPracticeOptions(db, 'fr');
+  assert.equal(opts.total, 52);
+  const maths = opts.subjects.find((x) => x.id === 's_mathematiques');
+  assert.equal(maths.topics.length, 4);
+  assert.equal(maths.topics.find((x) => x.id === 't_algebre').count, 7);
+  assert.deepEqual(opts.exams.map((e) => e.isExample), [true, true]);
+  assert.equal(opts.exams.reduce((sum, e) => sum + e.count, 0), 10);
+
+  const sqlCount = async (where, params = []) => (await db.getFirstAsync(`SELECT COUNT(*) AS n FROM questions q JOIN topics t ON t.id = q.topic_id LEFT JOIN past_papers pp ON pp.id = q.past_paper_id WHERE q.kind <> 'essay' AND ${where}`, params)).n;
+  assert.equal(await countPracticeQuestions(db, { ...EMPTY_FILTERS, topicId: 't_algebre' }), 7);
+  assert.equal(await countPracticeQuestions(db, { ...EMPTY_FILTERS, subjectId: 's_mathematiques' }), await sqlCount('t.subject_id = ?', ['s_mathematiques']));
+  assert.equal(await countPracticeQuestions(db, { ...EMPTY_FILTERS, examId: 'e_ZZ_DEMO-FP' }), 6);
+  assert.equal(await countPracticeQuestions(db, { ...EMPTY_FILTERS, examId: 'e_ZZ_DEMO-SANTE' }), 4);
+  for (const [band, lo, hi] of [['easy', 1, 2], ['medium', 3, 3], ['hard', 4, 5]]) {
+    assert.equal(await countPracticeQuestions(db, { ...EMPTY_FILTERS, band }), await sqlCount('q.difficulty BETWEEN ? AND ?', [lo, hi]), band);
+  }
+  assert.equal(await countPracticeQuestions(db, { ...EMPTY_FILTERS, minFrequency: 2 }), 0, 'fréquence inconnue partout : rien n’est inventé');
+  assert.deepEqual(await loadPracticeQuestions(db, { ...EMPTY_FILTERS, minFrequency: 2 }, 5, 'fr'), []);
+  assert.equal(await countPracticeQuestions(db, { ...EMPTY_FILTERS, topicId: 't_algebre', examId: 'e_ZZ_DEMO-SANTE' }), 0);
+
+  // tirage : bon thème, sans doublon, choix et corrigé présents, quantité plafonnée
+  const picked = await loadPracticeQuestions(db, { ...EMPTY_FILTERS, topicId: 't_algebre' }, 4, 'fr');
+  assert.equal(picked.length, 4);
+  assert.equal(new Set(picked.map((q) => q.id)).size, 4);
+  assert.ok(picked.every((q) => q.topicId === 't_algebre' && q.explanation.length > 0 && q.frequency === 0));
+  assert.ok(picked.filter((q) => q.kind === 'single').every((q) => q.choices.length === 4));
+  assert.equal((await loadPracticeQuestions(db, { ...EMPTY_FILTERS, topicId: 't_algebre' }, 50, 'fr')).length, 7);
+  const hardOnly = await loadPracticeQuestions(db, { ...EMPTY_FILTERS, band: 'hard' }, 50, 'fr');
+  assert.ok(hardOnly.length > 0 && hardOnly.every((q) => q.difficulty >= 4));
+
+  // chaque exercice de démonstration est corrigé correctement par le moteur
+  const all = await loadPracticeQuestions(db, EMPTY_FILTERS, 100, 'fr');
+  assert.equal(all.length, 52);
+  const opts2 = { negativeMarking: 0, partialCredit: true };
+  for (const q of all) {
+    const input = q.choices.length
+      ? { picked: q.choices.filter((c) => c.correct).map((c) => c.id), text: '' }
+      : { picked: [], text: String(q.answerKey.numeric ?? q.answerKey.accepted[0]) };
+    assert.equal(gradeQuestion(toGradable(q), toUserAnswer(q, input), opts2).status, 'correct', q.id);
+    if (q.choices.length) {
+      const good = q.choices.filter((c) => c.correct).length;
+      assert.equal(good, q.kind === 'multiple' ? 2 : 1, q.id);
+    }
+  }
+
+  // historique d'une séance
+  const entries = picked.map((q, i) => ({
+    questionId: q.id, topicId: q.topicId, difficulty: q.difficulty,
+    status: i === 0 ? 'correct' : i === 1 ? 'wrong' : 'blank', score: i === 0 ? 1 : 0, maxScore: 1,
+    timeMs: 4000 * (i + 1), skipped: i > 1,
+  }));
+  const t0 = Date.now() - 60000;
+  const id = await saveAttempt(db, { kind: 'chapter', startedAt: t0, finishedAt: t0 + 60000, expired: false, entries, answers: { [picked[0].id]: '{"choices":["x"]}' } });
+  assert.ok(id.startsWith('at_'));
+  const attempt = await db.getFirstAsync('SELECT * FROM attempts WHERE id = ?', [id]);
+  assert.equal(attempt.score, 1); assert.equal(attempt.max_score, 4); assert.equal(attempt.duration_sec, 60); assert.equal(attempt.status, 'submitted');
+  const rows = await db.getAllAsync('SELECT * FROM attempt_answers WHERE attempt_id = ? ORDER BY time_ms', [id]);
+  assert.equal(rows.length, 4);
+  assert.equal(rows[0].is_correct, 1); assert.equal(rows[1].is_correct, 0); assert.equal(rows[2].is_correct, null);
+  assert.equal(rows[0].answer, '{"choices":["x"]}'); assert.equal(rows[1].answer, null);
+  const recent = await listRecentAttempts(db, 5);
+  assert.equal(recent.length, 1); assert.equal(recent[0].score, 1); assert.equal(recent[0].expired, false);
+  assert.deepEqual(await loadTopicNames(db, ['t_algebre'], 'fr'), { t_algebre: 'Algèbre : équations et inéquations' });
+  assert.deepEqual(await loadTopicNames(db, [], 'fr'), {});
+  const queued = await db.getAllAsync("SELECT entity FROM sync_queue WHERE entity IN ('attempts','attempt_answers')");
+  assert.equal(queued.length, 5);
+});
+
+await step('signalement d’une erreur dans une question', async () => {
+  const q = 'q_ex_alg1';
+  assert.deepEqual(await loadReportedReasons(db, q), []);
+  await reportQuestion(db, q, 'answer', '  La réponse B me semble fausse  ');
+  await reportQuestion(db, q, 'answer', 'Je confirme, la réponse B est fausse');
+  await reportQuestion(db, q, 'typo', '');
+  assert.equal(await count('question_reports'), 2, 'un seul signalement par question et par motif');
+  assert.deepEqual((await loadReportedReasons(db, q)).sort(), ['answer', 'typo']);
+  const row = await db.getFirstAsync("SELECT * FROM question_reports WHERE reason = 'answer'");
+  assert.equal(row.message, 'Je confirme, la réponse B est fausse');
+  assert.equal(row.status, 'open');
+  assert.equal((await db.getFirstAsync("SELECT message FROM question_reports WHERE reason = 'typo'")).message, null);
+  await assert.rejects(() => reportQuestion(db, q, 'other', 'ok'), /message_required/);
+  await assert.rejects(() => reportQuestion(db, q, 'pirate', 'texte assez long'), /bad_reason/);
+  await assert.rejects(() => reportQuestion(db, 'question_inconnue', 'typo', ''), Error, 'question inexistante refusée');
+  assert.equal(await count('question_reports'), 2);
+  await reportQuestion(db, 'q_ex_geo1', 'other', 'x'.repeat(900));
+  assert.equal((await db.getFirstAsync("SELECT message FROM question_reports WHERE reason = 'other'")).message.length, 500);
+  await db.runAsync("DELETE FROM question_reports WHERE reason = 'other'");
+  const queued = await db.getAllAsync("SELECT entity, op FROM sync_queue WHERE entity = 'question_reports'");
+  assert.ok(queued.length >= 3 && queued.every((r) => r.op === 'upsert'));
+});
+
 await step('consentements, export puis suppression complète', async () => {
   await saveConsent(db, 'terms', true);
   await saveConsent(db, 'privacy', true);
@@ -248,6 +343,9 @@ await step('consentements, export puis suppression complète', async () => {
   assert.equal(data.tables.users.length, 1);
   assert.equal(data.tables.user_goals.length, 2);
   assert.equal(data.tables.error_notebook.length, 1);
+  assert.equal(data.tables.question_reports.length, 2);
+  assert.equal(data.tables.attempts.length, 1);
+  assert.equal(data.tables.attempt_answers.length, 4);
   assert.ok(data.tables.topic_stats.length >= 1);
   assert.ok(data.tables.study_plan_items.length > 10);
   assert.equal(JSON.stringify(data).includes('token'), false);
@@ -255,14 +353,14 @@ await step('consentements, export puis suppression complète', async () => {
 
   await db.runAsync('UPDATE users SET remote_id = ? WHERE 1 = 1', ['remote-42']);
   await deleteAllUserData(db);
-  for (const t of ['users', 'user_goals', 'study_plans', 'study_plan_items', 'topic_stats', 'error_notebook', 'lesson_progress', 'exam_alerts', 'sync_queue']) {
+  for (const t of ['users', 'user_goals', 'study_plans', 'study_plan_items', 'topic_stats', 'error_notebook', 'lesson_progress', 'exam_alerts', 'question_reports', 'attempts', 'attempt_answers', 'sync_queue']) {
     assert.equal(await count(t), 0, t);
   }
   assert.equal(await getSetting(db, 'current_user_id'), null);
   assert.equal(await getSetting(db, 'consents'), null);
-  assert.equal(await getSetting(db, 'seed_version'), '3', 'le contenu de départ reste');
+  assert.equal(await getSetting(db, 'seed_version'), '4', 'le contenu de départ reste');
   assert.ok((await getSetting(db, 'pending_remote_deletion')).includes('remote-42'));
-  assert.equal(await count('questions'), 10, 'le contenu reste');
+  assert.equal(await count('questions'), 52, 'le contenu reste');
   assert.deepEqual(raw.prepare('PRAGMA foreign_key_check').all(), []);
   assert.equal((await exportUserData(db)).tables.users, undefined);
 });

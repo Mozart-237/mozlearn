@@ -1,0 +1,13 @@
+{
+  "rules": [
+    { "match": "Dissertation, note de synthèse, résumé", "status": "partial", "note": "Éditeur chronométré (compteur de mots, cible réglable, plan/brouillon, sauvegarde automatique, reprise), soumission, auto-évaluation par grille. Cinq types : dissertation, contraction, culture générale, rédaction administrative, composition ; sujets d'exemple étiquetés « Exemple/Non relu » et sujet libre. Limite : pas de vrais sujets de concours ; la note de synthèse n'a pas de grille dédiée (sujet libre + grille générique)." },
+    { "match": "Correction IA avec grille et feedback", "status": "partial", "note": "Grille d'auto-évaluation (critères 0-4, pourcentage pondéré, note sur barème SAISI ou chargé d'un pack, jamais supposé). Les grilles génériques sont marquées non officielles/non relues. La correction par IA n'est pas faite par d2 (dépend du lot IA)." },
+    { "match": "Correction par tuteur", "status": "partial", "blocked": true, "note": "Contrat ReviewTransport (docs/api/d2.md) : Mock « simulation » (blocked=true, rien envoyé, aucun retour inventé) et version HTTP prête ; demandes tuteur/pair conservées localement. Nécessite le serveur." },
+    { "match": "Dépôt de copie manuscrite par photo", "status": "todo", "note": "Aucun paquet caméra/sélecteur d'image autorisé ; à brancher via un adaptateur (demande dans docs/integration/d2.md)." },
+    { "match": "Simulation de jury avec IA vocale", "status": "partial", "note": "Banque de mises en situation d'exemple, préparation + prise de parole minutées, auto-évaluation par grille. Pas d'IA vocale ni de voix de jury (aucun paquet audio, lot IA)." },
+    { "match": "Entretien de motivation", "status": "done", "note": "Banque de questions d'entretien d'exemple (présentation, forces, projet), minuteur, grille d'auto-évaluation, notes, historique. Contenus marqués Exemple/Non relu." },
+    { "match": "Enregistrement et analyse : élocution, structure", "status": "partial", "blocked": true, "note": "Interface RecorderTransport ; implémentation indisponible, affichée honnêtement (aucun enregistrement, aucune analyse d'élocution simulée). Structure et élocution : auto-évaluation par grille." },
+    { "match": "Problèmes ouverts, études de cas", "status": "partial", "note": "Sujet libre rédigé (éditeur + grille générique ou barème saisi) ; pas de corrigé automatique." },
+    { "match": "Préparation physique (police, armée)", "status": "partial", "note": "Fourni par le lot l : gabarit de suivi saisi par l'utilisateur, aucun barème ni capteur." }
+  ]
+}

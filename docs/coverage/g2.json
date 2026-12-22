@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {"match": "Annuaire de tuteurs avec profil, avis, tarif P2", "status": "partial", "blocked": true, "note": "/tutoring/tutors et /tutor : cache de l'annuaire fourni par le serveur (vide en simulation), tarif « Non communiqué » si absent, avis par la personne après séance terminée ; aucun tuteur inventé."},
+    {"match": "Vérification des tuteurs : diplômes, séance d'essai notée P2", "status": "todo", "blocked": true, "note": "Statut unverified/verified fixé par le serveur uniquement (jamais retenu depuis une simulation, contrainte SQL) ; contrôle des diplômes et séance d'essai notée = back-office."},
+    {"match": "Réservation de sessions live P2", "status": "partial", "blocked": true, "note": "/tutoring/bookings : demande de créneau, calendrier local sans chevauchement, annulation, séance d'essai ; la confirmation vient du serveur."},
+    {"match": "Messagerie et partage de fichiers P2", "status": "partial", "blocked": true, "note": "Messages en file d'envoi, filtrés, limités en débit, liés à une séance ; partage de fichiers non fourni (aucun sélecteur de fichiers autorisé), voir docs/integration/g2.md."},
+    {"match": "Paiement sécurisé avec séquestre, commission, litiges P2", "status": "todo", "blocked": true, "note": "Exige un prestataire de paiement et un serveur ; aucun paiement n'est possible ni simulé."},
+    {"match": "Cours en direct basse bande passante P2", "status": "partial", "blocked": true, "note": "/tutoring/classroom : interface, préférence audio/texte/vidéo basse qualité, état « non disponible » honnête ; pas de WebRTC."},
+    {"match": "Replays téléchargeables P2", "status": "todo", "blocked": true, "note": "Prévus comme paquets de contenu téléchargeables ; aucun replay tant que le service n'est pas connecté."},
+    {"match": "7.4 Mentorat par d'anciens admis P2", "status": "partial", "blocked": true, "note": "/tutoring/mentorship : demande de jumelage déclarative (mentoré ou mentor, non vérifié), mineurs jamais mentors, jumelage décidé par le serveur."}
+  ]
+}

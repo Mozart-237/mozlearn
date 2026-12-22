@@ -12,7 +12,13 @@ export async function resolve(specifier, context, next) {
   try {
     return await next(specifier, context);
   } catch (error) {
-    if (specifier.startsWith('.') && !/\.[a-z]+$/.test(specifier)) return next(`${specifier}.ts`, context);
+    if (specifier.startsWith('.') && !/\.[a-z]+$/.test(specifier)) {
+      try {
+        return await next(`${specifier}.ts`, context);
+      } catch {
+        return next(`${specifier}/index.ts`, context);
+      }
+    }
     throw error;
   }
 }

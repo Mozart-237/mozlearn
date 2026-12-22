@@ -9,6 +9,7 @@ import { parseInline, parseRichText } from '../features/content/richtext.ts';
 import { parseAnswerKey, toGradable, toUserAnswer } from '../features/content/questions.ts';
 import { gradeQuestion } from '../features/scoring/grading.ts';
 import { onWrongAnswer, onReview, isDue } from '../features/notebook/schedule.ts';
+import { difficultyRange, parseBand, parseCount, shuffle, pickRandom, suggestedDurationSec, remainingSec, formatClock, summarizeSession } from '../features/practice/session.ts';
 import { cleanDiplomas, parseDiplomas, isEducationLevel } from '../features/profile/rules.ts';
 
 let n = 0;
@@ -181,5 +182,66 @@ await test('carnet d’erreurs : répétition espacée', () => {
   assert.equal(again.wrongCount, 2); assert.ok(!again.mastered); assert.equal(again.reps, 0);
   const failed = onReview(onReview(onWrongAnswer(null, T), true, T), false, T);
   assert.equal(failed.intervalDays, 1); assert.equal(failed.reps, 0); assert.equal(failed.wrongCount, 2);
+});
+await test('séance d’exercices : tirage, durée, bilan', () => {
+  assert.deepEqual(difficultyRange('easy'), [1, 2]);
+  assert.deepEqual(difficultyRange('medium'), [3, 3]);
+  assert.deepEqual(difficultyRange('hard'), [4, 5]);
+  assert.deepEqual(difficultyRange('all'), [1, 5]);
+  assert.equal(parseBand('hard'), 'hard');
+  assert.equal(parseBand('nimporte'), 'all');
+  assert.equal(parseBand(undefined), 'all');
+  assert.equal(parseCount('15'), 15);
+  assert.equal(parseCount('0'), 10);
+  assert.equal(parseCount('abc'), 10);
+  assert.equal(parseCount('999', 7), 7);
+
+  // mélange : mêmes éléments, aléatoire contrôlé, entrée non modifiée
+  const src = [1, 2, 3, 4, 5, 6];
+  let seed = 7;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const mixed = shuffle(src, rand);
+  assert.deepEqual([...mixed].sort(), src);
+  assert.deepEqual(src, [1, 2, 3, 4, 5, 6]);
+  assert.equal(pickRandom(src, 3, rand).length, 3);
+  assert.equal(new Set(pickRandom(src, 4, rand)).size, 4);
+  assert.equal(pickRandom(src, 99, rand).length, 6);
+  assert.deepEqual(pickRandom(src, 0, rand), []);
+
+  // durée conseillée : arrondie à 30 s, plus longue si plus difficile
+  const easy = suggestedDurationSec([{ kind: 'single', difficulty: 1 }, { kind: 'true_false', difficulty: 1 }]);
+  const hard = suggestedDurationSec([{ kind: 'single', difficulty: 5 }, { kind: 'true_false', difficulty: 5 }]);
+  assert.equal(easy, 90);
+  assert.ok(hard > easy && hard % 30 === 0);
+  assert.equal(suggestedDurationSec([]), 30);
+
+  assert.equal(remainingSec(1000, 1000 + 61000, 120), 59);
+  assert.equal(remainingSec(1000, 1000 + 500000, 120), 0);
+  assert.equal(formatClock(75), '01:15');
+  assert.equal(formatClock(0), '00:00');
+  assert.equal(formatClock(-5), '00:00');
+  assert.equal(formatClock(3599.6), '60:00');
+
+  const e = (id, topicId, status, score, maxScore, timeMs, skipped = false) => ({ questionId: id, topicId, difficulty: 2, status, score, maxScore, timeMs, skipped });
+  const sum = summarizeSession([
+    e('a', 't1', 'correct', 1, 1, 10000),
+    e('b', 't1', 'wrong', 0, 1, 30000),
+    e('c', 't2', 'partial', 0.5, 1, 20000),
+    e('d', 't2', 'blank', 0, 1, 5000, true),
+    e('f', 't3', 'wrong', 0, 2, 8000),
+  ]);
+  assert.equal(sum.total, 5);
+  assert.equal(sum.correct, 1); assert.equal(sum.partial, 1); assert.equal(sum.wrong, 2); assert.equal(sum.skipped, 1);
+  assert.equal(sum.score, 1.5); assert.equal(sum.maxScore, 6);
+  assert.equal(sum.percent, 25);
+  assert.equal(sum.totalTimeMs, 73000);
+  assert.equal(sum.avgTimeMs, 17000, 'moyenne sur les 4 questions répondues');
+  assert.equal(sum.slowestQuestionId, 'b');
+  assert.deepEqual(sum.byTopic.map((g) => [g.topicId, g.lost]), [['t3', 2], ['t1', 1], ['t2', 1.5]].sort((a, b) => b[1] - a[1]));
+  assert.equal(sum.byTopic[0].topicId, 't3');
+  const empty = summarizeSession([]);
+  assert.equal(empty.percent, 0); assert.equal(empty.avgTimeMs, 0); assert.equal(empty.slowestQuestionId, null); assert.deepEqual(empty.byTopic, []);
+  const perfect = summarizeSession([e('a', 't1', 'correct', 1, 1, 5)]);
+  assert.equal(perfect.percent, 100); assert.deepEqual(perfect.byTopic, []);
 });
 console.log(`\n${n} groupes de tests réussis`);

@@ -1,0 +1,12 @@
+{
+  "rules": [
+    { "match": "Cours texte, fiches, schémas", "status": "partial", "note": "Lecteur LaTeX léger (texte, sections, listes, encadrés, formules, matrices) + lecteur richtext conservé ; schémas = emplacements média de pack (lecture ultérieure). Contenu fourni : 5 leçons d'exemple IA non relues." },
+    { "match": "Flashcards et cartes mentales", "status": "partial", "note": "Flashcards SM-2 et cartes mentales SVG prêtes et testées ; contenu limité au pack d'exemple ISE (IA, non relu)." },
+    { "match": "Vidéos légères", "status": "partial", "blocked": true, "note": "Emplacements média (références à des fichiers de pack) et résolution locale prêts ; lecteur vidéo non installé (pas d'expo-av) et téléchargement des packs au lot h." },
+    { "match": "Audios et podcasts", "status": "partial", "blocked": true, "note": "Référence média kind=audio dans le format de pack ; aucune lecture (paquet audio interdit)." },
+    { "match": "Statistiques de fréquence des thèmes", "status": "partial", "note": "Agrégation par chapitre depuis l'index d'annales des packs + écran ; seules des données d'exemple fictives existent (aucune statistique réelle)." },
+    { "match": "Surlignage, notes, signets", "status": "partial", "note": "Annotations par paragraphe/bloc (surlignage 4 couleurs, notes, signets), table synchronisée ; pas de sélection au caractère près ; leçons LaTeX uniquement." },
+    { "match": "Recherche plein texte dans tous les contenus", "status": "done", "note": "Index inversé SQL hors-ligne (leçons, flashcards, QCM ; sans accents, préfixes, ET logique), testé sur node:sqlite." },
+    { "match": "Éditeur d'équations et rendu mathématique", "status": "partial", "note": "Rendu mathématique LaTeX riche (fractions, racines, sommes/intégrales avec bornes, matrices, accents) ; pas d'éditeur de saisie." }
+  ]
+}

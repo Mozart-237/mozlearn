@@ -1,0 +1,23 @@
+{
+  "rules": [
+    {"match": "Gratuit avec limites quotidiennes P0", "status": "done", "note": "features/entitlements/api.ts (getPlan, quotaLeft, consumeQuota) ; /payments affiche l'accès courant."},
+    {"match": "Premium mensuel/annuel P0", "status": "partial", "blocked": true, "note": "Offres via PlanCatalogTransport ou config propriétaire ; aucun prix inventé (« Non communiqué »). Droit accordé seulement sur reçu serveur signé."},
+    {"match": "Pack concours (accès jusqu'à la date d'examen) P0", "status": "partial", "blocked": true, "note": "Plan exam_pack avec date d'examen fournie par le serveur ; échéance prise du reçu signé."},
+    {"match": "Abonnements courts : journée, semaine P1", "status": "partial", "blocked": true, "note": "Types day/week gérés comme les autres plans ; prix et durées fournis par le serveur."},
+    {"match": "Licences B2B/B2G (écoles, centres, ministères) P2", "status": "todo", "blocked": true, "note": "Annoncé comme interface (plans school/family) ; non proposé tant que le serveur ne publie rien. Voir docs/api/i.md."},
+    {"match": "Essai gratuit sans carte, garantie de remboursement P1", "status": "partial", "blocked": true, "note": "Essai ouvert par un code validé par le serveur ; remboursement : demande locale puis serveur (/payments/history)."},
+    {"match": "Mobile Money : Orange, MTN, Wave, M-Pesa, Airtel P0", "status": "partial", "blocked": true, "note": "PaymentTransport (initiate/status/cancel) Mock « simulation » + Http ; machine à états, idempotence, reçus de forme vérifiée testés."},
+    {"match": "Cartes bancaires P1", "status": "partial", "blocked": true, "note": "Même interface PaymentTransport (méthode card) ; aucune donnée de carte n'est saisie ni stockée dans l'app."},
+    {"match": "Codes prépayés et vouchers vendus en points de vente P1", "status": "partial", "blocked": true, "note": "Méthodes voucher/agent via PaymentTransport ; validation serveur."},
+    {"match": "Paiement via facture opérateur P2", "status": "partial", "blocked": true, "note": "Méthode operator_bill via PaymentTransport."},
+    {"match": "Paiement par un tiers (parent, diaspora) P1", "status": "partial", "blocked": true, "note": "payer_kind third_party ; mineur : accord parental a1 vérifié exigé."},
+    {"match": "Paiement en tranches P2", "status": "todo", "blocked": true, "note": "Dépend d'un contrat serveur/opérateur non défini ; non simulé."},
+    {"match": "Tarification locale par pays P0", "status": "partial", "blocked": true, "note": "Catalogue demandé par pays (GET /plans?country=) ; l'app n'applique aucun taux ni conversion."},
+    {"match": "Remboursements, promotions, parrainage P1", "status": "partial", "blocked": true, "note": "/payments/history (demande), /payments/promo (code validé serveur, parrainage a1 : récompense décidée par le serveur)."},
+    {"match": "Facturation et conformité fiscale P1", "status": "partial", "blocked": true, "note": "Reçus locaux (forme vérifiée) ; facture/fiscalité émises par le serveur ; mentions légales en brouillon non relu."},
+    {"match": "Réconciliation Mobile Money et gestion des échecs de transaction P0", "status": "partial", "blocked": true, "note": "reconcileAll : états locaux vs serveur, file hors-ligne, jamais de double octroi (testé)."},
+    {"match": "Anti-fraude paiement P1", "status": "partial", "note": "Détection locale simple (échecs répétés, initiations répétées) avec verrouillage temporaire ; l'analyse réelle reste côté serveur."},
+    {"match": "Bourses internes et gratuité sur dossier P2", "status": "todo", "blocked": true, "note": "Décidé par le serveur ; message d'information seulement."},
+    {"match": "Tarif étudiant et tarif groupe P2", "status": "todo", "blocked": true, "note": "Décidé par le serveur ; aucun tarif calculé dans l'app."}
+  ]
+}

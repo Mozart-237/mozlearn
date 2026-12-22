@@ -1,0 +1,15 @@
+{
+  "rules": [
+    {"match": "Canaux : push, SMS, e-mail, WhatsApp P0", "status": "partial", "blocked": true, "note": "Centre in-app complet ; interface PushTransport (push/sms/email/whatsapp) avec adaptateur indisponible (blocked, simulation) car expo-notifications est absent. Voir docs/api/j.md."},
+    {"match": "Rappels intelligents selon les habitudes de l'élève P1", "status": "partial", "note": "Rappels d'étude et de série générés localement depuis la table reminders et user_streaks (jamais de donnée inventée) ; pas d'apprentissage d'habitudes."},
+    {"match": "Rappels des dates limites d'inscription et d'examen P0", "status": "done", "note": "Générés par le lot b1 dans notifications (exam_deadline/exam_estimate) ; affichés, regroupés et filtrés dans /notify."},
+    {"match": "Campagnes de réactivation P1", "status": "todo", "blocked": true, "note": "Exige un serveur de campagnes et un consentement ; aucune relance n'est générée côté app."},
+    {"match": "Préférences : plages horaires silencieuses, fréquence P0", "status": "done", "note": "/notify/prefs : catégories, heures calmes (y compris à cheval sur minuit), plafond quotidien anti-spam."},
+    {"match": "Messages de motivation et de félicitation P2", "status": "partial", "note": "Félicitation sur série réelle (paliers), désactivée par défaut ; aucun faux compteur ni fausse urgence (isHonestCopy)."},
+    {"match": "Gestion du stress et de l'anxiété d'examen : respiration, audio guidé P1", "status": "partial", "note": "Respiration animée (apaisante, carrée) et pause guidée de 5 min ; audio guidé indisponible (aucun paquet audio autorisé)."},
+    {"match": "Sommeil, pauses, limite d'écran, hygiène de révision P1", "status": "done", "note": "Journal de sommeil, limite d'étude quotidienne et pause conseillée, conseils d'hygiène (/wellbeing)."},
+    {"match": "Détection de surcharge et conseils adaptés P2", "status": "done", "note": "Alertes de surcharge, séances tardives, sommeil court et limite dépassée, calculées uniquement sur les données de la personne."},
+    {"match": "Orientation vers des ressources d'aide en cas de détresse P1", "status": "partial", "blocked": true, "note": "Repérage sans diagnostic et ressources configurables par pays, vides par défaut (« Cherchez le service d'aide officiel de votre pays ») : aucun numéro n'est inventé ; à fournir et valider par le propriétaire."},
+    {"match": "Messages de motivation et témoignages d'admis P1", "status": "partial", "note": "Messages d'encouragement fixes ; témoignages : aucun inventé, état vide tant que des témoignages vérifiés ne sont pas fournis."}
+  ]
+}

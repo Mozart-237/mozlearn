@@ -1,0 +1,18 @@
+{
+  "rules": [
+    { "match": "Tests d'intérêts et d'aptitudes", "status": "partial", "note": "Auto-évaluation RIASEC (12 items) + 6 aptitudes, hors-ligne, indicative (non validée psychométriquement) ; /orientation/test." },
+    { "match": "Fiches métiers : débouchés, salaires, pays", "status": "partial", "note": "Fiches saisies par l'utilisateur (source notée) + 3 exemples descriptifs sans chiffre ; débouchés/salaires « non communiqué » tant que non saisis ; /orientation/careers." },
+    { "match": "Plan B : concours alternatifs si échec", "status": "done", "note": "Suggestions issues du catalogue local selon le code d'intérêts + suivi statut/date limite ; /orientation/planb." },
+    { "match": "Après admission : intégration, logement, vie d'école", "status": "done", "note": "Check-list indicative avec échéances et rappel ; /orientation/arrival." },
+    { "match": "Suivi des résultats, listes d'admis, recours", "status": "done", "note": "Suivi par concours, statut, date de recours saisie, compte à rebours, rappel (table reminders) ; /after/results." },
+    { "match": "Dossiers post-admission : inscription, pièces, frais", "status": "done", "note": "Check-list des pièces + suivi des frais saisis (totaux par devise) ; /after/dossier." },
+    { "match": "Retour d'expérience : ce qui est tombé, conseils", "status": "partial", "note": "Journal privé local + sujets récurrents ; le partage communautaire n'est pas connecté ; /after/feedback." },
+    { "match": "Réseau des anciens (alumni) et mentorat", "status": "partial", "blocked": true, "note": "Carnet de contacts local et relances prêts ; la mise en relation mentor est une simulation (MentorTransport Mock) ; /after/alumni." },
+    { "match": "Bourses nationales et internationales, calendrier, dossier", "status": "partial", "note": "Suivi saisi par l'utilisateur, échéances, dossier de pièces, rappel ; aucune bourse préenregistrée (données non inventées) ; /funding/scholarships." },
+    { "match": "Prêts étudiants et microfinancement", "status": "partial", "note": "Simulateur d'amortissement sur chiffres saisis + questions à poser ; aucune offre ni taux fournis ; /funding/loans." },
+    { "match": "Aide à la rédaction : lettre de motivation, CV", "status": "partial", "note": "Modèles à crochets, compteur de mots, limite, contrôle des champs restants ; pas de génération IA ; /funding/writing." },
+    { "match": "Planification des déplacements vers le centre d'examen", "status": "partial", "blocked": true, "note": "Heure de départ calculée, budget, check-list, rappel ; l'estimation d'itinéraire cartographique est une simulation (RouteTransport Mock) ; /logistics/travel." },
+    { "match": "Hébergement près des centres (partenaires)", "status": "partial", "blocked": true, "note": "Carnet de pistes et statuts prêts ; recherche de partenaires = simulation sans offre (LodgingPartnerTransport Mock) ; /logistics/lodging." },
+    { "match": "Liste de fournitures et rappels d'équipement", "status": "done", "note": "Check-list personnalisable + rappel la veille (table reminders) ; /logistics/supplies." }
+  ]
+}

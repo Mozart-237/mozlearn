@@ -42,15 +42,6 @@
       "note": "vue du jour sur l'accueil"
     },
     {
-      "match": "QCM, vrai/faux, textes à trous",
-      "status": "partial",
-      "note": "moteur de correction prêt, pas d'écran"
-    },
-    {
-      "match": "Mode chronométré ou libre",
-      "status": "todo"
-    },
-    {
       "match": "Test de positionnement",
       "status": "done",
       "note": "onboarding/diagnostic"
@@ -172,6 +163,51 @@
       "match": "diteur d'équations et rendu mathématique",
       "status": "partial",
       "note": "rendu d'un sous-ensemble LaTeX ; pas d'éditeur de saisie"
+    },
+    {
+      "match": "QCM, vrai/faux, textes à trous",
+      "status": "done",
+      "note": "écran Exercices : QCM, choix multiples, vrai/faux, calculs, textes à trous"
+    },
+    {
+      "match": "Mode chronométré ou libre",
+      "status": "done",
+      "note": "libre (corrigé immédiat) ou chronométré (corrigé à la fin, fin automatique du temps)"
+    },
+    {
+      "match": "Exercices par chapitre, par difficulté, par concours",
+      "status": "done",
+      "note": "filtres chapitre, matière, concours, difficulté et fréquence"
+    },
+    {
+      "match": "Conditions réelles : durée, barème, points négatifs",
+      "status": "partial",
+      "note": "minuteur et barème (points négatifs) prêts dans le moteur ; pas encore de concours blanc complet"
+    },
+    {
+      "match": "Étiquetage par chapitre, difficulté, fréquence au concours",
+      "status": "partial",
+      "note": "chapitre et difficulté renseignés ; colonne fréquence prête mais à remplir avec de vraies données"
+    },
+    {
+      "match": "Signalement d'erreur dans une question ou un corrigé",
+      "status": "done",
+      "note": "bouton Signaler partout ; enregistré sur le téléphone et envoyé au serveur dès qu'il existe"
+    },
+    {
+      "match": "Temps par question, questions sautées, erreurs d'étourderie",
+      "status": "partial",
+      "note": "temps et questions sautées affichés ; types d'erreur dans le carnet"
+    },
+    {
+      "match": "Gain potentiel par chapitre",
+      "status": "done",
+      "note": "points perdus par chapitre dans le bilan de séance"
+    },
+    {
+      "match": "Minuteur strict, bruit ambiant, mode plein écran",
+      "status": "partial",
+      "note": "minuteur strict seulement"
     }
   ]
 }

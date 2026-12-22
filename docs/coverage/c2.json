@@ -1,0 +1,23 @@
+{
+  "rules": [
+    { "match": "Test de positionnement", "status": "done", "note": "Test d'onboarding (diagnostic) ; /adaptive propose de le refaire ; points faibles mesurés ensuite sur topic_stats." },
+    { "match": "Plan de révision automatique selon la date", "status": "done", "note": "features/plan/generatePlan.ts ; ajusté par la replanification (/adaptive)." },
+    { "match": "Planning quotidien et hebdomadaire", "status": "done", "note": "Vue du jour sur l'accueil + planning de la semaine navigable ; /adaptive/week." },
+    { "match": "Répétition espacée", "status": "done", "note": "SM-2 (carnet d'erreurs) ; chapitres dont la révision est échue listés dans /adaptive (topic_stats.next_review_at)." },
+    { "match": "Remédiation ciblée sur les points faibles", "status": "partial", "note": "Points faibles classés par maîtrise (min. 3 réponses par thème, sinon aucune conclusion) ; renvoi vers les cours ; pas encore de série d'exercices générée par thème ; /adaptive." },
+    { "match": "Replanification automatique après des jours manqués", "status": "done", "note": "Tâches manquées réparties sur les jours restants sans dépasser le temps quotidien ni l'épreuve ; /adaptive." },
+    { "match": "Séries de jours, points, badges, niveaux", "status": "done", "note": "XP calculés sur l'activité locale (idempotent), niveaux, série, 11 badges avec confettis ; /gamify, /gamify/badges." },
+    { "match": "Défis et ligues", "status": "partial", "blocked": true, "note": "Défis hebdomadaires locaux prêts ; ligues et classement entre élèves = simulation (MockGamifyTransport, seule la personne apparaît) ; /gamify, /gamify/ranking." },
+    { "match": "Récompenses réelles (réductions, accès premium)", "status": "partial", "blocked": true, "note": "Interface et contrat GET /v1/gamify/rewards prêts ; aucune récompense ni promesse tant que partenaire et serveur n'existent pas ; /gamify/ranking." },
+    { "match": "Techniques de mémorisation et de révision", "status": "partial", "note": "4 fiches méthode (rappel actif, espacement, Feynman, cartes mentales) en 4 langues, non relues (reviewed=0), suivi « lu » ; /method." },
+    { "match": "Gestion du temps en épreuve", "status": "partial", "note": "Fiches + calculateur de temps par question, relecture et repères ; textes non relus ; /method/time." },
+    { "match": "Stratégie QCM : élimination, gestion des points négatifs", "status": "partial", "note": "Fiches + calculateur d'espérance de gain avec pénalité saisie par la personne ; textes non relus ; /method/qcm." },
+    { "match": "Méthode de rédaction et de présentation des copies", "status": "partial", "note": "2 fiches générales (structure, présentation) et conseils par type d'épreuve, non relus ; /method." },
+    { "match": "Carnet d'erreurs automatique", "status": "done", "note": "table error_notebook, révision espacée, écran Carnet (lot antérieur) ; repris dans la fiche de la veille." },
+    { "match": "Mémo personnel de formules", "status": "done", "note": "Mémos saisis (titre, formule, note), épinglage, synchro ; /adaptive/memos." },
+    { "match": "Fiche de révision de la veille générée automatiquement", "status": "done", "note": "Assemblée depuis mémos, points faibles, formules des thèmes faibles, carnet d'erreurs et check-list ; /adaptive/eve." },
+    { "match": "Plans J-90, J-30, J-7, J-1", "status": "partial", "note": "Listes de tâches datées depuis la date d'épreuve du concours visé ; modèles généraux non relus ; /adaptive/special." },
+    { "match": "Mode rattrapage pour démarrage tardif", "status": "partial", "note": "Parcours « rattrapage » (essentiel d'abord) ; modèle général non relu ; /adaptive/special." },
+    { "match": "Révision éclair avant épreuve", "status": "partial", "note": "Parcours « révision éclair » : fiche, erreurs, QCM, repos ; modèle général non relu ; /adaptive/special." }
+  ]
+}

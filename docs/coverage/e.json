@@ -1,0 +1,22 @@
+{
+  "rules": [
+    {"match": "Questions/réponses sur les cours", "status": "partial", "blocked": true, "note": "Chat (/ai) : garde-fous, cache, quotas, journal. Sans serveur : repli local honnête (passages cités des leçons/fiches/QCM, libellé « Réponse locale — pas d'IA connectée »). Les réponses rédigées par un modèle exigent POST /v1/ai/chat (docs/api/e.md)."},
+    {"match": "Explication pas à pas", "status": "partial", "blocked": true, "note": "Mode « Pas à pas » : en local, cite l'explication de corrigé déjà en base ; la rédaction pas à pas par modèle passe par le serveur."},
+    {"match": "Multilingue, texte puis voix", "status": "partial", "blocked": true, "note": "Texte fr/en/ar/pt (langue transmise au serveur). Voix : aucun paquet audio autorisé, adaptateur à prévoir (docs/integration/e.md)."},
+    {"match": "Mode tuteur socratique", "status": "partial", "blocked": true, "note": "Mode « Tuteur » : sources sans réponse + questions de guidage statiques ; le dialogue socratique généré demande le serveur."},
+    {"match": "Reformulation à différents niveaux", "status": "partial", "blocked": true, "note": "Niveaux simple/standard/avancé transmis au serveur ; en local, refus explicite (pas de reformulation inventée)."},
+    {"match": "Quiz, résumés, fiches personnalisés", "status": "partial", "blocked": true, "note": "Modèles de prompts versionnés (QCM, fiches, leçon LaTeX, plan), validation stricte, relecture et publication « Non relu » (/ai/studio). La génération elle-même est côté serveur."},
+    {"match": "Sujets inédits calibrés sur le concours", "status": "partial", "blocked": true, "note": "Chemin d'import validé prêt ; aucune génération locale et aucun calibrage officiel inventé (refus des chiffres de concours)."},
+    {"match": "Variantes d'exercices à partir d'une erreur", "status": "partial", "blocked": true, "note": "Modèle QCM prêt à recevoir passages/erreur ; génération côté serveur."},
+    {"match": "Probabilité de réussite expliquée", "status": "partial", "note": "Indice de préparation local : 0,6 × précision lissée + 0,4 × régularité (poids réglables), intervalle de Wilson 95 %, seuil minimal de réponses, mention non calibré. Pas une probabilité de réussite au concours."},
+    {"match": "Détection du risque d'abandon", "status": "partial", "note": "Jours sans activité comparés au rythme habituel (médiane des écarts), seuils réglables ; « inconnu » sans historique."},
+    {"match": "Optimisation du temps de révision", "status": "partial", "note": "Répartition proportionnelle au besoin (1 - maîtrise) des minutes sur les chapitres les plus faibles ; somme exacte."},
+    {"match": "Validation humaine des contenus générés avant publication", "status": "done", "note": "Import → file « À relire » → approbation explicite avec chapitre → publication marquée reviewed = 0 / provenance IA ; rejet possible ; audit."},
+    {"match": "Détection des erreurs et biais", "status": "partial", "note": "Filtre de sortie (consignes divulguées, contenu inapproprié, données personnelles, chiffres officiels non sourcés, source manquante) + signalement « biais ». Pas de détection statistique de biais."},
+    {"match": "Journal des réponses et signalement par l'élève", "status": "done", "note": "Journal d'audit local, signalement (5 motifs) dédupliqué, file de synchro e_ai_reports ; envoi au serveur à brancher."},
+    {"match": "Garde-fous : refus des sujets hors périmètre, protection des mineurs", "status": "done", "note": "Filtres d'entrée/sortie testés (injection, données perso masquées, inapproprié, hors-sujet, chiffres officiels → fiches vérifiées b1) ; âge inconnu ou mineur = mode protecteur ; IA serveur coupée sans accord parental."},
+    {"match": "Petit modèle hors ligne pour questions simples", "status": "partial", "note": "Aucun modèle embarqué (aucun paquet autorisé) : repli par recherche plein texte locale, sans génération."},
+    {"match": "Reconnaissance d'un exercice manuscrit ou imprimé", "status": "todo", "note": "Aucun paquet caméra/OCR autorisé ; adaptateur à prévoir (docs/integration/e.md)."},
+    {"match": "Quotas par offre, cache de réponses, modèle adapté à la tâche", "status": "partial", "note": "Quotas via consumeQuota/getPlan, limites configurables (valeurs par défaut de démonstration, non officielles), cache à clé normalisée avec durée et taille réglables, repli local si quota épuisé. Le choix du modèle par tâche est côté serveur."}
+  ]
+}

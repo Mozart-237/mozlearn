@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {"match": "6.2 Tableau de bord parent/école", "status": "partial", "blocked": true, "note": "/guardian (parent, local) et /school (enseignant) : vues locales ; les agrégats d'école viennent du serveur (vides en simulation)."},
+    {"match": "Suivi par classe ou cohorte P2", "status": "partial", "blocked": true, "note": "/school/class : suivi collectif agrégé avec seuil d'anonymat (5 élèves) ; chiffres fournis par le serveur, jamais inventés ni individuels."},
+    {"match": "Rapports hebdomadaires P2", "status": "partial", "note": "/guardian/shares : rapport des 7 derniers jours calculé sur l'appareil, limité aux catégories partagées ; visible par l'enfant en lecture seule. Pas d'envoi au parent sans serveur."},
+    {"match": "Devoirs assignés et bulletins P2", "status": "partial", "blocked": true, "note": "Devoirs assignés par classe (/school/class), file d'envoi vers le serveur ; les bulletins par élève ne sont pas produits (minimisation)."},
+    {"match": "Contrôle du temps d'écran, rapports non intrusifs P2", "status": "partial", "note": "/guardian/screen-time : limite quotidienne, plage de repos, alerte d'inactivité (locales) ; un mineur ne peut pas assouplir une règle du parent. Pas de blocage système ni de notification (paquet absent)."},
+    {"match": "Dialogue parent-tuteur P2", "status": "todo", "blocked": true, "note": "Exige une messagerie serveur modérée (mineurs) ; non simulé ici."},
+    {"match": "Gestion de cohortes, devoirs assignés, bulletins P2", "status": "partial", "blocked": true, "note": "Classes avec code (/school), rejoindre par code (/school/join) ; l'appartenance est confirmée seulement par le serveur (SchoolTransport, Mock « simulation »)."},
+    {"match": "API publique pour écoles et éditeurs P2", "status": "partial", "blocked": true, "note": "Contrat documenté dans docs/api/g3.md ; les clés et l'API sont côté serveur."},
+    {"match": "Marketplace de contenus avec auteurs rémunérés P2", "status": "todo", "blocked": true, "note": "/ecosystem : interface seulement (cache d'annonces vide) ; aucun auteur, prix ni paiement."},
+    {"match": "Intégrations : WhatsApp, Google Classroom, LMS institutionnels P2", "status": "todo", "blocked": true, "note": "/ecosystem : webhooks et configuration SSO (OIDC, SAML, LTI) en brouillon local ; connecteurs non branchés (affichés « Non connecté »). Import/export de packs au format PACK_FORMAT."}
+  ]
+}
