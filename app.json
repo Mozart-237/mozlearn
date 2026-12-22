@@ -5,17 +5,10 @@
     "owner": "mozlearn",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "scheme": "mozlearn",
     "plugins": [
-      "expo-router",
-      "expo-status-bar",
-      "expo-splash-screen",
-      "expo-font",
-      "expo-sqlite",
-      "expo-secure-store",
-      "expo-localization",
-      "expo-image"
+      "expo-router"
     ],
     "icon": "./icon-1.png",
     "android": {
