@@ -1,5 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 import { MIGRATIONS } from './migrations';
+import { crumb } from './crumb';
 
 export const DB_NAME = 'mozlearn.db';
 
@@ -10,6 +11,7 @@ async function migrate(db: SQLite.SQLiteDatabase): Promise<void> {
   const current = row?.user_version ?? 0;
   for (const migration of MIGRATIONS) {
     if (migration.version > current) {
+      crumb(`db:migration:${migration.version}`);
       await db.execAsync(migration.sql);
       await db.execAsync(`PRAGMA user_version = ${migration.version}`);
     }
@@ -17,9 +19,11 @@ async function migrate(db: SQLite.SQLiteDatabase): Promise<void> {
 }
 
 async function open(): Promise<SQLite.SQLiteDatabase> {
+  crumb('db:open');
   const db = await SQLite.openDatabaseAsync(DB_NAME);
   await db.execAsync('PRAGMA foreign_keys = ON;');
   await migrate(db);
+  crumb('db:ready');
   return db;
 }
 

@@ -1,3 +1,4 @@
+import { crumb } from '../../db/crumb';
 import React from 'react';
 import { Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -12,6 +13,7 @@ import { font, spacing } from '../../theme/tokens';
 import { makeStyles } from '../../theme/ThemeContext';
 
 export default function Welcome() {
+  crumb('screen:welcome');
   const { styles } = useStyles();
   const { t, lang, db, setLang, restartNeeded } = useApp();
   const router = useRouter();

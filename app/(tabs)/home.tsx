@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, StateView, ThemeToggle } from '../../components/ui/Layout';
 import Logo from '../../components/Logo';
+import { crumb } from '../../db/crumb';
 import { Card, HeroCard, IconTile, ListItem, Pill, ProgressBar, SectionTitle, Skeleton, type Tone } from '../../components/ui/Display';
 import { CountUp, FadeIn, PressableScale } from '../../components/ui/Motion';
 import { HubList } from '../../components/ui/HubList';
@@ -82,6 +83,7 @@ const useStyles = makeStyles((colors, mode) => ({
 }));
 
 export default function HomeTab() {
+  crumb('screen:home');
   const { styles, colors } = useStyles();
   const { t, lang, db, resetOnboarding } = useApp();
   const router = useRouter();

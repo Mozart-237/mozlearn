@@ -10,6 +10,7 @@ import { I18nManager } from 'react-native';
 import { getLocales } from 'expo-localization';
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { initDatabase } from '../db/init';
+import { crumb } from '../db/crumb';
 import { getSetting, setSetting } from '../db/settings';
 import { getMessages, isRTL, type Lang, type Messages } from '../i18n';
 import { flowMessages, type FlowMessages } from '../i18n/flow';
@@ -97,6 +98,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setDb(database);
         setLangState(initial);
         setOnboarded(done);
+        crumb('app:ready');
         setReady(true);
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));

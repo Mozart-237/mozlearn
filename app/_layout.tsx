@@ -8,7 +8,8 @@ import { ThemeProvider, makeStyles } from '../theme/ThemeContext';
 import { getSetting } from '../db/settings';
 import { loadPinState } from '../features/identity/securityRepository';
 import { isUnlocked } from '../features/identity/sessionLock';
-import { CrashView, ErrorBoundary as CrashBoundary, installGlobalCrashHandler, useCrash } from '../components/Crash';
+import { crumb } from '../db/crumb';
+import { CrashBanner, CrashView, ErrorBoundary as CrashBoundary, installGlobalCrashHandler, useCrash } from '../components/Crash';
 
 installGlobalCrashHandler();
 export const ErrorBoundary = CrashBoundary;
@@ -60,6 +61,7 @@ function Gate() {
     );
   }
 
+  crumb('gate:stack');
   return (
     <Stack
       screenOptions={{
@@ -86,6 +88,7 @@ export default function RootLayout() {
   return (
     <AppProvider>
       <ThemedGate />
+      <CrashBanner />
     </AppProvider>
   );
 }

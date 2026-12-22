@@ -6,6 +6,7 @@ import { getSetting, setSetting } from './settings';
 import { seedCatalog } from './seedCatalog';
 import { seedContent } from './seedContent';
 import { moduleSeeds } from './modules';
+import { crumb } from './crumb';
 
 // À augmenter chaque fois que les données de départ changent
 export const SEED_VERSION = 4;
@@ -26,10 +27,12 @@ export function subjectId(code: string): string {
 }
 
 export async function seedIfNeeded(db: SQLiteDatabase): Promise<void> {
+  crumb('seed:core');
   await seedCore(db);
   for (const seed of moduleSeeds()) {
     const key = `seed_${seed.id}`;
     if (Number((await getSetting(db, key)) ?? 0) >= seed.version) continue;
+    crumb(`seed:${seed.id}`);
     await db.withTransactionAsync(async () => {
       await seed.run(db, Date.now());
       await setSetting(db, key, String(seed.version));
