@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Share, StyleSheet, Switch, Text, View } from 'react-native';
+import { Share, Switch, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -8,9 +8,11 @@ import { Card, ListItem, SectionTitle } from '../../components/ui/Display';
 import { useApp } from '../../state/AppContext';
 import { CONSENT_KINDS, REQUIRED_CONSENTS, isGranted, type ConsentKind, type ConsentMap } from '../../features/privacy/consents';
 import { deleteAllUserData, exportUserData, loadConsents, saveConsent } from '../../features/privacy/repository';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function PrivacyScreen() {
+  const { styles, colors } = useStyles();
   const { t, db, resetOnboarding } = useApp();
   const router = useRouter();
   const [consents, setConsents] = useState<ConsentMap>({});
@@ -127,9 +129,9 @@ export default function PrivacyScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   body: { color: colors.muted, fontSize: font.small, lineHeight: 20, marginBottom: spacing.md },
   danger: { borderColor: colors.danger },
   gap: { marginTop: spacing.sm },
   note: { fontSize: font.small, marginTop: spacing.md },
-});
+}));

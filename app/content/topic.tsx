@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { Text } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -7,9 +7,11 @@ import { Card, ListItem, SectionTitle, Skeleton } from '../../components/ui/Disp
 import RichText from '../../components/content/RichText';
 import { useApp } from '../../state/AppContext';
 import { loadTopic, type TopicDetail } from '../../features/content/repository';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function TopicScreen() {
+  const { styles } = useStyles();
   const { t, lang, db } = useApp();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -97,10 +99,10 @@ export default function TopicScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   summary: { color: colors.muted, fontSize: font.body, lineHeight: 22, marginBottom: spacing.lg },
   formulas: { marginBottom: spacing.md },
   formulasTitle: { color: colors.text, fontSize: font.subtitle, fontWeight: '700' },
   formulasHint: { color: colors.muted, fontSize: font.small, marginTop: 2, marginBottom: spacing.md },
   toggle: { marginTop: spacing.md },
-});
+}));

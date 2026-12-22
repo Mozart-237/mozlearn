@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Screen } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -8,9 +8,11 @@ import Logo from '../../components/Logo';
 import { useApp } from '../../state/AppContext';
 import { LANGUAGES } from '../../i18n';
 import { saveConsent } from '../../features/privacy/repository';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function Welcome() {
+  const { styles } = useStyles();
   const { t, lang, db, setLang, restartNeeded } = useApp();
   const router = useRouter();
 
@@ -81,11 +83,18 @@ export default function Welcome() {
         fullWidth
         style={styles.cta}
       />
+      <Button
+        label={t.wp_a1.signinTitle}
+        variant="secondary"
+        onPress={() => router.push('/account/signin')}
+        fullWidth
+        style={styles.cta}
+      />
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   title: {
     color: colors.text,
     fontSize: font.headline,
@@ -100,4 +109,4 @@ const styles = StyleSheet.create({
   legal: { marginTop: spacing.xl },
   legalText: { color: colors.muted, fontSize: font.small, lineHeight: 20 },
   link: { color: colors.primary, textDecorationLine: 'underline' },
-});
+}));

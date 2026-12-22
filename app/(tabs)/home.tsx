@@ -1,14 +1,17 @@
 import React, { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { Screen, StateView } from '../../components/ui/Layout';
+import { Screen, StateView, ThemeToggle } from '../../components/ui/Layout';
 import Logo from '../../components/Logo';
-import { Card, ListItem, ProgressBar, SectionTitle, Skeleton } from '../../components/ui/Display';
+import { Card, HeroCard, IconTile, ListItem, Pill, ProgressBar, SectionTitle, Skeleton, type Tone } from '../../components/ui/Display';
+import { CountUp, FadeIn, PressableScale } from '../../components/ui/Motion';
+import { HubList } from '../../components/ui/HubList';
 import { useApp } from '../../state/AppContext';
 import { loadHome, setTaskDone, type HomeData } from '../../features/home/repository';
 import type { PlanKind } from '../../features/plan/generatePlan';
-import { colors, font, radius, spacing } from '../../theme/tokens';
+import { elevation, font, radius, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -21,7 +24,65 @@ const KIND_ICON: Record<PlanKind, IconName> = {
   rest: 'moon-outline',
 };
 
+const KIND_TONE: Record<PlanKind, Tone> = {
+  lesson: 'primary',
+  quiz: 'brand',
+  flashcards: 'success',
+  mock: 'danger',
+  review: 'warning',
+  rest: 'primary',
+};
+
+const useStyles = makeStyles((colors, mode) => ({
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  gap: { marginBottom: spacing.md },
+  hello: { color: colors.muted, fontSize: font.small, marginTop: spacing.xl },
+  name: { color: colors.text, fontSize: font.headline + 2, fontWeight: '900', marginTop: 2, letterSpacing: -0.5 },
+  hero: { marginTop: spacing.lg },
+  heroTag: { color: colors.onHero, opacity: 0.85, fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
+  heroName: { color: colors.onHero, fontSize: font.title, fontWeight: '900', marginTop: spacing.md, paddingEnd: 70 },
+  heroRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: spacing.md },
+  heroDays: { color: colors.brand, fontSize: 52, fontWeight: '900', letterSpacing: -2, lineHeight: 56 },
+  heroDaysLabel: { color: colors.onHero, fontSize: font.subtitle, fontWeight: '700', marginStart: spacing.sm, marginBottom: 8 },
+  heroBadge: { marginTop: spacing.md },
+  heroTrophy: {
+    position: 'absolute',
+    top: spacing.xl,
+    end: spacing.xl,
+    width: 44,
+    height: 44,
+    borderRadius: 16,
+    backgroundColor: colors.heroSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  statsRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.md },
+  stat: { flex: 1 },
+  statValue: { color: colors.text, fontSize: 26, fontWeight: '900', marginTop: spacing.sm },
+  statLabel: { color: colors.muted, fontSize: font.caption, marginTop: 2 },
+  quick: { paddingVertical: 4, paddingEnd: spacing.xl },
+  tile: {
+    width: 112,
+    marginEnd: spacing.md,
+    padding: spacing.md,
+    borderRadius: 20,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    ...elevation(colors, mode, 1),
+  },
+  tileLabel: { color: colors.text, fontSize: font.small, fontWeight: '800', marginTop: spacing.md },
+  progress: { marginBottom: spacing.md },
+  progressHead: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
+  progressText: { color: colors.muted, fontSize: font.caption, fontWeight: '700' },
+  empty: { color: colors.muted, fontSize: font.body },
+  restCard: { flexDirection: 'row', alignItems: 'center' },
+  restText: { color: colors.text, fontSize: font.body, marginStart: spacing.md, flex: 1 },
+  check: { padding: 2 },
+}));
+
 export default function HomeTab() {
+  const { styles, colors } = useStyles();
   const { t, lang, db, resetOnboarding } = useApp();
   const router = useRouter();
   const [data, setData] = useState<HomeData | null>(null);
@@ -61,6 +122,20 @@ export default function HomeTab() {
     router.replace('/welcome');
   };
 
+  const shortcuts: { label: string; icon: IconName; tone: Tone; to: string }[] = [
+    { label: t.exercises.title, icon: 'flash', tone: 'brand', to: '/exercises' },
+    { label: t.study.annales, icon: 'document-text', tone: 'primary', to: '/annales' },
+    { label: t.study.notebookTitle, icon: 'journal', tone: 'success', to: '/notebook' },
+    { label: t.catalog.title, icon: 'ribbon', tone: 'warning', to: '/catalog' },
+  ];
+
+  const header = (
+    <View style={styles.top}>
+      <Logo size={40} />
+      <ThemeToggle />
+    </View>
+  );
+
   if (failed) {
     return (
       <Screen tabs scroll={false}>
@@ -79,7 +154,7 @@ export default function HomeTab() {
     return (
       <Screen tabs>
         <Skeleton height={44} radiusSize={12} style={styles.gap} />
-        <Skeleton height={140} radiusSize={24} style={styles.gap} />
+        <Skeleton height={170} radiusSize={24} style={styles.gap} />
         <Skeleton height={72} radiusSize={16} style={styles.gap} />
         <Skeleton height={72} radiusSize={16} />
       </Screen>
@@ -93,53 +168,77 @@ export default function HomeTab() {
 
   return (
     <Screen tabs>
-      <Logo size={40} />
-      <Text style={styles.hello}>{t.home.greeting}</Text>
-      <Text style={styles.name}>{data.name || t.onboarding.goalTitle}</Text>
+      {header}
+      <FadeIn>
+        <Text style={styles.hello}>{t.home.greeting}</Text>
+        <Text style={styles.name}>{data.name || t.onboarding.goalTitle}</Text>
+      </FadeIn>
 
       {!data.hasPlan ? (
-        <StateView
-          kind="empty"
-          title={t.main.noPlan}
-          actionLabel={t.main.createPlan}
-          onAction={createPlan}
-        />
+        <StateView kind="empty" title={t.main.noPlan} actionLabel={t.main.createPlan} onAction={createPlan} />
       ) : (
         <>
           {data.examName ? (
-            <Card style={styles.exam}>
-              <View style={styles.examTop}>
-                <Text style={styles.examTag}>{t.onboarding.examDate.toUpperCase()}</Text>
-                <View style={styles.examIcon}>
-                  <Ionicons name="trophy" size={18} color={colors.accent} />
+            <FadeIn delay={80}>
+              <HeroCard style={styles.hero}>
+                <Text style={styles.heroTag}>{t.onboarding.examDate.toUpperCase()}</Text>
+                <View style={styles.heroTrophy}>
+                  <Ionicons name="trophy" size={22} color={colors.brand} />
                 </View>
-              </View>
-              <Text style={styles.examName}>{data.examName}</Text>
-              <Text style={styles.examDays}>
-                {data.daysLeft === 0
-                  ? t.main.examDay
-                  : `${data.daysLeft ?? 0} ${t.home.daysLeft}`}
-              </Text>
-              {data.isExample ? (
-                <Text style={styles.example}>{t.learn.exampleBadge}</Text>
-              ) : null}
-            </Card>
+                <Text style={styles.heroName}>{data.examName}</Text>
+                {data.daysLeft === 0 ? (
+                  <Text style={[styles.heroDays, { fontSize: 32, lineHeight: 40, marginTop: spacing.md }]}>{t.main.examDay}</Text>
+                ) : (
+                  <View style={styles.heroRow}>
+                    <CountUp value={data.daysLeft ?? 0} style={styles.heroDays} />
+                    <Text style={styles.heroDaysLabel}>{t.home.daysLeft}</Text>
+                  </View>
+                )}
+                {data.isExample ? (
+                  <View style={styles.heroBadge}>
+                    <Pill label={t.learn.exampleBadge} tone="brand" icon="information-circle" />
+                  </View>
+                ) : null}
+              </HeroCard>
+            </FadeIn>
           ) : null}
 
-          <View style={styles.statsRow}>
-            <Card style={styles.stat}>
-              <Ionicons name="flame" size={22} color={colors.accent} />
-              <Text style={styles.statValue}>{data.streak}</Text>
-              <Text style={styles.statLabel}>{t.progress.streakDays}</Text>
-            </Card>
-            <Card style={styles.stat}>
-              <Ionicons name="checkmark-done" size={22} color={colors.primary} />
-              <Text style={styles.statValue}>
-                {doneCount}/{tasks.length}
-              </Text>
-              <Text style={styles.statLabel}>{t.main.tasksDone}</Text>
-            </Card>
-          </View>
+          <FadeIn delay={160}>
+            <View style={styles.statsRow}>
+              <Card style={styles.stat}>
+                <IconTile icon="flame" tone="brand" size={40} />
+                <Text style={styles.statValue}>{data.streak}</Text>
+                <Text style={styles.statLabel}>{t.progress.streakDays}</Text>
+              </Card>
+              <Card style={styles.stat}>
+                <IconTile icon="checkmark-done" tone="success" size={40} />
+                <Text style={styles.statValue}>
+                  {doneCount}/{tasks.length}
+                </Text>
+                <Text style={styles.statLabel}>{t.main.tasksDone}</Text>
+              </Card>
+            </View>
+          </FadeIn>
+
+          <SectionTitle>{t.exercises.shortcuts}</SectionTitle>
+          <FadeIn delay={220}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.quick}>
+              {shortcuts.map((s) => (
+                <PressableScale
+                  key={s.to}
+                  onPress={() => router.push(s.to as never)}
+                  accessibilityRole="button"
+                  accessibilityLabel={s.label}
+                  style={styles.tile}
+                >
+                  <IconTile icon={s.icon} tone={s.tone} size={42} />
+                  <Text style={styles.tileLabel} numberOfLines={2}>
+                    {s.label}
+                  </Text>
+                </PressableScale>
+              ))}
+            </ScrollView>
+          </FadeIn>
 
           <SectionTitle>{t.home.todayPlan}</SectionTitle>
 
@@ -149,40 +248,44 @@ export default function HomeTab() {
             </Card>
           ) : onlyRest ? (
             <Card style={styles.restCard}>
-              <Ionicons name="moon-outline" size={26} color={colors.primary} />
+              <IconTile icon="moon" tone="primary" size={44} />
               <Text style={styles.restText}>{t.main.restDay}</Text>
             </Card>
           ) : (
             <>
-              <ProgressBar value={ratio} style={styles.progress} />
-              {tasks.map((task) => (
+              <View style={styles.progress}>
+                <View style={styles.progressHead}>
+                  <Text style={styles.progressText}>{t.main.tasksDone}</Text>
+                  <Text style={styles.progressText}>{Math.round(ratio * 100)} %</Text>
+                </View>
+                <ProgressBar value={ratio} height={10} color={ratio >= 1 ? colors.success : colors.primary} />
+              </View>
+              {tasks.map((task, index) => (
                 <ListItem
                   key={task.id}
+                  index={index}
                   title={kindLabel[task.kind]}
                   subtitle={
-                    [
-                      task.subjectName,
-                      task.durationMin > 0
-                        ? `${task.durationMin} ${t.learn.minutesShort}`
-                        : null,
-                    ]
+                    [task.subjectName, task.durationMin > 0 ? `${task.durationMin} ${t.learn.minutesShort}` : null]
                       .filter(Boolean)
                       .join(' · ') || undefined
                   }
                   icon={KIND_ICON[task.kind]}
+                  tone={task.done ? 'success' : KIND_TONE[task.kind]}
                   right={
                     <Pressable
                       onPress={() => {
                         toggle(task.id, !task.done).catch(() => undefined);
                       }}
                       hitSlop={10}
+                      style={styles.check}
                       accessibilityRole="checkbox"
                       accessibilityLabel={t.learn.markDone}
                       accessibilityState={{ checked: task.done }}
                     >
                       <Ionicons
                         name={task.done ? 'checkmark-circle' : 'ellipse-outline'}
-                        size={30}
+                        size={32}
                         color={task.done ? colors.success : colors.faint}
                       />
                     </Pressable>
@@ -193,34 +296,7 @@ export default function HomeTab() {
           )}
         </>
       )}
+      <HubList placement="home" />
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  gap: { marginBottom: spacing.md },
-  hello: { color: colors.muted, fontSize: font.small, marginTop: spacing.xl },
-  name: { color: colors.text, fontSize: font.headline, fontWeight: '800', marginTop: 2 },
-  exam: { marginTop: spacing.xl, borderRadius: radius.lg, padding: spacing.xl },
-  examTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  examTag: { color: colors.primary, fontSize: 11, fontWeight: '700', letterSpacing: 1 },
-  examIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 12,
-    backgroundColor: colors.cardAlt,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  examName: { color: colors.text, fontSize: font.title, fontWeight: '800', marginTop: spacing.md },
-  examDays: { color: colors.accent, fontSize: font.subtitle, fontWeight: '700', marginTop: 4 },
-  example: { color: colors.warning, fontSize: font.caption, marginTop: spacing.sm },
-  statsRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.md },
-  stat: { flex: 1 },
-  statValue: { color: colors.text, fontSize: 24, fontWeight: '800', marginTop: spacing.sm },
-  statLabel: { color: colors.muted, fontSize: font.caption, marginTop: 2 },
-  progress: { marginBottom: spacing.md },
-  empty: { color: colors.muted, fontSize: font.body },
-  restCard: { flexDirection: 'row', alignItems: 'center' },
-  restText: { color: colors.text, fontSize: font.body, marginStart: spacing.md, flex: 1 },
-});

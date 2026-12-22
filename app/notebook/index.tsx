@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
@@ -16,13 +16,15 @@ import {
   submitReview,
   type NotebookSummary,
 } from '../../features/notebook/repository';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 function day(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
 export default function NotebookScreen() {
+  const { styles, colors } = useStyles();
   const { t, lang, db } = useApp();
   const router = useRouter();
   const [summary, setSummary] = useState<NotebookSummary | null>(null);
@@ -195,11 +197,11 @@ export default function NotebookScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   stats: { flexDirection: 'row', justifyContent: 'space-around', marginBottom: spacing.lg },
   stat: { alignItems: 'center', flex: 1 },
   statValue: { color: colors.primary, fontSize: font.headline, fontWeight: '800' },
   statLabel: { color: colors.muted, fontSize: font.caption, textAlign: 'center', marginTop: 2 },
   cta: { marginTop: spacing.sm },
   hint: { color: colors.muted, fontSize: font.small, marginTop: spacing.sm },
-});
+}));

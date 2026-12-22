@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -8,9 +8,11 @@ import { useApp } from '../../state/AppContext';
 import { loadExamSheet, setExamAlert, type EditionItem, type ExamSheet } from '../../features/catalog/repository';
 import { formatAmount } from '../../features/catalog/deadlines';
 import { phaseLine } from '../../features/catalog/labels';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function ExamSheetScreen() {
+  const { styles } = useStyles();
   const { t, lang, db } = useApp();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -124,6 +126,12 @@ export default function ExamSheetScreen() {
         style={styles.cta}
       />
       <Text style={styles.hint}>{c.alertNote}</Text>
+      <Button
+        label={t.wp_b1.sheetTitle}
+        variant="secondary"
+        onPress={() => router.push({ pathname: '/catalog/sheet', params: { id } })}
+        fullWidth
+      />
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <SectionTitle>{c.calendar}</SectionTitle>
@@ -191,7 +199,7 @@ export default function ExamSheetScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   card: { marginBottom: spacing.sm },
   cardTitle: { color: colors.text, fontSize: font.body, fontWeight: '700', marginBottom: 4 },
   row: { color: colors.muted, fontSize: font.small, lineHeight: 20 },
@@ -204,4 +212,4 @@ const styles = StyleSheet.create({
   noticeInfoText: { color: colors.info, fontSize: font.small, lineHeight: 20 },
   noticeWarn: { marginBottom: spacing.md, borderColor: colors.warning },
   noticeWarnText: { color: colors.warning, fontSize: font.small, lineHeight: 20 },
-});
+}));

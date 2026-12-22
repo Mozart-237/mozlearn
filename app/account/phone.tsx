@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -10,9 +10,11 @@ import { loadProfile } from '../../features/profile/repository';
 import { OTP_LENGTH, cooldownLeft, isValidOtp, maskPhone, normalizePhone } from '../../features/auth/phone';
 import { AuthError, type OtpChannel } from '../../features/auth/transport';
 import { attachVerifiedPhone, getAuthTransport } from '../../features/auth/session';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function PhoneScreen() {
+  const { styles } = useStyles();
   const { t, db } = useApp();
   const router = useRouter();
   const { mode } = useLocalSearchParams<{ mode?: string }>();
@@ -176,11 +178,11 @@ export default function PhoneScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   intro: { color: colors.muted, fontSize: font.body, lineHeight: 22, marginBottom: spacing.lg },
   label: { color: colors.muted, fontSize: font.small, fontWeight: '600', marginBottom: spacing.sm },
   row: { flexDirection: 'row', marginBottom: spacing.md },
   sent: { color: colors.text, fontSize: font.subtitle, fontWeight: '700', marginBottom: spacing.md },
   error: { color: colors.danger, fontSize: font.small, marginTop: spacing.sm },
   cta: { marginTop: spacing.lg },
-});
+}));

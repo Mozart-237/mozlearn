@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, Text } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import { Chip, ListItem, SectionTitle, Skeleton } from '../../components/ui/Display';
@@ -11,9 +11,11 @@ import {
   type AnnaleCountry,
   type AnnaleExam,
 } from '../../features/content/repository';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function AnnalesScreen() {
+  const { styles } = useStyles();
   const { t, lang, db } = useApp();
   const router = useRouter();
   const [countries, setCountries] = useState<AnnaleCountry[] | null>(null);
@@ -105,7 +107,7 @@ export default function AnnalesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   chips: { marginBottom: spacing.sm },
   tag: { color: colors.info, fontSize: font.caption, fontWeight: '700', marginBottom: spacing.sm },
-});
+}));

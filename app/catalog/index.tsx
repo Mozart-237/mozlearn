@@ -1,7 +1,8 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
+import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import { Chip, ListItem, SectionTitle, Skeleton } from '../../components/ui/Display';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -19,11 +20,13 @@ import {
   type DeadlineItem,
 } from '../../features/catalog/repository';
 import { daysLabel, phaseLine } from '../../features/catalog/labels';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 export default function CatalogScreen() {
+  const { styles } = useStyles();
   const { t, lang, db } = useApp();
   const router = useRouter();
   const [countries, setCountries] = useState<CatalogCountry[] | null>(null);
@@ -101,6 +104,7 @@ export default function CatalogScreen() {
   return (
     <Screen>
       <ScreenHeader title={t.catalog.title} onBack={() => router.back()} backLabel={t.common.back} />
+      <Button label={t.wp_b1.hubExplore} icon="search-outline" variant="secondary" onPress={() => router.push('/catalog/explore')} fullWidth />
 
       <SectionTitle>{t.catalog.upcomingTitle}</SectionTitle>
       {deadlines.length === 0 ? (
@@ -200,10 +204,10 @@ export default function CatalogScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   hint: { color: colors.muted, fontSize: font.small, lineHeight: 20 },
   days: { color: colors.primary, fontSize: font.small, fontWeight: '700', marginStart: spacing.sm },
   others: { marginTop: spacing.md },
   filters: { marginTop: spacing.lg },
   list: { marginTop: spacing.lg },
-});
+}));

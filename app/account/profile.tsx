@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -14,9 +14,11 @@ import {
   type EducationLevel,
 } from '../../features/profile/rules';
 import { maskPhone } from '../../features/auth/phone';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function ProfileScreen() {
+  const { styles, colors } = useStyles();
   const { t, db } = useApp();
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined);
@@ -182,9 +184,9 @@ export default function ProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   label: { color: colors.muted, fontSize: font.small, fontWeight: '600', marginBottom: spacing.sm, marginTop: spacing.sm },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.md },
   msg: { fontSize: font.small, marginTop: spacing.md },
   cta: { marginTop: spacing.lg },
-});
+}));

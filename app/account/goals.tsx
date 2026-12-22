@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -10,11 +10,13 @@ import { listExams, type ExamItem } from '../../db/repositories';
 import { getSetting } from '../../db/settings';
 import { addMonthsLocal, isValidExamDate } from '../../features/onboarding/repository';
 import { addGoal, listGoals, removeGoal, setPrimaryGoal, type GoalItem } from '../../features/profile/goals';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 const MINUTES = [30, 60, 90, 120];
 
 export default function GoalsScreen() {
+  const { styles, colors } = useStyles();
   const { t, lang, db } = useApp();
   const router = useRouter();
   const [goals, setGoals] = useState<GoalItem[] | null>(null);
@@ -159,7 +161,7 @@ export default function GoalsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   intro: { color: colors.muted, fontSize: font.body, lineHeight: 22, marginBottom: spacing.lg },
   goal: { marginBottom: spacing.md },
   badge: { color: colors.primary, fontSize: font.caption, fontWeight: '700', textTransform: 'uppercase' },
@@ -169,4 +171,4 @@ const styles = StyleSheet.create({
   msg: { fontSize: font.small, marginTop: spacing.md },
   label: { color: colors.muted, fontSize: font.small, fontWeight: '600', marginVertical: spacing.sm },
   cta: { marginTop: spacing.lg },
-});
+}));

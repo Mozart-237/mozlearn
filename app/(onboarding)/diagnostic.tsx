@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -7,11 +7,13 @@ import { Card, ProgressBar } from '../../components/ui/Display';
 import { useApp } from '../../state/AppContext';
 import { DIAGNOSTIC_QUESTIONS } from '../../data/seed/diagnostic';
 import { pick } from '../../data/types';
-import { colors, font, radius, spacing } from '../../theme/tokens';
+import { font, radius, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 type Phase = 'intro' | 'quiz' | 'result';
 
 export default function DiagnosticScreen() {
+  const { styles } = useStyles();
   const { t, lang, draft, updateDraft } = useApp();
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>('intro');
@@ -124,7 +126,7 @@ export default function DiagnosticScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   body: { color: colors.muted, fontSize: font.body, lineHeight: 22 },
   cta: { marginTop: spacing.xl },
   bar: { marginTop: spacing.md, marginBottom: spacing.lg },
@@ -157,4 +159,4 @@ const styles = StyleSheet.create({
   choiceSelected: { borderColor: colors.primary, backgroundColor: colors.cardAlt },
   choiceText: { color: colors.text, fontSize: font.body },
   choiceTextSelected: { fontWeight: '700' },
-});
+}));

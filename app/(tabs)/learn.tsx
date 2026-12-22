@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import { ListItem, SectionTitle, Skeleton } from '../../components/ui/Display';
+import { HubList } from '../../components/ui/HubList';
 import { useApp } from '../../state/AppContext';
 import { listSubjects, type SubjectItem } from '../../db/repositories';
 
@@ -67,6 +68,7 @@ export default function LearnTab() {
           />
         ))
       )}
+      <HubList placement="learn" />
     </Screen>
   );
 }

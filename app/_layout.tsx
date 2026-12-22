@@ -1,12 +1,35 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { Stack } from 'expo-router';
+import { ActivityIndicator, Text, View } from 'react-native';
+import { Stack, useRouter } from 'expo-router';
 import { AppProvider, useApp } from '../state/AppContext';
 import { Screen, StateView } from '../components/ui/Layout';
-import { colors, font, spacing } from '../theme/tokens';
+import { font, spacing } from '../theme/tokens';
+import { ThemeProvider, makeStyles } from '../theme/ThemeContext';
+import { getSetting } from '../db/settings';
+import { loadPinState } from '../features/identity/securityRepository';
+import { isUnlocked } from '../features/identity/sessionLock';
 
 function Gate() {
-  const { ready, error, t, retry } = useApp();
+  const { styles, colors } = useStyles();
+  const { ready, error, t, retry, db } = useApp();
+  const router = useRouter();
+
+  // Profil protégé par un code PIN : demander le code une fois à l'ouverture de l'application
+  React.useEffect(() => {
+    if (!ready || !db) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const uid = await getSetting(db, 'current_user_id');
+        if (!uid || isUnlocked(uid)) return;
+        const pin = await loadPinState(db, uid);
+        if (!cancelled && pin.hasPin) setTimeout(() => router.replace('/security/lock'), 0);
+      } catch {
+        // le verrou est une protection supplémentaire : ne jamais empêcher l'ouverture si la lecture échoue
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [ready, db, router]);
 
   if (error) {
     return (
@@ -43,15 +66,25 @@ function Gate() {
   );
 }
 
+// Le thème a besoin de la base (pour mémoriser le choix) : il se place donc sous AppProvider
+function ThemedGate() {
+  const { db } = useApp();
+  return (
+    <ThemeProvider db={db}>
+      <Gate />
+    </ThemeProvider>
+  );
+}
+
 export default function RootLayout() {
   return (
     <AppProvider>
-      <Gate />
+      <ThemedGate />
     </AppProvider>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   text: { color: colors.muted, fontSize: font.body, marginTop: spacing.lg },
-});
+}));

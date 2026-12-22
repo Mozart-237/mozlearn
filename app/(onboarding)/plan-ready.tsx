@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { Screen, ScreenHeader } from '../../components/ui/Layout';
@@ -8,7 +8,8 @@ import { Card, SectionTitle, Skeleton } from '../../components/ui/Display';
 import { useApp } from '../../state/AppContext';
 import { loadPlanPreview, type PlanPreview } from '../../features/onboarding/repository';
 import type { PlanKind } from '../../features/plan/generatePlan';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -35,6 +36,7 @@ function formatDay(date: string, lang: string): string {
 }
 
 export default function PlanReady() {
+  const { styles, colors } = useStyles();
   const { t, lang, db, completeOnboarding } = useApp();
   const router = useRouter();
   const [preview, setPreview] = useState<PlanPreview | null>(null);
@@ -120,7 +122,7 @@ export default function PlanReady() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   stats: { flexDirection: 'row', gap: spacing.sm },
   stat: { flex: 1, padding: spacing.md },
   statValue: { color: colors.text, fontSize: 26, fontWeight: '800' },
@@ -131,4 +133,4 @@ const styles = StyleSheet.create({
   itemText: { color: colors.muted, fontSize: font.small, marginStart: spacing.sm },
   notice: { color: colors.warning, fontSize: font.small, marginTop: spacing.md },
   cta: { marginTop: spacing.xl },
-});
+}));

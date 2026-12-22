@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -7,9 +7,11 @@ import { Card, Skeleton } from '../../components/ui/Display';
 import RichText from '../../components/content/RichText';
 import { useApp } from '../../state/AppContext';
 import { loadLesson, setLessonCompleted, type LessonDetail } from '../../features/content/repository';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function LessonScreen() {
+  const { styles } = useStyles();
   const { t, lang, db } = useApp();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -20,11 +22,17 @@ export default function LessonScreen() {
   const load = useCallback(async () => {
     if (!db || !id) return;
     try {
+      // Les leçons LaTeX (générées par IA, packs) s'affichent dans le lecteur dédié
+      const fmt = await db.getFirstAsync<{ format: string | null }>('SELECT format FROM lessons WHERE id = ?', [id]);
+      if (fmt?.format === 'latex') {
+        router.replace({ pathname: '/study/lesson', params: { id } });
+        return;
+      }
       setLesson(await loadLesson(db, id, lang));
     } catch {
       setLesson(null);
     }
-  }, [db, id, lang]);
+  }, [db, id, lang, router]);
 
   useFocusEffect(
     useCallback(() => {
@@ -107,11 +115,11 @@ export default function LessonScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   notice: { borderColor: colors.warning, marginBottom: spacing.lg },
   noticeTitle: { color: colors.warning, fontSize: font.body, fontWeight: '700' },
   noticeBody: { color: colors.muted, fontSize: font.small, marginTop: 4, lineHeight: 20 },
   error: { color: colors.danger, fontSize: font.small, marginTop: spacing.md },
   cta: { marginTop: spacing.xl },
   nav: { flexDirection: 'row', justifyContent: 'space-between', marginTop: spacing.md },
-});
+}));

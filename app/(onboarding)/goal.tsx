@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, Text } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
@@ -11,11 +11,13 @@ import {
   finishOnboarding,
   isValidExamDate,
 } from '../../features/onboarding/repository';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 const MINUTES = [30, 60, 90, 120, 180];
 
 export default function GoalScreen() {
+  const { styles } = useStyles();
   const { t, lang, db, draft, updateDraft } = useApp();
   const router = useRouter();
   const [name, setName] = useState(draft.displayName);
@@ -124,7 +126,7 @@ export default function GoalScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   label: {
     color: colors.muted,
     fontSize: font.small,
@@ -135,4 +137,4 @@ const styles = StyleSheet.create({
   hint: { color: colors.faint, fontSize: font.caption, marginTop: -spacing.sm },
   error: { color: colors.danger, fontSize: font.small, marginTop: spacing.lg },
   cta: { marginTop: spacing.xl },
-});
+}));

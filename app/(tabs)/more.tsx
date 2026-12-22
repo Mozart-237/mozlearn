@@ -1,15 +1,18 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Screen, ScreenHeader } from '../../components/ui/Layout';
+import { Screen, ScreenHeader, ThemeToggle } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
 import { Card, Chip, ListItem, SectionTitle } from '../../components/ui/Display';
+import { HubList } from '../../components/ui/HubList';
 import { useApp } from '../../state/AppContext';
 import { LANGUAGES } from '../../i18n';
-import { colors, font, spacing } from '../../theme/tokens';
+import { font, spacing } from '../../theme/tokens';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export default function MoreTab() {
+  const { styles } = useStyles();
   const { t, lang, setLang, restartNeeded, resetOnboarding } = useApp();
   const router = useRouter();
   const version = Constants.expoConfig?.version ?? '1.0.0';
@@ -17,7 +20,7 @@ export default function MoreTab() {
 
   return (
     <Screen tabs>
-      <ScreenHeader title={t.tabs.more} />
+      <ScreenHeader title={t.tabs.more} right={<ThemeToggle />} />
 
       <SectionTitle>{t.account.language}</SectionTitle>
       <View style={styles.wrap}>
@@ -41,6 +44,13 @@ export default function MoreTab() {
       ) : null}
 
       <View style={styles.gap} />
+      <ListItem
+        title={t.appearance.openAppearance}
+        subtitle={t.appearance.openAppearanceHint}
+        icon="color-palette-outline"
+        tone="brand"
+        onPress={() => router.push('/account/appearance')}
+      />
       <ListItem
         title={t.identity.profileTitle}
         icon="person-circle-outline"
@@ -72,10 +82,8 @@ export default function MoreTab() {
         onPress={() => router.push({ pathname: '/account/legal', params: { doc: 'privacy' } })}
       />
       <View style={styles.gap} />
-      <ListItem title={t.community.title} subtitle={soon} icon="people-outline" />
-      <ListItem title={t.tutors.title} subtitle={soon} icon="school-outline" />
-      <ListItem title={t.premium.title} subtitle={soon} icon="diamond-outline" />
-      <ListItem title={t.account.help} subtitle={soon} icon="help-buoy-outline" />
+      <HubList placement="more" grouped />
+      <View style={styles.gap} />
       <ListItem
         title={t.account.about}
         subtitle={`${t.account.version} ${version}`}
@@ -96,11 +104,11 @@ export default function MoreTab() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => ({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   notice: { marginTop: spacing.md, borderColor: colors.warning },
   noticeTitle: { color: colors.warning, fontSize: font.body, fontWeight: '700' },
   noticeBody: { color: colors.muted, fontSize: font.small, marginTop: spacing.xs, lineHeight: 20 },
   gap: { height: spacing.xl },
   cta: { marginTop: spacing.xl },
-});
+}));
