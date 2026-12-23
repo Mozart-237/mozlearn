@@ -8,16 +8,7 @@
     "userInterfaceStyle": "automatic",
     "scheme": "mozlearn",
     "plugins": [
-      [
-        "expo-router",
-        {
-          "asyncRoutes": {
-            "android": true,
-            "ios": true,
-            "default": "development"
-          }
-        }
-      ]
+      "expo-router"
     ],
     "icon": "./icon-1.png",
     "android": {
