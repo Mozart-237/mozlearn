@@ -92,8 +92,49 @@ const TESTS = [
   ['menu (hub)', () => 'ok ' + require('./features/hub/registry').HUB_ENTRIES.length + ' entrées'],
 ];
 
+
+// ---------- Essais d'affichage : monte quelques composants réels pendant 1,5 s ----------
+const mount = { set: null, fail: null };
+class Boundary extends React.Component {
+  constructor(p) { super(p); this.state = { e: null }; }
+  static getDerivedStateFromError(e) { return { e }; }
+  componentDidCatch(e) { if (mount.fail) mount.fail(e); }
+  render() { return this.state.e ? null : this.props.children; }
+}
+function renderTest(build) {
+  return () => new Promise((resolve, reject) => {
+    mount.fail = (e) => { if (mount.set) mount.set(null); reject(e); };
+    try { mount.set(build()); } catch (e) { reject(e); return; }
+    setTimeout(() => { if (mount.set) mount.set(null); resolve('ok'); }, 1500);
+  });
+}
+const h = React.createElement;
+const RENDER_TESTS = [
+  ['rendu : thème', renderTest(() => h(require('./theme/ThemeContext').ThemeProvider, { db: null }, h(Text, null, 'thème ok')))],
+  ['rendu : zone sûre', renderTest(() => h(require('react-native-safe-area-context').SafeAreaProvider, null, h(Text, null, 'zone ok')))],
+  ['rendu : application + thème', renderTest(() => {
+    const A = require('./state/AppContext');
+    const Th = require('./theme/ThemeContext');
+    function In() { const { db } = A.useApp(); return h(Th.ThemeProvider, { db }, h(Text, null, 'app ok')); }
+    return h(A.AppProvider, null, h(In));
+  })],
+  ['rendu : interface (écran, bouton, carte)', renderTest(() => {
+    const A = require('./state/AppContext');
+    const Th = require('./theme/ThemeContext');
+    const UI = require('./components/ui');
+    function In() {
+      const { db } = A.useApp();
+      return h(Th.ThemeProvider, { db }, h(UI.Screen, { scroll: false }, h(UI.Card, null, h(Text, null, 'carte')), h(UI.Button, { label: 'Bouton', onPress: () => undefined }), h(UI.ListItem, { title: 'Ligne', icon: 'book-outline' }), h(UI.FadeIn, null, h(Text, null, 'fondu'))));
+    }
+    return h(require('react-native-safe-area-context').SafeAreaProvider, null, h(A.AppProvider, null, h(In)));
+  })],
+  ['rendu : logo et pied de page', renderTest(() => {
+    const Th = require('./theme/ThemeContext');
+    return h(Th.ThemeProvider, { db: null }, h(require('./components/Logo').default, { size: 40 }), h(require('./components/Footer').default));
+  })],
+];
 const MODULE_TESTS = require('./diagModules');
-const ALL_TESTS = TESTS.concat(MODULE_TESTS);
+const ALL_TESTS = TESTS.concat(MODULE_TESTS, RENDER_TESTS);
 const K_ST = 'mz_d_st';
 const K_CUR = 'mz_d_cur';
 const K_ERR = 'mz_d_err';
@@ -117,6 +158,8 @@ function Diag() {
   const [errs, setErrs] = React.useState(() => { try { return JSON.parse(sget(K_ERR) || '{}'); } catch (e) { return {}; } });
   const [current, setCurrent] = React.useState('');
   const [started, setStarted] = React.useState(true);
+  const [mounted, setMounted] = React.useState(null);
+  mount.set = setMounted;
   const stRef = React.useRef(st);
   const errRef = React.useRef(errs);
 
@@ -160,6 +203,7 @@ function Diag() {
       finished ? 'Tests terminés : ' + (st.filter((x) => x === '1').length) + ' réussis, ' + bad.length + ' en échec ou plantage.' : 'Test ' + done + '/' + N + (current ? ' : ' + current : '') + '. Si l’application se ferme, rouvrez-la : le test continue tout seul.'),
     finished ? btn('Lancer l’application complète (au prochain lancement)', () => { sset('mz_mode', 'try'); setCurrent('Mode essai enregistré : fermez puis rouvrez l’application.'); }, 'go') : null,
     finished ? btn('Recommencer les tests', () => { sset(K_ST, ''); sset(K_CUR, ''); sset(K_ERR, ''); stRef.current = Array.from({ length: N }, () => '-'); errRef.current = {}; setSt(stRef.current); setErrs({}); setStarted(false); setTimeout(() => setStarted(true), 50); }, 'redo') : null,
+    mounted ? React.createElement(View, { style: { height: 140, borderWidth: 1, borderColor: '#EAECF0', marginTop: 8 } }, React.createElement(Boundary, null, mounted)) : null,
     React.createElement(ScrollView, { style: { marginTop: 10 } },
       ...bad.map(([x, i]) => React.createElement(Text, { key: i, selectable: true, style: { fontSize: 12, color: x === '2' ? '#B42318' : '#7A2E0E', marginBottom: 6 } },
         (x === '2' ? '✘ PLANTAGE : ' : '✘ erreur : ') + ALL_TESTS[i][0] + (errs[i] ? ' — ' + errs[i] : ''))),

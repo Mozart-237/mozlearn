@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Appearance, StyleSheet, useColorScheme } from 'react-native';
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { getSetting, setSetting } from '../db/settings';
@@ -72,9 +72,21 @@ export function ThemeProvider({ db, children }: { db: SQLiteDatabase | null; chi
   }, [db]);
 
   // Les composants natifs (clavier, alertes…) suivent aussi le choix
+  // On ne touche à l'apparence native que lorsque l'utilisateur impose clair ou sombre :
+  // appeler setColorScheme(null) au démarrage peut faire planter certains téléphones Android.
+  const forcedRef = useRef(false);
   useEffect(() => {
     try {
-      Appearance.setColorScheme(preference === 'system' ? null : preference);
+      if (preference === 'system') {
+        if (forcedRef.current) {
+          forcedRef.current = false;
+          Appearance.setColorScheme('light' as never);
+          Appearance.setColorScheme(null as never);
+        }
+        return;
+      }
+      forcedRef.current = true;
+      Appearance.setColorScheme(preference);
     } catch {
       // non disponible : sans conséquence
     }
