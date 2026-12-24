@@ -92,7 +92,7 @@ export function ThemeToggle() {
   );
 }
 
-// ---------- Pied de page (sur TOUS les écrans) ----------
+// ---------- Pied de page (uniquement sur l'accueil de présentation, « Plus » et « À propos ») ----------
 export function AppFooter({ withInset = true }: { withInset?: boolean }) {
   const { styles } = useStyles();
   const insets = useSafeAreaInsets();
@@ -111,32 +111,57 @@ type ScreenProps = {
   padded?: boolean;
   tabs?: boolean; // vrai pour les écrans affichés dans la barre d'onglets
   contentStyle?: StyleProp<ViewStyle>;
+  /** ligne orange de progression de lecture en haut de l'écran */
+  readingLine?: boolean;
+  /** position de défilement (px), pour les en-têtes qui se réduisent */
+  onScrollY?: (y: number) => void;
+  /** élément posé au-dessus du contenu (ex. pastille) */
+  overlay?: React.ReactNode;
 };
 
-export function Screen({ children, scroll = true, padded = true, tabs = false, contentStyle }: ScreenProps) {
+export function Screen({ children, scroll = true, padded = true, tabs = false, contentStyle, readingLine = false, onScrollY, overlay }: ScreenProps) {
   const { styles, colors, mode } = useStyles();
   const insets = useSafeAreaInsets();
+  const [read, setRead] = React.useState(0);
+  const onScroll = readingLine || onScrollY
+    ? (e: any) => {
+        const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+        onScrollY?.(contentOffset.y);
+        if (readingLine) {
+          const max = Math.max(1, contentSize.height - layoutMeasurement.height);
+          const v = Math.round(Math.min(1, Math.max(0, contentOffset.y / max)) * 100) / 100;
+          setRead((old) => (old === v ? old : v));
+        }
+      }
+    : undefined;
 
   const body = scroll ? (
     <ScrollView
       style={styles.flex}
-      contentContainerStyle={[padded && styles.padded, contentStyle]}
+      contentContainerStyle={[padded && styles.padded, tabs && { paddingBottom: 120 }, contentStyle]}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
+      onScroll={onScroll}
+      scrollEventThrottle={32}
     >
       {children}
     </ScrollView>
   ) : (
-    <View style={[styles.flex, padded && styles.padded, contentStyle]}>{children}</View>
+    <View style={[styles.flex, padded && styles.padded, tabs && { paddingBottom: 100 }, contentStyle]}>{children}</View>
   );
 
   return (
-    <View style={[styles.root, { paddingTop: insets.top }]}>
+    <View style={[styles.root, { paddingTop: insets.top, paddingBottom: tabs ? 0 : insets.bottom }]}>
       <StatusBar barStyle={mode === 'dark' ? 'light-content' : 'dark-content'} backgroundColor={colors.bg} />
       <View pointerEvents="none" style={[styles.blob, { width: 260, height: 260, top: -120, end: -90, backgroundColor: colors.primarySoft }]} />
       <View pointerEvents="none" style={[styles.blob, { width: 120, height: 120, top: 70, start: -70, backgroundColor: colors.brandSoft }]} />
       {body}
-      <AppFooter withInset={!tabs} />
+      {readingLine ? (
+        <View pointerEvents="none" style={{ position: 'absolute', top: insets.top, left: 0, right: 0, height: 3, backgroundColor: 'transparent' }}>
+          <View style={{ height: 3, width: `${read * 100}%`, backgroundColor: colors.brand }} />
+        </View>
+      ) : null}
+      {overlay}
     </View>
   );
 }

@@ -21,9 +21,9 @@ type Props = {
 
 const useStyles = makeStyles((colors, mode) => ({
   base: {
-    minHeight: MIN_TOUCH + 4,
-    paddingHorizontal: 22,
-    borderRadius: radius.md,
+    minHeight: 56,
+    paddingHorizontal: 26,
+    borderRadius: radius.pill,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
@@ -50,7 +50,7 @@ export default function Button({
   const palette: Record<Variant, { bg: string; fg: string; border: string; raised: boolean }> = {
     primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary, raised: true },
     brand: { bg: colors.brand, fg: '#2B1300', border: colors.brand, raised: true },
-    secondary: { bg: colors.primarySoft, fg: colors.primary, border: colors.primarySoft, raised: false },
+    secondary: { bg: colors.cardAlt, fg: colors.primary, border: colors.border, raised: false },
     ghost: { bg: 'transparent', fg: colors.primary, border: 'transparent', raised: false },
     danger: { bg: colors.danger, fg: '#FFFFFF', border: colors.danger, raised: true },
   };

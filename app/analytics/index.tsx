@@ -6,6 +6,7 @@ import { Card, Chip, ListItem, ProgressBar, SectionTitle, Skeleton } from '../..
 import { useApp } from '../../state/AppContext';
 import { loadDashboard } from '../../features/analytics/repository';
 import { accuracy, compareSelf, currentStreak, longestStreak } from '../../features/analytics/stats';
+import { Constellation } from '../../components/brand/Constellation';
 import { LineChart } from '../../features/analytics/charts';
 import { useAsync } from '../../features/analytics/useAsync';
 import { track } from '../../features/analytics/events';
@@ -70,6 +71,11 @@ export default function AnalyticsDashboard() {
           <Card style={{ marginTop: spacing.md }}><LineChart c={c} name={c.dChartAcc} values={daily.accuracyPct} yMax={100} /></Card>
         </>
       )}
+      {subjects.length > 0 ? (
+        <Card style={styles.gap}>
+          <Constellation stars={subjects.map((s) => ({ id: s.id, name: s.name, value: s.mastery ?? 0 }))} />
+        </Card>
+      ) : null}
       <View style={styles.gap}>
         <SectionTitle>{c.dBySubject}</SectionTitle>
         {subjects.length === 0 ? <Text style={styles.muted}>{c.dNoTopics}</Text> : subjects.map((s) => (

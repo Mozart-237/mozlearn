@@ -133,8 +133,8 @@ const RENDER_TESTS = [
     return h(Th.ThemeProvider, { db: null }, h(require('./components/Logo').default, { size: 40 }), h(require('./components/Footer').default));
   })],
 ];
-const MODULE_TESTS = require('./diagModules');
-const ALL_TESTS = TESTS.concat(MODULE_TESTS, RENDER_TESTS);
+let ALL_TESTS = [];
+function loadTests() { ALL_TESTS = TESTS.concat(require('./diagModules'), RENDER_TESTS); }
 const K_ST = 'mz_d_st';
 const K_CUR = 'mz_d_cur';
 const K_ERR = 'mz_d_err';
@@ -143,6 +143,7 @@ function sget(k) { try { return SecureStore.getItem(k); } catch (e) { return nul
 function sset(k, v) { try { SecureStore.setItem(k, v); } catch (e) { /* sans importance */ } }
 
 function Diag() {
+  loadTests();
   const N = ALL_TESTS.length;
   const [st, setSt] = React.useState(() => {
     const raw = sget(K_ST) || '';
@@ -218,14 +219,13 @@ const previousFatal = readFatal();
 if (previousFatal) {
   try { SecureStore.deleteItemAsync(KEY); } catch (e) { /* sans importance */ }
   registerRootComponent(() => React.createElement(Report, { message: previousFatal }));
-} else if (mode === 'app' || mode === 'try') {
-  if (mode === 'try') {
-    // essai : si l'application plante, le prochain lancement revient au diagnostic ; sinon elle devient le mode normal
-    try { SecureStore.setItem('mz_mode', 'diag'); } catch (e) { /* sans importance */ }
-    setTimeout(() => { try { SecureStore.setItem('mz_mode', 'app'); } catch (e) { /* sans importance */ } }, 15000);
+} else if (mode === 'diagnostic') {
+  // mode de diagnostic (réservé au support technique) : teste les modules un à un
+  registerRootComponent(Diag);
+} else {
+  if (mode === 'try' || mode === 'diag') {
+    try { SecureStore.setItem('mz_mode', 'app'); } catch (e) { /* sans importance */ }
   }
   install();
   require('expo-router/entry');
-} else {
-  registerRootComponent(Diag);
 }

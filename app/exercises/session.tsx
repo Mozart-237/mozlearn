@@ -6,6 +6,8 @@ import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
 import { Card, HeroCard, IconTile, Pill, ProgressBar, SectionTitle, Skeleton, type Tone } from '../../components/ui/Display';
 import { Confetti, CountUp, FadeIn } from '../../components/ui/Motion';
+import { useSuccessHaptic } from '../../components/ui/haptics';
+import { AnimatedSun } from '../../components/brand/AnimatedSun';
 import RichText from '../../components/content/RichText';
 import QuestionCard, { type QuestionOutcome } from '../../components/content/QuestionCard';
 import SolutionBlock from '../../components/content/SolutionBlock';
@@ -86,6 +88,7 @@ export default function ExerciseSession() {
   const [index, setIndex] = useState(0);
   const [now, setNow] = useState(Date.now());
   const [done, setDone] = useState<Done | null>(null);
+  useSuccessHaptic(!!done && done.summary.percent >= 70);
   const [open, setOpen] = useState<string | null>(null);
 
   const startedAt = useRef(Date.now());
@@ -291,6 +294,9 @@ export default function ExerciseSession() {
         {header}
         <FadeIn>
           <HeroCard>
+            <View style={{ alignItems: 'center', marginBottom: 8 }}>
+              <AnimatedSun size={130} target={Math.round((s.percent / 100) * 7)} />
+            </View>
             <Text style={styles.heroTag}>{t.exercises.resultsTitle.toUpperCase()}</Text>
             <Text style={styles.heroVerdict}>{verdict}</Text>
             <View style={styles.heroRow}>

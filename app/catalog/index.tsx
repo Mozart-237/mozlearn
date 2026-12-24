@@ -6,6 +6,7 @@ import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import { Chip, ListItem, SectionTitle, Skeleton } from '../../components/ui/Display';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { PagesArc } from '../../components/brand/Sun';
 import { useApp } from '../../state/AppContext';
 import { getSetting } from '../../db/settings';
 import { pick, type ExamCategory } from '../../data/types';
@@ -104,14 +105,16 @@ export default function CatalogScreen() {
   return (
     <Screen>
       <ScreenHeader title={t.catalog.title} onBack={() => router.back()} backLabel={t.common.back} />
+      <View style={{ alignItems: 'center', marginBottom: 8 }}><PagesArc width={240} height={54} /></View>
       <Button label={t.wp_b1.hubExplore} icon="search-outline" variant="secondary" onPress={() => router.push('/catalog/explore')} fullWidth />
 
       <SectionTitle>{t.catalog.upcomingTitle}</SectionTitle>
       {deadlines.length === 0 ? (
         <Text style={styles.hint}>{t.catalog.noUpcoming}</Text>
       ) : (
-        deadlines.slice(0, 4).map((d) => (
+        deadlines.slice(0, 4).map((d, i) => (
           <ListItem
+            index={i}
             key={`${d.examId}-${d.kind}`}
             title={d.examName}
             subtitle={`${t.catalog.kinds[d.kind]} · ${d.date}`}

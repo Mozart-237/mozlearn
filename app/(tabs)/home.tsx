@@ -7,7 +7,10 @@ import Logo from '../../components/Logo';
 import { crumb } from '../../db/crumb';
 import { Card, HeroCard, IconTile, ListItem, Pill, ProgressBar, SectionTitle, Skeleton, type Tone } from '../../components/ui/Display';
 import { CountUp, FadeIn, PressableScale } from '../../components/ui/Motion';
-import { HubList } from '../../components/ui/HubList';
+import Button from '../../components/ui/Button';
+import { SunMark } from '../../components/brand/Sun';
+import { ActionGrid, Carousel, SectionRow, type TileItem } from '../../components/ui/Tiles';
+import { entryById, GROUP_STYLE, nonEmptyGroups } from '../../features/hub/categories';
 import { useApp } from '../../state/AppContext';
 import { loadHome, setTaskDone, type HomeData } from '../../features/home/repository';
 import type { PlanKind } from '../../features/plan/generatePlan';
@@ -35,23 +38,43 @@ const KIND_TONE: Record<PlanKind, Tone> = {
 };
 
 const useStyles = makeStyles((colors, mode) => ({
+  dial: { alignItems: 'center', marginTop: spacing.md, paddingVertical: spacing.lg },
+  dialSun: { width: 280, height: 157, alignItems: 'center' },
+  dialCenter: { position: 'absolute', bottom: 2, alignItems: 'center', justifyContent: 'flex-end' },
+  pillWrap: { position: 'absolute', top: 8, left: 0, right: 0, alignItems: 'center' },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 14 },
+  pillText: { color: colors.primary, fontSize: 14, fontWeight: '800' },
+  dialDays: { color: colors.brand, fontSize: 56, fontWeight: '900', letterSpacing: -2, lineHeight: 60 },
+  dialExamDay: { color: colors.brand, fontSize: 26, fontWeight: '900' },
+  dialLabel: { color: colors.muted, fontSize: font.body, fontWeight: '700', marginTop: spacing.sm },
+  dialName: { color: colors.text, fontSize: font.subtitle + 2, fontWeight: '900', textAlign: 'center', marginTop: 2, marginBottom: spacing.sm, paddingHorizontal: spacing.lg },
+  mission: { marginTop: spacing.md },
+  missionTag: { color: colors.muted, fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
+  missionTitle: { color: colors.text, fontSize: font.title, fontWeight: '900', marginTop: 4 },
+  missionSub: { color: colors.muted, fontSize: font.small, marginTop: 2, marginBottom: spacing.md },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   gap: { marginBottom: spacing.md },
-  hello: { color: colors.muted, fontSize: font.small, marginTop: spacing.xl },
+  hello: { color: colors.muted, fontSize: font.small, marginTop: spacing.lg },
   name: { color: colors.text, fontSize: font.headline + 2, fontWeight: '900', marginTop: 2, letterSpacing: -0.5 },
-  hero: { marginTop: spacing.lg },
+  hero: { marginTop: spacing.md, padding: spacing.lg },
+  heroCta: { marginTop: spacing.md },
+  strip: { flexDirection: 'row', marginTop: spacing.md, padding: spacing.md },
+  stripCell: { flex: 1, alignItems: 'center' },
+  stripSep: { width: 1, backgroundColor: colors.border, marginVertical: 4 },
+  stripValue: { color: colors.text, fontSize: 22, fontWeight: '900', marginTop: 4 },
+  stripLabel: { color: colors.muted, fontSize: 11, marginTop: 1, textAlign: 'center' },
   heroTag: { color: colors.onHero, opacity: 0.85, fontSize: 11, fontWeight: '800', letterSpacing: 1.2 },
-  heroName: { color: colors.onHero, fontSize: font.title, fontWeight: '900', marginTop: spacing.md, paddingEnd: 70 },
+  heroName: { color: colors.onHero, fontSize: font.subtitle + 2, fontWeight: '900', marginTop: spacing.sm, paddingEnd: 60 },
   heroRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: spacing.md },
-  heroDays: { color: colors.brand, fontSize: 52, fontWeight: '900', letterSpacing: -2, lineHeight: 56 },
+  heroDays: { color: colors.brand, fontSize: 44, fontWeight: '900', letterSpacing: -2, lineHeight: 48 },
   heroDaysLabel: { color: colors.onHero, fontSize: font.subtitle, fontWeight: '700', marginStart: spacing.sm, marginBottom: 8 },
   heroBadge: { marginTop: spacing.md },
   heroTrophy: {
     position: 'absolute',
-    top: spacing.xl,
-    end: spacing.xl,
-    width: 44,
-    height: 44,
+    top: spacing.lg,
+    end: spacing.lg,
+    width: 40,
+    height: 40,
     borderRadius: 16,
     backgroundColor: colors.heroSoft,
     alignItems: 'center',
@@ -89,6 +112,7 @@ export default function HomeTab() {
   const router = useRouter();
   const [data, setData] = useState<HomeData | null>(null);
   const [failed, setFailed] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   const load = useCallback(() => {
     if (!db) return;
@@ -124,12 +148,29 @@ export default function HomeTab() {
     router.replace('/welcome');
   };
 
-  const shortcuts: { label: string; icon: IconName; tone: Tone; to: string }[] = [
-    { label: t.exercises.title, icon: 'flash', tone: 'brand', to: '/exercises' },
-    { label: t.study.annales, icon: 'document-text', tone: 'primary', to: '/annales' },
-    { label: t.study.notebookTitle, icon: 'journal', tone: 'success', to: '/notebook' },
-    { label: t.catalog.title, icon: 'ribbon', tone: 'warning', to: '/catalog' },
-  ];
+  const hubQuick = (id: string, icon: IconName, tone: Tone): TileItem | null => {
+    const e = entryById(id);
+    return e ? { key: id, label: e.title(t), icon, tone, onPress: () => router.push(e.route as never) } : null;
+  };
+  const quickItems: TileItem[] = [
+    { key: 'ex', label: t.exercises.title, icon: 'flash', tone: 'brand', onPress: () => router.push('/exercises' as never) },
+    { key: 'an', label: t.study.annales, icon: 'document-text', tone: 'primary', onPress: () => router.push('/annales' as never) },
+    hubQuick('d1.mock', 'stopwatch', 'danger'),
+    hubQuick('c1.qcm', 'help-circle', 'warning'),
+    hubQuick('e.chat', 'sparkles', 'brand'),
+    hubQuick('c3.index', 'construct', 'primary'),
+    { key: 'nb', label: t.study.notebookTitle, icon: 'journal', tone: 'success', onPress: () => router.push('/notebook' as never) },
+    { key: 'ca', label: t.catalog.title, icon: 'ribbon', tone: 'warning', onPress: () => router.push('/catalog' as never) },
+  ].filter(Boolean) as TileItem[];
+  const exploreItems: TileItem[] = nonEmptyGroups()
+    .filter((g) => g !== 'a1')
+    .map((g) => ({
+      key: g,
+      label: t.hubGroups[g] ?? g,
+      icon: GROUP_STYLE[g]?.icon ?? 'apps',
+      tone: GROUP_STYLE[g]?.tone ?? 'primary',
+      onPress: () => router.push({ pathname: '/hub/[group]', params: { group: g } } as never),
+    }));
 
   const header = (
     <View style={styles.top}>
@@ -167,9 +208,23 @@ export default function HomeTab() {
   const onlyRest = data.tasks.length > 0 && tasks.length === 0;
   const doneCount = tasks.filter((x) => x.done).length;
   const ratio = tasks.length > 0 ? doneCount / tasks.length : 0;
+  const mission = tasks.find((x) => !x.done) ?? null;
 
   return (
-    <Screen tabs>
+    <Screen
+      tabs
+      onScrollY={(y) => setCollapsed((c) => (c ? y > 120 : y > 220))}
+      overlay={
+        collapsed && data.examName ? (
+          <FadeIn style={styles.pillWrap} distance={-8} duration={200}>
+            <View style={styles.pill} pointerEvents="none">
+              <SunMark size={28} lit={Math.min(data.streak, 7)} rays={7} />
+              <Text style={styles.pillText}>{data.daysLeft === 0 ? t.main.examDay : `${data.daysLeft ?? 0} ${t.home.daysLeft}`}</Text>
+            </View>
+          </FadeIn>
+        ) : null
+      }
+    >
       {header}
       <FadeIn>
         <Text style={styles.hello}>{t.home.greeting}</Text>
@@ -182,67 +237,63 @@ export default function HomeTab() {
         <>
           {data.examName ? (
             <FadeIn delay={80}>
-              <HeroCard style={styles.hero}>
-                <Text style={styles.heroTag}>{t.onboarding.examDate.toUpperCase()}</Text>
-                <View style={styles.heroTrophy}>
-                  <Ionicons name="trophy" size={22} color={colors.brand} />
+              <PressableScale onPress={() => router.push('/catalog' as never)} scaleTo={0.98} style={styles.dial} accessibilityRole="button" accessibilityLabel={data.examName}>
+                <View style={styles.dialSun}>
+                  <SunMark size={280} half rays={14} lit={Math.min(data.streak, 14)} />
+                  <View style={styles.dialCenter} pointerEvents="none">
+                    {data.daysLeft === 0 ? (
+                      <Text style={styles.dialExamDay}>{t.main.examDay}</Text>
+                    ) : (
+                      <CountUp value={data.daysLeft ?? 0} style={styles.dialDays} />
+                    )}
+                  </View>
                 </View>
-                <Text style={styles.heroName}>{data.examName}</Text>
-                {data.daysLeft === 0 ? (
-                  <Text style={[styles.heroDays, { fontSize: 32, lineHeight: 40, marginTop: spacing.md }]}>{t.main.examDay}</Text>
-                ) : (
-                  <View style={styles.heroRow}>
-                    <CountUp value={data.daysLeft ?? 0} style={styles.heroDays} />
-                    <Text style={styles.heroDaysLabel}>{t.home.daysLeft}</Text>
-                  </View>
-                )}
-                {data.isExample ? (
-                  <View style={styles.heroBadge}>
-                    <Pill label={t.learn.exampleBadge} tone="brand" icon="information-circle" />
-                  </View>
-                ) : null}
-              </HeroCard>
+                <Text style={styles.dialLabel}>{data.daysLeft === 0 ? '' : t.home.daysLeft}</Text>
+                <Text style={styles.dialName} numberOfLines={2}>{data.examName}</Text>
+                {data.isExample ? <Pill label={t.learn.exampleBadge} tone="brand" icon="information-circle" /> : null}
+              </PressableScale>
             </FadeIn>
           ) : null}
 
-          <FadeIn delay={160}>
-            <View style={styles.statsRow}>
-              <Card style={styles.stat}>
-                <IconTile icon="flame" tone="brand" size={40} />
-                <Text style={styles.statValue}>{data.streak}</Text>
-                <Text style={styles.statLabel}>{t.progress.streakDays}</Text>
-              </Card>
-              <Card style={styles.stat}>
-                <IconTile icon="checkmark-done" tone="success" size={40} />
-                <Text style={styles.statValue}>
-                  {doneCount}/{tasks.length}
+          {mission ? (
+            <FadeIn delay={120}>
+              <Card style={styles.mission}>
+                <Text style={styles.missionTag}>{t.home.todayPlan.toUpperCase()}</Text>
+                <Text style={styles.missionTitle}>{kindLabel[mission.kind]}</Text>
+                <Text style={styles.missionSub}>
+                  {[mission.subjectName, mission.durationMin > 0 ? `${mission.durationMin} ${t.learn.minutesShort}` : null].filter(Boolean).join(' · ')}
                 </Text>
-                <Text style={styles.statLabel}>{t.main.tasksDone}</Text>
+                <Button label={t.hubUi.start} icon="play" fullWidth onPress={() => router.push('/exercises' as never)} />
               </Card>
-            </View>
+            </FadeIn>
+          ) : null}
+
+          <FadeIn delay={140}>
+            <Card style={styles.strip}>
+              <View style={styles.stripCell}>
+                <Ionicons name="flame" size={22} color={colors.brand} />
+                <Text style={styles.stripValue}>{data.streak}</Text>
+                <Text style={styles.stripLabel}>{t.progress.streakDays}</Text>
+              </View>
+              <View style={styles.stripSep} />
+              <View style={styles.stripCell}>
+                <Ionicons name="checkmark-done" size={22} color={colors.success} />
+                <Text style={styles.stripValue}>{doneCount}/{tasks.length}</Text>
+                <Text style={styles.stripLabel}>{t.main.tasksDone}</Text>
+              </View>
+              <View style={styles.stripSep} />
+              <View style={styles.stripCell}>
+                <Ionicons name="speedometer" size={22} color={colors.primary} />
+                <Text style={styles.stripValue}>{Math.round(ratio * 100)} %</Text>
+                <Text style={styles.stripLabel}>{t.hubUi.today}</Text>
+              </View>
+            </Card>
           </FadeIn>
 
-          <SectionTitle>{t.exercises.shortcuts}</SectionTitle>
-          <FadeIn delay={220}>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.quick}>
-              {shortcuts.map((s) => (
-                <PressableScale
-                  key={s.to}
-                  onPress={() => router.push(s.to as never)}
-                  accessibilityRole="button"
-                  accessibilityLabel={s.label}
-                  style={styles.tile}
-                >
-                  <IconTile icon={s.icon} tone={s.tone} size={42} />
-                  <Text style={styles.tileLabel} numberOfLines={2}>
-                    {s.label}
-                  </Text>
-                </PressableScale>
-              ))}
-            </ScrollView>
-          </FadeIn>
+          <SectionRow title={t.hubUi.quick} />
+          <ActionGrid items={quickItems} />
 
-          <SectionTitle>{t.home.todayPlan}</SectionTitle>
+          <SectionRow title={t.home.todayPlan} />
 
           {data.tasks.length === 0 ? (
             <Card>
@@ -298,7 +349,8 @@ export default function HomeTab() {
           )}
         </>
       )}
-      <HubList placement="home" />
+      <SectionRow title={t.hubUi.explore} />
+      <Carousel items={exploreItems} />
     </Screen>
   );
 }

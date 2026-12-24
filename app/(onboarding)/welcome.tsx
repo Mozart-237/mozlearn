@@ -2,10 +2,12 @@ import { crumb } from '../../db/crumb';
 import React from 'react';
 import { Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Screen } from '../../components/ui/Layout';
+import { Screen, AppFooter } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
 import { Card, ListItem, SectionTitle } from '../../components/ui/Display';
 import Logo from '../../components/Logo';
+import { AnimatedSun } from '../../components/brand/AnimatedSun';
+import { PagesArc } from '../../components/brand/Sun';
 import { useApp } from '../../state/AppContext';
 import { LANGUAGES } from '../../i18n';
 import { saveConsent } from '../../features/privacy/repository';
@@ -20,6 +22,10 @@ export default function Welcome() {
 
   return (
     <Screen>
+      <View style={{ alignItems: 'center', marginTop: 8 }}>
+        <PagesArc width={220} height={50} />
+        <AnimatedSun size={150} target={7} delayMs={300} />
+      </View>
       <Logo size={48} />
       <Text style={styles.title}>{t.onboarding.welcomeTitle}</Text>
       <Text style={styles.body}>{t.onboarding.welcomeBody}</Text>
@@ -92,6 +98,7 @@ export default function Welcome() {
         fullWidth
         style={styles.cta}
       />
+      <AppFooter withInset={false} />
     </Screen>
   );
 }

@@ -8,6 +8,12 @@ const fr = {
     e: 'Assistant intelligent', f: 'Statistiques et impact', g1: 'Communauté', g2: 'Tutorat',
     g3: 'Parents et écoles', h: 'Hors-ligne et données', i: 'Abonnement', j: 'Notifications et bien-être', j2: 'Aide et partage', l: 'Matières et outils',
   } as Record<string, string>,
+  hubUi: {
+    quick: 'Accès rapide', explore: 'Explorer', all: 'Tout MozLearn', seeAll: 'Tout voir', account: 'Mon compte',
+    tabContests: 'Concours', tabRevise: 'Réviser', tabProfile: 'Profil',
+    start: 'Commencer', resume: 'Reprendre', functions: 'fonctions', subjects: 'Matières', tools: 'Outils', legal: 'Informations légales',
+    progressNow: 'Votre progression', openStats: 'Voir mes statistiques', today: 'Aujourd’hui',
+  },
 };
 export type HubMessages = typeof fr;
 
@@ -18,6 +24,12 @@ const en: HubMessages = {
     e: 'Smart assistant', f: 'Statistics and impact', g1: 'Community', g2: 'Tutoring',
     g3: 'Parents and schools', h: 'Offline and data', i: 'Subscription', j: 'Notifications and well-being', j2: 'Help and sharing', l: 'Subjects and tools',
   },
+  hubUi: {
+    quick: 'Quick access', explore: 'Explore', all: 'All of MozLearn', seeAll: 'See all', account: 'My account',
+    tabContests: 'Exams', tabRevise: 'Study', tabProfile: 'Profile',
+    start: 'Start', resume: 'Resume', functions: 'features', subjects: 'Subjects', tools: 'Tools', legal: 'Legal information',
+    progressNow: 'Your progress', openStats: 'View my statistics', today: 'Today',
+  },
 };
 const pt: HubMessages = {
   hubGroups: {
@@ -26,6 +38,12 @@ const pt: HubMessages = {
     e: 'Assistente inteligente', f: 'Estatísticas e impacto', g1: 'Comunidade', g2: 'Tutoria',
     g3: 'Pais e escolas', h: 'Offline e dados', i: 'Assinatura', j: 'Notificações e bem-estar', j2: 'Ajuda e partilha', l: 'Matérias e ferramentas',
   },
+  hubUi: {
+    quick: 'Acesso rápido', explore: 'Explorar', all: 'Todo o MozLearn', seeAll: 'Ver tudo', account: 'A minha conta',
+    tabContests: 'Concursos', tabRevise: 'Rever', tabProfile: 'Perfil',
+    start: 'Começar', resume: 'Retomar', functions: 'funções', subjects: 'Matérias', tools: 'Ferramentas', legal: 'Informações legais',
+    progressNow: 'O seu progresso', openStats: 'Ver as minhas estatísticas', today: 'Hoje',
+  },
 };
 const ar: HubMessages = {
   hubGroups: {
@@ -33,6 +51,12 @@ const ar: HubMessages = {
     c2: 'المسار والتحفيز', c3: 'أدوات الدراسة', d1: 'امتحانات تجريبية', d2: 'الكتابي والشفوي',
     e: 'المساعد الذكي', f: 'الإحصاءات والأثر', g1: 'المجتمع', g2: 'الدروس الخصوصية',
     g3: 'الأولياء والمدارس', h: 'دون اتصال والبيانات', i: 'الاشتراك', j: 'الإشعارات والرفاهية', j2: 'المساعدة والمشاركة', l: 'المواد والأدوات',
+  },
+  hubUi: {
+    quick: 'وصول سريع', explore: 'استكشف', all: 'كل MozLearn', seeAll: 'عرض الكل', account: 'حسابي',
+    tabContests: 'المسابقات', tabRevise: 'راجع', tabProfile: 'الملف',
+    start: 'ابدأ', resume: 'متابعة', functions: 'ميزات', subjects: 'المواد', tools: 'الأدوات', legal: 'معلومات قانونية',
+    progressNow: 'تقدمك', openStats: 'عرض إحصاءاتي', today: 'اليوم',
   },
 };
 

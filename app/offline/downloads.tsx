@@ -4,6 +4,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
 import { Card, ListItem, Pill, ProgressBar, SectionTitle, Skeleton, Toggle } from '../../components/ui/Display';
+import { AnimatedSun } from '../../components/brand/AnimatedSun';
 import { useApp } from '../../state/AppContext';
 import { usePackManager, errorText, statusText } from '../../features/packs/useManager';
 import type { PackRow } from '../../features/packs/types';
@@ -140,6 +141,7 @@ export default function DownloadsScreen() {
         {gauge ? (
           <View>
             <Text style={styles.big}>{fill(m.gaugeLine, { used: formatBytes(gauge.usedBytes, lang), cap: formatBytes(gauge.capBytes, lang) })}</Text>
+            <View style={{ alignItems: 'center', marginVertical: spacing.sm }}><AnimatedSun size={120} half target={Math.round(Math.min(1, gauge.ratio) * 7)} color={gauge.ratio > 0.9 ? colors.danger : colors.green} /></View>
             <ProgressBar value={gauge.ratio} color={gauge.ratio > 0.9 ? colors.danger : colors.primary} style={styles.gap} />
             <Text style={styles.hint}>{fill(m.gaugePacks, { size: formatBytes(gauge.packsBytes, lang) })} · {fill(m.gaugeCache, { size: formatBytes(gauge.cacheBytes, lang) })}</Text>
           </View>

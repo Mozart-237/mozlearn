@@ -85,7 +85,7 @@ export default function LessonScreen() {
   };
 
   return (
-    <Screen>
+    <Screen readingLine>
       {header}
       {!lesson.reviewed ? (
         <Card style={styles.notice}>

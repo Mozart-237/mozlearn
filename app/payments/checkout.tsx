@@ -3,6 +3,8 @@ import { Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import { Card, Chip, SectionTitle, Skeleton } from '../../components/ui/Display';
+import { AnimatedSun } from '../../components/brand/AnimatedSun';
+import { useSuccessHaptic } from '../../components/ui/haptics';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import { useApp } from '../../state/AppContext';
@@ -25,7 +27,7 @@ const useStyles = makeStyles((colors) => ({
 }));
 
 export default function CheckoutScreen() {
-  const { styles } = useStyles();
+  const { styles, colors } = useStyles();
   const { t, db } = useApp();
   const c = t.wp_i;
   const router = useRouter();
@@ -38,7 +40,7 @@ export default function CheckoutScreen() {
   const [phone, setPhone] = useState('');
   const [third, setThird] = useState(false);
   const [err, setErr] = useState(''); const [info, setInfo] = useState('');
-  const [pay, setPay] = useState<Payment | null>(null); const [busy, setBusy] = useState(false);
+  const [pay, setPay] = useState<Payment | null>(null); useSuccessHaptic(pay?.state === 'confirmed'); const [busy, setBusy] = useState(false);
   const header = <ScreenHeader title={c.cTitle} onBack={() => router.back()} backLabel={c.back} />;
   if (failed) return (<Screen>{header}<StateView kind="error" title={c.errTitle} body={c.errBody} actionLabel={t.common.retry} onAction={reload} /></Screen>);
   if (!data) return (<Screen>{header}<Skeleton height={120} radiusSize={16} /></Screen>);
@@ -91,8 +93,10 @@ export default function CheckoutScreen() {
       <View style={styles.gap}><Button label={c.cPay} loading={busy} disabled={!isPayable(p) || !!pay} onPress={submit} /></View>
       {pay ? (
         <Card>
+          {pay.state === 'confirmed' ? <View style={{ alignItems: 'center', marginBottom: 8 }}><AnimatedSun size={110} target={7} color={colors.green} /></View> : null}
           <Text style={styles.body}>{stateLabel(c, pay.state)}{pay.simulated ? ` — ${c.hSimBadge}` : ''}</Text>
           {info ? <Text style={styles.muted} accessibilityLiveRegion="polite">{info}</Text> : null}
+          {pay.state === 'created' || pay.state === 'pending' ? <Text style={styles.muted}>{c.cNoDouble}</Text> : null}
           {data.queued > 0 ? <Text style={styles.muted}>{fill(c.hQueue, { n: data.queued })}</Text> : null}
           <View style={styles.gap}><Button label={c.cCheck} variant="secondary" loading={busy} onPress={check} /></View>
           {pay.state === 'created' || pay.state === 'pending' ? <Button label={c.cCancel} variant="ghost" onPress={cancel} /> : null}

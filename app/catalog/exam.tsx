@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Linking, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { AnimatedSun } from '../../components/brand/AnimatedSun';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
 import { Card, SectionTitle, Skeleton } from '../../components/ui/Display';
@@ -98,6 +99,7 @@ export default function ExamSheetScreen() {
   return (
     <Screen>
       {header}
+      <View style={{ alignItems: 'center', marginBottom: 8 }}><AnimatedSun size={96} half target={7} rays={7} /></View>
 
       {sheet.isExample ? (
         <Card style={styles.noticeInfo}>

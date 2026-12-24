@@ -1,10 +1,11 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Animated, PanResponder, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
 import { Card, ListItem, Pill, ProgressBar, Skeleton } from '../../components/ui/Display';
 import { PressableScale } from '../../components/ui/Motion';
+import FlipCard from '../../components/ui/FlipCard';
 import RichText from '../../components/content/RichText';
 import { useApp } from '../../state/AppContext';
 import { listDecks, loadCardSession, rateCard, type Deck } from '../../features/study/repository';
@@ -56,6 +57,25 @@ export default function CardsScreen() {
   const now = useMemo(() => Date.now(), [current?.id]);
   const previews = useMemo(() => (current ? previewIntervals(current.state, now) : null), [current, now]);
 
+  // Glissement : droite = « Bien », gauche = « À revoir » (uniquement quand la réponse est affichée)
+  const dx = React.useRef(new Animated.Value(0)).current;
+  const rateRef = React.useRef<(r: Rating) => void>(() => undefined);
+  const shownRef = React.useRef(false);
+  shownRef.current = shown;
+  const pan = React.useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, g) => shownRef.current && Math.abs(g.dx) > 16 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
+        onPanResponderMove: Animated.event([null, { dx }], { useNativeDriver: false }),
+        onPanResponderRelease: (_, g) => {
+          Animated.timing(dx, { toValue: 0, duration: 150, useNativeDriver: false }).start();
+          if (g.dx > 90) rateRef.current('good');
+          else if (g.dx < -90) rateRef.current('again');
+        },
+      }),
+    [dx],
+  );
+
   const rate = async (r: Rating) => {
     if (!db || !current) return;
     try {
@@ -66,6 +86,7 @@ export default function CardsScreen() {
       setError(e instanceof Error && e.message === 'no_user' ? c.needProfile : t.states.errorTitle);
     }
   };
+  rateRef.current = rate;
   const label = (m: number) => {
     const f = formatInterval(m);
     return `${f.value} ${f.unit === 'min' ? c.intervalMin : f.unit === 'h' ? c.intervalHour : c.intervalDay}`;
@@ -84,17 +105,20 @@ export default function CardsScreen() {
           <View>
             <Text style={styles.counter}>{`${c.cardOf} ${index + 1} / ${queue.length}`}</Text>
             <ProgressBar value={index / queue.length} />
-            <Card style={styles.card}>
-              <Pill label={c.cardsNotReviewed} tone="warning" />
-              <View style={styles.face} accessibilityLabel={current.front}>
-                <RichText source={current.front} />
-              </View>
-              {shown ? (
-                <View style={styles.back}>
-                  <RichText source={current.back} />
-                </View>
-              ) : null}
-            </Card>
+            <Animated.View style={[styles.card, { transform: [{ translateX: dx }, { rotate: dx.interpolate({ inputRange: [-200, 200], outputRange: ['-6deg', '6deg'] }) }] }]} {...pan.panHandlers}>
+              <FlipCard
+                flipped={shown}
+                onPress={() => setShown(!shown)}
+                label={current.front}
+                front={
+                  <View>
+                    <Pill label={c.cardsNotReviewed} tone="warning" />
+                    <View style={styles.face}><RichText source={current.front} /></View>
+                  </View>
+                }
+                back={<View style={styles.face}><RichText source={current.back} /></View>}
+              />
+            </Animated.View>
             {error ? <Text style={styles.error}>{error}</Text> : null}
             {!shown ? (
               <Button label={c.showAnswer} icon="eye-outline" onPress={() => setShown(true)} fullWidth />
@@ -147,7 +171,7 @@ export default function CardsScreen() {
 
 const useStyles = makeStyles((colors) => ({
   counter: { color: colors.muted, fontSize: font.caption, fontWeight: '800', marginBottom: spacing.sm },
-  card: { marginVertical: spacing.lg, minHeight: 180 },
+  card: { marginVertical: spacing.lg },
   face: { marginTop: spacing.md },
   back: { marginTop: spacing.lg, paddingTop: spacing.md, borderTopWidth: 1, borderTopColor: colors.border },
   rates: { flexDirection: 'row', gap: spacing.sm },

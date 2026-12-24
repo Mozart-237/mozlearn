@@ -9,6 +9,8 @@ import { getSetting } from '../db/settings';
 import { loadPinState } from '../features/identity/securityRepository';
 import { isUnlocked } from '../features/identity/sessionLock';
 import { crumb } from '../db/crumb';
+import { useFonts } from 'expo-font';
+import { SORA_FILES, applySora } from '../theme/fonts';
 import { CrashBanner, CrashView, ErrorBoundary as CrashBoundary, installGlobalCrashHandler, useCrash } from '../components/Crash';
 
 installGlobalCrashHandler();
@@ -75,6 +77,9 @@ function Gate() {
 // Le thème a besoin de la base (pour mémoriser le choix) : il se place donc sous AppProvider
 function ThemedGate() {
   const { db } = useApp();
+  const [fontsLoaded, fontError] = useFonts(SORA_FILES);
+  if (fontsLoaded) applySora();
+  if (!fontsLoaded && !fontError) return null; // chargement local très court
   return (
     <ThemeProvider db={db}>
       <Gate />

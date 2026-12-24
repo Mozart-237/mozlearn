@@ -4,6 +4,10 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen, ScreenHeader, StateView } from '../../components/ui/Layout';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
+import { useSuccessHaptic } from '../../components/ui/haptics';
+import OtpCells from '../../components/ui/OtpCells';
+import { AnimatedSun } from '../../components/brand/AnimatedSun';
+import { useTheme } from '../../theme/ThemeContext';
 import { Chip } from '../../components/ui/Display';
 import { useApp } from '../../state/AppContext';
 import { loadProfile } from '../../features/profile/repository';
@@ -26,12 +30,14 @@ export default function PhoneScreen() {
   const [channel, setChannel] = useState<OtpChannel>('sms');
   const [phone, setPhone] = useState<string | null>(null); // numéro auquel le code a été envoyé
   const [code, setCode] = useState('');
+  const { colors: themeColors } = useTheme();
   const [sentAt, setSentAt] = useState<number | null>(null);
   const [cooldown, setCooldown] = useState(60);
   const [now, setNow] = useState(Date.now());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  useSuccessHaptic(done);
 
   useEffect(() => {
     if (!db) return;
@@ -109,9 +115,13 @@ export default function PhoneScreen() {
   };
 
   if (done) {
+    const doneColor = themeColors.green;
     return (
       <Screen>
         {header}
+        <View style={{ alignItems: 'center', marginTop: 24 }}>
+          <AnimatedSun size={140} target={7} color={doneColor} />
+        </View>
         <StateView kind="empty" title={t.identity.phoneLinkedDone} actionLabel={t.common.continue} onAction={() => router.back()} />
       </Screen>
     );
@@ -146,15 +156,7 @@ export default function PhoneScreen() {
       ) : (
         <View>
           <Text style={styles.sent}>{maskPhone(phone)}</Text>
-          <Input
-            label={t.identity.codeLabel}
-            icon="keypad-outline"
-            value={code}
-            onChangeText={(v) => setCode(v.replace(/\D/g, '').slice(0, OTP_LENGTH))}
-            keyboardType="number-pad"
-            maxLength={OTP_LENGTH}
-            autoFocus
-          />
+          <OtpCells value={code} onChange={setCode} length={OTP_LENGTH} label={t.identity.codeLabel} />
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <Button label={t.identity.verify} onPress={verify} loading={busy} disabled={!isValidOtp(code)} fullWidth style={styles.cta} />
           <Button

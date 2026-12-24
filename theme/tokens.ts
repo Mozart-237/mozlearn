@@ -12,7 +12,8 @@ export type Palette = {
   brand: string; // orange du logo
   brandSoft: string;
   accent: string;
-  success: string; // vert du logo
+  success: string; // vert du logo (texte : #177F40, AA)
+  green: string; // vert vif #1A9048 : remplissages, progression, soleil
   successSoft: string;
   warning: string;
   warningSoft: string;
@@ -30,33 +31,34 @@ export type Palette = {
 };
 
 export const lightColors: Palette = {
-  bg: '#F7FAFE',
+  bg: '#FFFFFF',
   surface: '#FFFFFF',
   card: '#FFFFFF',
-  cardAlt: '#EEF4FB',
-  border: '#DCE6F2',
-  primary: '#0A4D95',
-  primaryDark: '#003060',
-  primarySoft: '#E6F0FB',
+  cardAlt: '#F4F7FB',
+  border: '#E6EBF2',
+  primary: '#093668',
+  primaryDark: '#062549',
+  primarySoft: '#EAF0F8',
   onPrimary: '#FFFFFF',
-  brand: '#F7841A',
-  brandSoft: '#FFF0E0',
-  accent: '#F7841A',
-  success: '#12803F',
-  successSoft: '#E2F4EA',
+  brand: '#F77F14',
+  brandSoft: '#FFF1E3',
+  accent: '#F77F14',
+  success: '#177F40',
+  green: '#1A9048',
+  successSoft: '#E5F5EC',
   warning: '#B45309',
   warningSoft: '#FFF3DC',
   danger: '#D92D20',
   dangerSoft: '#FDE8E6',
   info: '#2563EB',
-  text: '#0B1F3A',
-  muted: '#566884',
+  text: '#093668',
+  muted: '#52637D',
   faint: '#8796AC',
-  hero: '#0A4D95',
-  onHero: '#FFFFFF',
-  heroSoft: 'rgba(255,255,255,0.16)',
-  overlay: 'rgba(11, 31, 58, 0.45)',
-  shadow: '#0B2A55',
+  hero: '#FFFFFF',
+  onHero: '#093668',
+  heroSoft: '#F4F7FB',
+  overlay: 'rgba(9, 54, 104, 0.45)',
+  shadow: '#093668',
 };
 
 export const darkColors: Palette = {
@@ -73,6 +75,7 @@ export const darkColors: Palette = {
   brandSoft: '#3A2410',
   accent: '#FF9A3D',
   success: '#3DDC84',
+  green: '#3DDC84',
   successSoft: '#0F2E21',
   warning: '#FBBF24',
   warningSoft: '#3A2D0C',
@@ -93,7 +96,7 @@ export type ThemeMode = 'light' | 'dark';
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
-export const radius = { sm: 10, md: 16, lg: 24, pill: 999 } as const;
+export const radius = { sm: 12, md: 20, lg: 24, sheet: 32, pill: 999 } as const;
 
 const BASE_FONT = {
   caption: 12,
@@ -125,8 +128,8 @@ export const MIN_TOUCH = 48;
 // Ombre douce en mode clair ; en mode sombre, on s'appuie sur les bordures
 export function elevation(c: Palette, mode: ThemeMode, level: 1 | 2 | 3 = 1) {
   if (mode === 'dark') return { elevation: 0 };
-  const o = { 1: 0.08, 2: 0.12, 3: 0.18 }[level];
-  const r = { 1: 8, 2: 14, 3: 22 }[level];
+  const o = { 1: 0.05, 2: 0.1, 3: 0.16 }[level];
+  const r = { 1: 6, 2: 16, 3: 28 }[level];
   return {
     shadowColor: c.shadow,
     shadowOpacity: o,

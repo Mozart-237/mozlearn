@@ -22,7 +22,7 @@ const useStyles = makeStyles((colors, mode) => ({
   flex: { flex: 1 },
   card: {
     backgroundColor: colors.card,
-    borderRadius: 20,
+    borderRadius: radius.lg,
     padding: spacing.lg,
     borderWidth: 1,
     borderColor: colors.border,
@@ -67,7 +67,9 @@ const useStyles = makeStyles((colors, mode) => ({
     borderRadius: radius.lg,
     padding: spacing.xl,
     overflow: 'hidden',
-    ...elevation(colors, mode, 3),
+    borderWidth: 1,
+    borderColor: colors.border,
+    ...elevation(colors, mode, 2),
   },
   blob: { position: 'absolute', borderRadius: 999 },
   pill: {
@@ -129,9 +131,9 @@ export function HeroCard({ children, style, onPress }: { children: React.ReactNo
   const { styles, colors } = useStyles();
   const body = (
     <>
-      <View style={[styles.blob, { width: 190, height: 190, top: -70, end: -50, backgroundColor: colors.heroSoft }]} />
-      <View style={[styles.blob, { width: 90, height: 90, bottom: -30, start: -20, backgroundColor: colors.brand, opacity: 0.85 }]} />
-      <View style={[styles.blob, { width: 46, height: 46, bottom: 36, end: 30, backgroundColor: colors.success, opacity: 0.8 }]} />
+      <View style={[styles.blob, { width: 200, height: 200, top: -110, end: -60, backgroundColor: colors.brandSoft }]} />
+      <View style={[styles.blob, { width: 120, height: 120, top: -70, end: -20, backgroundColor: colors.brand, opacity: 0.18 }]} />
+      <View style={[styles.blob, { width: 14, height: 14, bottom: 22, end: 26, backgroundColor: colors.green }]} />
       {children}
     </>
   );
