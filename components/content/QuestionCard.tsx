@@ -124,7 +124,7 @@ export default function QuestionCard({
         ? { text: t.study.correct, color: colors.success, bg: colors.successSoft, icon: 'checkmark-circle' as const }
         : result.status === 'partial'
           ? { text: t.study.partial, color: colors.warning, bg: colors.warningSoft, icon: 'alert-circle' as const }
-          : { text: t.study.wrong, color: colors.danger, bg: colors.dangerSoft, icon: 'close-circle' as const };
+          : { text: t.study.wrong, color: colors.brand, bg: colors.brandSoft, icon: 'close-circle' as const };
 
   const kindLabel: Record<QuestionKind, string> = {
     single: t.exercises.kindSingle,
@@ -157,9 +157,9 @@ export default function QuestionCard({
           const isPicked = picked.includes(c.id);
           const good = checked && c.correct;
           const bad = checked && isPicked && !c.correct;
-          const border = good ? colors.success : bad ? colors.danger : isPicked ? colors.primary : colors.border;
-          const bg = good ? colors.successSoft : bad ? colors.dangerSoft : isPicked ? colors.primarySoft : colors.card;
-          const letterBg = good ? colors.success : bad ? colors.danger : isPicked ? colors.primary : colors.cardAlt;
+          const border = good ? colors.success : bad ? colors.brand : isPicked ? colors.primary : colors.border;
+          const bg = good ? colors.successSoft : bad ? colors.brandSoft : isPicked ? colors.primarySoft : colors.card;
+          const letterBg = good ? colors.success : bad ? colors.brand : isPicked ? colors.primary : colors.cardAlt;
           const letterFg = good || bad || isPicked ? '#FFFFFF' : colors.muted;
           return (
             <PressableScale

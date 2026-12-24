@@ -73,7 +73,7 @@ export default function AnalyticsDashboard() {
       )}
       {subjects.length > 0 ? (
         <Card style={styles.gap}>
-          <Constellation stars={subjects.map((s) => ({ id: s.id, name: s.name, value: s.mastery ?? 0 }))} />
+          <Constellation onSelect={(id) => router.push({ pathname: '/content/subject', params: { id } })} stars={subjects.map((s) => ({ id: s.id, name: s.name, value: s.mastery ?? 0 }))} />
         </Card>
       ) : null}
       <View style={styles.gap}>

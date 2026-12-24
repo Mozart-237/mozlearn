@@ -7,6 +7,7 @@ import Button from '../../components/ui/Button';
 import { Card, HeroCard, IconTile, Pill, ProgressBar, SectionTitle, Skeleton, type Tone } from '../../components/ui/Display';
 import { Confetti, CountUp, FadeIn } from '../../components/ui/Motion';
 import { useSuccessHaptic } from '../../components/ui/haptics';
+import Collapsible from '../../components/ui/Collapsible';
 import { AnimatedSun } from '../../components/brand/AnimatedSun';
 import RichText from '../../components/content/RichText';
 import QuestionCard, { type QuestionOutcome } from '../../components/content/QuestionCard';
@@ -60,7 +61,7 @@ const useStyles = makeStyles((colors) => ({
   gainRow: { marginBottom: spacing.md },
   gainHead: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
   gainName: { color: colors.text, fontSize: font.small, fontWeight: '800', flex: 1, marginEnd: spacing.sm },
-  gainLost: { color: colors.danger, fontSize: font.small, fontWeight: '900' },
+  gainLost: { color: colors.brand, fontSize: font.small, fontWeight: '900' },
   good: { color: colors.success, fontSize: font.body, fontWeight: '800' },
   rev: { marginBottom: spacing.sm },
   revHead: { flexDirection: 'row', alignItems: 'center' },
@@ -70,7 +71,7 @@ const useStyles = makeStyles((colors) => ({
   actions: { marginTop: spacing.xl },
   space: { height: spacing.sm },
   center: { alignItems: 'center', paddingVertical: spacing.xl },
-  timeUp: { color: colors.danger, fontSize: font.subtitle, fontWeight: '900', marginBottom: spacing.sm },
+  timeUp: { color: colors.brand, fontSize: font.subtitle, fontWeight: '900', marginBottom: spacing.sm },
   statusIcon: { width: 32, height: 32, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
 }));
 
@@ -283,11 +284,13 @@ export default function ExerciseSession() {
     const cells: { label: string; value: number; icon: React.ComponentProps<typeof Ionicons>['name']; tone: Tone }[] = [
       { label: t.exercises.correctLabel, value: s.correct, icon: 'checkmark-circle', tone: 'success' },
       { label: t.exercises.partialLabel, value: s.partial, icon: 'remove-circle', tone: 'warning' },
-      { label: t.exercises.wrongLabel, value: s.wrong, icon: 'close-circle', tone: 'danger' },
+      { label: t.exercises.wrongLabel, value: s.wrong, icon: 'close-circle', tone: 'brand' },
       { label: t.exercises.skippedLabel, value: s.skipped, icon: 'play-skip-forward-circle', tone: 'primary' },
     ];
     const slowestIndex = s.slowestQuestionId ? questions.findIndex((q) => q.id === s.slowestQuestionId) + 1 : 0;
     const maxLost = s.byTopic[0]?.lost ?? 1;
+    const topicIds = [...new Set(done.entries.map((e) => e.topicId))];
+    const strongTopics = topicIds.filter((id) => done.entries.filter((e) => e.topicId === id).every((e) => e.status === 'correct'));
 
     return (
       <Screen>
@@ -299,6 +302,7 @@ export default function ExerciseSession() {
             </View>
             <Text style={styles.heroTag}>{t.exercises.resultsTitle.toUpperCase()}</Text>
             <Text style={styles.heroVerdict}>{verdict}</Text>
+            {s.percent < 70 ? <Text style={styles.heroTag}>{t.exercises.nextPoints}</Text> : null}
             <View style={styles.heroRow}>
               <CountUp value={s.percent} suffix=" %" style={styles.heroPercent} />
               <Text style={styles.heroScore}>
@@ -307,7 +311,7 @@ export default function ExerciseSession() {
             </View>
             {done.expired ? (
               <View style={styles.heroBadge}>
-                <Pill label={t.exercises.timeUp} tone="danger" icon="alarm" />
+                <Pill label={t.exercises.timeUp} tone="brand" icon="alarm" />
               </View>
             ) : null}
           </HeroCard>
@@ -325,7 +329,42 @@ export default function ExerciseSession() {
           ))}
         </View>
 
-        <Card style={{ marginTop: spacing.md }}>
+        <Collapsible title={t.exercises.strengthsTitle} icon="trophy-outline" defaultOpen>
+          {strongTopics.length === 0 ? (
+            <Text style={styles.hint}>{t.exercises.strengthsNone}</Text>
+          ) : (
+            strongTopics.map((id) => (
+              <Text key={id} style={styles.good}>{done.topicNames[id] ?? id}</Text>
+            ))
+          )}
+        </Collapsible>
+
+        <Collapsible title={t.exercises.gainTitle} icon="trending-up-outline">
+        {s.byTopic.length === 0 ? (
+          <View>
+            <Text style={styles.good}>{t.exercises.gainNone}</Text>
+          </View>
+        ) : (
+          <View>
+            <Text style={styles.hint}>{t.exercises.gainHint}</Text>
+            {s.byTopic.map((g) => (
+              <View key={g.topicId} style={styles.gainRow}>
+                <View style={styles.gainHead}>
+                  <Text style={styles.gainName} numberOfLines={1}>
+                    {done.topicNames[g.topicId] ?? g.topicId}
+                  </Text>
+                  <Text style={styles.gainLost}>
+                    −{g.lost} {t.exercises.points}
+                  </Text>
+                </View>
+                <ProgressBar value={g.lost / maxLost} height={8} color={colors.brand} />
+              </View>
+            ))}
+          </View>
+        )}
+
+        </Collapsible>
+        <Collapsible title={t.exercises.timeTitle} icon="time-outline">
           <View style={styles.line}>
             <Text style={styles.lineLabel}>{t.exercises.totalTime}</Text>
             <Text style={styles.lineValue}>{formatClock(s.totalTimeMs / 1000)}</Text>
@@ -342,31 +381,7 @@ export default function ExerciseSession() {
               </Text>
             </View>
           ) : null}
-        </Card>
-
-        <SectionTitle>{t.exercises.gainTitle}</SectionTitle>
-        {s.byTopic.length === 0 ? (
-          <Card>
-            <Text style={styles.good}>{t.exercises.gainNone}</Text>
-          </Card>
-        ) : (
-          <Card>
-            <Text style={styles.hint}>{t.exercises.gainHint}</Text>
-            {s.byTopic.map((g) => (
-              <View key={g.topicId} style={styles.gainRow}>
-                <View style={styles.gainHead}>
-                  <Text style={styles.gainName} numberOfLines={1}>
-                    {done.topicNames[g.topicId] ?? g.topicId}
-                  </Text>
-                  <Text style={styles.gainLost}>
-                    −{g.lost} {t.exercises.points}
-                  </Text>
-                </View>
-                <ProgressBar value={g.lost / maxLost} height={8} color={colors.danger} />
-              </View>
-            ))}
-          </Card>
-        )}
+        </Collapsible>
 
         {done.added > 0 ? (
           <Card style={{ marginTop: spacing.md }} onPress={() => router.push('/notebook')}>
@@ -384,7 +399,7 @@ export default function ExerciseSession() {
         {questions.map((q, i) => {
           const e = done.entries[i];
           const isOpen = open === q.id;
-          const tone: Tone = e.status === 'correct' ? 'success' : e.status === 'partial' ? 'warning' : e.status === 'wrong' ? 'danger' : 'primary';
+          const tone: Tone = e.status === 'correct' ? 'success' : e.status === 'partial' ? 'warning' : e.status === 'wrong' ? 'brand' : 'primary';
           const icon: React.ComponentProps<typeof Ionicons>['name'] =
             e.status === 'correct' ? 'checkmark' : e.status === 'partial' ? 'remove' : e.status === 'wrong' ? 'close' : 'play-skip-forward';
           return (
@@ -437,9 +452,9 @@ export default function ExerciseSession() {
         <View style={styles.timerBox}>
           <View style={styles.timerRow}>
             <Text style={styles.timerLabel}>{t.exercises.timeLeft}</Text>
-            <Text style={[styles.timerText, { color: urgent ? colors.danger : colors.primary }]}>{formatClock(left)}</Text>
+            <Text style={[styles.timerText, { color: urgent ? colors.brand : colors.primary }]}>{formatClock(left)}</Text>
           </View>
-          <ProgressBar value={ratio} height={8} color={urgent ? colors.danger : colors.brand} />
+          <ProgressBar value={ratio} height={8} color={urgent ? colors.brand : colors.brand} />
         </View>
       ) : null}
 

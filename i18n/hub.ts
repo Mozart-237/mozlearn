@@ -10,7 +10,7 @@ const fr = {
   } as Record<string, string>,
   hubUi: {
     quick: 'Accès rapide', explore: 'Explorer', all: 'Tout MozLearn', seeAll: 'Tout voir', account: 'Mon compte',
-    tabContests: 'Concours', tabRevise: 'Réviser', tabProfile: 'Profil',
+    tabContests: 'Concours', tabRevise: 'Réviser', tabProfile: 'Profil', offlineCalm: 'Vous pouvez continuer à réviser',
     start: 'Commencer', resume: 'Reprendre', functions: 'fonctions', subjects: 'Matières', tools: 'Outils', legal: 'Informations légales',
     progressNow: 'Votre progression', openStats: 'Voir mes statistiques', today: 'Aujourd’hui',
   },
@@ -26,7 +26,7 @@ const en: HubMessages = {
   },
   hubUi: {
     quick: 'Quick access', explore: 'Explore', all: 'All of MozLearn', seeAll: 'See all', account: 'My account',
-    tabContests: 'Exams', tabRevise: 'Study', tabProfile: 'Profile',
+    tabContests: 'Exams', tabRevise: 'Study', tabProfile: 'Profile', offlineCalm: 'You can keep revising',
     start: 'Start', resume: 'Resume', functions: 'features', subjects: 'Subjects', tools: 'Tools', legal: 'Legal information',
     progressNow: 'Your progress', openStats: 'View my statistics', today: 'Today',
   },
@@ -40,7 +40,7 @@ const pt: HubMessages = {
   },
   hubUi: {
     quick: 'Acesso rápido', explore: 'Explorar', all: 'Todo o MozLearn', seeAll: 'Ver tudo', account: 'A minha conta',
-    tabContests: 'Concursos', tabRevise: 'Rever', tabProfile: 'Perfil',
+    tabContests: 'Concursos', tabRevise: 'Rever', tabProfile: 'Perfil', offlineCalm: 'Pode continuar a rever',
     start: 'Começar', resume: 'Retomar', functions: 'funções', subjects: 'Matérias', tools: 'Ferramentas', legal: 'Informações legais',
     progressNow: 'O seu progresso', openStats: 'Ver as minhas estatísticas', today: 'Hoje',
   },
@@ -54,7 +54,7 @@ const ar: HubMessages = {
   },
   hubUi: {
     quick: 'وصول سريع', explore: 'استكشف', all: 'كل MozLearn', seeAll: 'عرض الكل', account: 'حسابي',
-    tabContests: 'المسابقات', tabRevise: 'راجع', tabProfile: 'الملف',
+    tabContests: 'المسابقات', tabRevise: 'راجع', tabProfile: 'الملف', offlineCalm: 'يمكنك متابعة المراجعة',
     start: 'ابدأ', resume: 'متابعة', functions: 'ميزات', subjects: 'المواد', tools: 'الأدوات', legal: 'معلومات قانونية',
     progressNow: 'تقدمك', openStats: 'عرض إحصاءاتي', today: 'اليوم',
   },

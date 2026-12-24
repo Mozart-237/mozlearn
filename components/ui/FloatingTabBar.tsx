@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { elevation, spacing } from '../../theme/tokens';
 import { makeStyles, useTheme } from '../../theme/ThemeContext';
@@ -20,7 +21,7 @@ const useStyles = makeStyles((colors, mode) => ({
   wrap: { position: 'absolute', start: 0, end: 0, bottom: 0, paddingHorizontal: spacing.lg },
   bar: {
     flexDirection: 'row',
-    backgroundColor: mode === 'dark' ? 'rgba(20,28,40,0.94)' : 'rgba(255,255,255,0.94)',
+    backgroundColor: mode === 'dark' ? 'rgba(20,28,40,0.9)' : 'rgba(255,255,255,0.88)',
     borderRadius: 32,
     borderWidth: 1,
     borderColor: colors.border,
@@ -34,7 +35,7 @@ const useStyles = makeStyles((colors, mode) => ({
 
 /** Barre d'onglets flottante : fond blanc opaque (léger sur appareil d'entrée de gamme), bulle bleue qui glisse. */
 export function FloatingTabBar({ state, descriptors, navigation }: any) {
-  const { styles, colors } = useStyles();
+  const { styles, colors, mode } = useStyles();
   const { animations } = useTheme();
   const insets = useSafeAreaInsets();
   const [barW, setBarW] = useState(0);
@@ -55,6 +56,7 @@ export function FloatingTabBar({ state, descriptors, navigation }: any) {
   return (
     <View style={[styles.wrap, { paddingBottom: Math.max(insets.bottom, 10) }]} pointerEvents="box-none">
       <View style={styles.bar} onLayout={(e) => setBarW(e.nativeEvent.layout.width)}>
+        <LinearGradient pointerEvents="none" colors={mode === 'dark' ? ['rgba(45,58,76,0.55)', 'rgba(20,28,40,0.0)'] : ['rgba(255,255,255,0.95)', 'rgba(234,240,248,0.55)']} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, borderRadius: 32 }} />
         {itemW > 0 ? <Animated.View style={[styles.bubble, { width: itemW - 12, transform: [{ translateX: x }] }]} /> : null}
         {state.routes.map((route: any, index: number) => {
           const focused = state.index === index;

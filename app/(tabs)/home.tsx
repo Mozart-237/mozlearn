@@ -6,6 +6,7 @@ import { Screen, StateView, ThemeToggle } from '../../components/ui/Layout';
 import Logo from '../../components/Logo';
 import { crumb } from '../../db/crumb';
 import { Card, HeroCard, IconTile, ListItem, Pill, ProgressBar, SectionTitle, Skeleton, type Tone } from '../../components/ui/Display';
+import { getNetworkSample } from '../../features/offline/network';
 import { CountUp, FadeIn, PressableScale } from '../../components/ui/Motion';
 import Button from '../../components/ui/Button';
 import { SunMark } from '../../components/brand/Sun';
@@ -41,6 +42,8 @@ const useStyles = makeStyles((colors, mode) => ({
   dial: { alignItems: 'center', marginTop: spacing.md, paddingVertical: spacing.lg },
   dialSun: { width: 280, height: 157, alignItems: 'center' },
   dialCenter: { position: 'absolute', bottom: 2, alignItems: 'center', justifyContent: 'flex-end' },
+  calm: { alignSelf: 'flex-start', backgroundColor: colors.primarySoft, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 14, marginBottom: 8 },
+  calmText: { color: colors.primary, fontSize: 13, fontWeight: '700' },
   pillWrap: { position: 'absolute', top: 8, left: 0, right: 0, alignItems: 'center' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 14 },
   pillText: { color: colors.primary, fontSize: 14, fontWeight: '800' },
@@ -113,6 +116,8 @@ export default function HomeTab() {
   const [data, setData] = useState<HomeData | null>(null);
   const [failed, setFailed] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [offline, setOffline] = useState(false);
+  React.useEffect(() => { getNetworkSample().then((n) => setOffline(!n.online)).catch(() => undefined); }, []);
 
   const load = useCallback(() => {
     if (!db) return;
@@ -226,6 +231,7 @@ export default function HomeTab() {
       }
     >
       {header}
+      {offline ? <View style={styles.calm}><Text style={styles.calmText}>{t.hubUi.offlineCalm}</Text></View> : null}
       <FadeIn>
         <Text style={styles.hello}>{t.home.greeting}</Text>
         <Text style={styles.name}>{data.name || t.onboarding.goalTitle}</Text>

@@ -106,6 +106,7 @@ export default function CardsScreen() {
             <Text style={styles.counter}>{`${c.cardOf} ${index + 1} / ${queue.length}`}</Text>
             <ProgressBar value={index / queue.length} />
             <Animated.View style={[styles.card, { transform: [{ translateX: dx }, { rotate: dx.interpolate({ inputRange: [-200, 200], outputRange: ['-6deg', '6deg'] }) }] }]} {...pan.panHandlers}>
+              <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, borderRadius: 24, backgroundColor: dx.interpolate({ inputRange: [-120, 0, 120], outputRange: ['rgba(247,127,20,0.28)', 'rgba(255,255,255,0)', 'rgba(26,144,72,0.28)'] }), zIndex: 2 }} />
               <FlipCard
                 flipped={shown}
                 onPress={() => setShown(!shown)}
